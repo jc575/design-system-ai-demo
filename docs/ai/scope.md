@@ -1,6 +1,10 @@
+---
+type: product
+read_when: Deciding what to build next, or whether a component or doc belongs in the system
+owner: Jeremy
+last_reviewed: 2026-12-07
+---
 # Scope: the slice we build next
-
-Last reviewed: 2026-12-07. Owner: Jeremy.
 
 ## Decision
 

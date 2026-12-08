@@ -48,7 +48,7 @@ const preview: Preview = {
           'Ecosystem',
           ['How it all connects'],
           'Method',
-          ['Start here', 'How naming works', 'Which token do I use', 'Decision log', 'Scaling and contribution', 'Running it as a team', 'Research and sources'],
+          ['Start here', 'How naming works', 'Which token do I use', 'Decision log', 'Scaling and contribution', 'Running it as a team', 'How knowledge is written for agents', 'Research and sources'],
           'Foundations',
           [
             'Start here',

@@ -11,7 +11,7 @@
     "axe": "node scripts/axe.mjs",
     "generate:ramps": "node scripts/generate-ramps.mjs",
     "lint:tokens": "node scripts/lint-tokens.mjs",
-    "check": "npm run lint:tokens && npm run check:pages && npm run check:ai-docs && npm run check:figma-export && npm run contrast && npm run build-storybook && npm run axe",
+    "check": "npm run lint:tokens && npm run check:pages && npm run check:ai-docs && npm run check:figma-export && npm run check:mcp && npm run contrast && npm run build-storybook && npm run axe",
     "generate:docs": "node scripts/component-tokens.mjs",
     "prebuild-storybook": "node scripts/component-tokens.mjs",
     "prestorybook": "node scripts/component-tokens.mjs",
@@ -19,7 +19,10 @@
     "check:ai-docs": "node scripts/check-ai-docs.mjs",
     "export:figma": "node scripts/export-figma-variables.mjs",
     "check:figma-export": "node scripts/export-figma-variables.mjs --check",
-    "check:fast": "npm run lint:tokens && npm run check:pages && npm run check:ai-docs && npm run check:figma-export && npm run contrast"
+    "check:fast": "npm run lint:tokens && npm run check:pages && npm run check:ai-docs && npm run check:figma-export && npm run contrast",
+    "check:mcp": "node scripts/build-mcp.mjs --check && node scripts/check-mcp.mjs && node scripts/check-mcp.mjs mcp/dist/server.bundle.mjs",
+    "mcp": "node mcp/server.mjs",
+    "build:mcp": "node scripts/build-mcp.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",
@@ -27,6 +30,7 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@storybook/addon-a11y": "^8.6.19",
     "@storybook/addon-docs": "^8.6.19",
     "@storybook/addon-essentials": "^8.6.19",
@@ -39,9 +43,11 @@
     "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "^4.7.0",
     "axe-core": "^4.14.0",
+    "esbuild": "^0.28.2",
     "remark-gfm": "^4.0.1",
     "storybook": "^8.6.19",
     "typescript": "^7.0.2",
-    "vite": "^5.4.21"
+    "vite": "^5.4.21",
+    "zod": "^4.6.7"
   }
 }

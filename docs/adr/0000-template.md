@@ -1,3 +1,9 @@
+---
+type: process
+read_when: Writing a new architecture decision record
+owner: Jeremy
+last_reviewed: 2026-12-07
+---
 # ADR 0000: Short title of the decision
 
 Status: Proposed | Accepted | Superseded by ADR NNNN

@@ -4,8 +4,8 @@
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-const ROOTS = ['AGENTS.md', 'CLAUDE.md', 'README.md', 'docs/ai', 'docs/adr', '.github', '.claude/skills'];
-const PATH_START = /^(AGENTS\.md|CLAUDE\.md|README\.md|src\/|scripts\/|docs\/|\.github\/|\.claude\/|\.storybook\/)/;
+const ROOTS = ['AGENTS.md', 'CLAUDE.md', 'README.md', 'docs/ai', 'docs/adr', 'docs/demo', '.github', '.claude/skills'];
+const PATH_START = /^(AGENTS\.md|CLAUDE\.md|README\.md|src\/|scripts\/|docs\/|\.github\/|\.claude\/|\.storybook\/|mcp\/|\.claude-plugin\/)/;
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
 const errors = [];
 
@@ -31,9 +31,17 @@ for (const f of files) {
       }
     }
   });
-  // docs/ai files must say when they were last reviewed
-  if (f.startsWith('docs/ai/') && !/^Last reviewed: \d{4}-\d{2}-\d{2}/m.test(text)) {
-    errors.push(`${f} is missing a "Last reviewed: YYYY-MM-DD" line`);
+  // knowledge files must carry the standard frontmatter: type, read_when, owner, last_reviewed
+  if (f.startsWith('docs/ai/') || f.startsWith('docs/adr/')) {
+    const fm = text.match(/^---\n([\s\S]*?)\n---/);
+    const get = (k) => fm?.[1].match(new RegExp(`^${k}:\\s*(.+)$`, 'm'))?.[1].trim();
+    if (!fm) errors.push(`${f} is missing frontmatter (type, read_when, owner, last_reviewed)`);
+    else {
+      if (!['product', 'design', 'architecture', 'process'].includes(get('type'))) errors.push(`${f} needs type: product, design, architecture or process`);
+      if (!get('read_when')) errors.push(`${f} needs a read_when line that says when to open it`);
+      if (!get('owner')) errors.push(`${f} needs an owner`);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(get('last_reviewed') ?? '')) errors.push(`${f} needs last_reviewed: YYYY-MM-DD`);
+    }
   }
   // scoped instruction files need applyTo
   if (f.startsWith('.github/instructions/') && !/^applyTo:/m.test(text)) errors.push(`${f} is missing applyTo`);

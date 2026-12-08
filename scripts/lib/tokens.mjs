@@ -1,9 +1,10 @@
 // Reads the real token CSS files and builds resolved maps for the light and dark theme.
 import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { hexLuminance } from './color.mjs';
+import { ROOT } from './root.mjs';
 
-const dir = new URL('../../src/tokens/', import.meta.url);
-export const read = (f) => readFileSync(new URL(f, dir), 'utf8');
+export const read = (f) => readFileSync(join(ROOT, 'src', 'tokens', f), 'utf8');
 export const stripComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '');
 export const rules = (css) => [...stripComments(css).matchAll(/([^{}]+)\{([^}]*)\}/g)].map((m) => ({ selector: m[1].trim(), body: m[2] }));
 export const decls = (body) => Object.fromEntries([...body.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map((d) => [d[1], d[2].trim()]));

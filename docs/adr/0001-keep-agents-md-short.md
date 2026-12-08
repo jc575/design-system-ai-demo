@@ -1,3 +1,9 @@
+---
+type: architecture
+read_when: Before adding anything to AGENTS.md, or changing how context files are written
+owner: Jeremy
+last_reviewed: 2026-12-07
+---
 # ADR 0001: Keep AGENTS.md short and let checks enforce
 
 Status: Accepted

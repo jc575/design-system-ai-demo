@@ -1,0 +1,93 @@
+import { Meta } from '@storybook/blocks';
+import { Doc, Callout, Steps, PageNav } from './blocks';
+
+<Meta title="Method/How knowledge is written for agents" />
+
+# How knowledge is written for agents
+
+This page answers three questions: **what goes in the knowledge files, how is each kind written, and how does an AI tool actually get it?**
+
+## The idea in one paragraph
+
+A knowledge file is a **bridge, not a summary**. It holds the decision and the reason, points to the real thing behind it, and says when to read it. A summary goes stale the day after you write it. A bridge stays useful because the source it points to is the truth.
+
+## Three kinds of knowledge, one shape
+
+<Doc>
+
+| Kind | It answers | Lives in | A real example in this repo |
+| --- | --- | --- | --- |
+| **Product** | What are we building, for whom, and what is out of scope | `docs/ai/` | `docs/ai/scope.md`: one workflow, triaging security findings |
+| **Design** | What is the principle, and where is the reason | `docs/ai/design.md`, with the full reasons in the Decision log | `docs/ai/design.md` points to ADR-001 to ADR-014 |
+| **Architecture** | How is it built, and why this way | `docs/adr/` | `docs/adr/0002-deliver-knowledge-by-location-and-mcp.md` |
+| **Process** | How do we work and check | `docs/ai/` | `docs/ai/evals.md`, `docs/ai/source-map.md` |
+
+</Doc>
+
+Every file starts with the same four lines, so tools and scripts can read them:
+
+<Doc>
+
+| Field | What it holds |
+| --- | --- |
+| `type` | product, design, architecture or process |
+| `read_when` | One sentence saying when to open this file. This is what an agent uses to decide |
+| `owner` | A person, so stale files have someone to ask |
+| `last_reviewed` | A date, so staleness is visible |
+
+</Doc>
+
+## How to write each kind
+
+<Steps items={[
+  ['Product', 'Say the job to be done, who it is for, and what is out of scope. Then the order of work and what done means. Say why one workflow beats a library of unrelated parts.'],
+  ['Design', 'State the principle in one rule. Put the reason in a decision record, and link it. Say what was rejected and when to revisit.'],
+  ['Architecture', 'Use a decision record: context, decision, why, what we rejected, revisit when. One decision per file.'],
+  ['Process', 'Write the steps and the command that proves them. If a step has no check, say a person does it.'],
+  ['All of them', 'Link the real source. Keep it under about 60 lines. If an agent can learn it by reading the code, leave it out.']
+]} />
+
+## How a tool gets it
+
+Knowledge is written once, in the repo. Three paths deliver it, so nobody has to ask.
+
+<Doc>
+
+| Path | How it works | Who it serves |
+| --- | --- | --- |
+| **By location** | Tools load `AGENTS.md`, `CLAUDE.md`, scoped instruction files and skills on their own, by filename and folder | Claude Code, Copilot, Codex, Cursor inside the repo |
+| **By MCP server** | `mcp/server.mjs` answers questions from the live repo: find a token, check contrast, read a decision, list knowledge, run the checks | Any MCP capable tool, even outside the repo folder |
+| **By plugin** | `.claude-plugin/` packages the skills and the server so an organization can hand them to everyone | A whole team |
+
+</Doc>
+
+An MCP server returns a small, exact answer instead of a whole file. That keeps context short, which matters because longer context makes agents slower and costlier.
+
+## What the research says
+
+- A 2026 study of AGENTS.md files on real coding tasks found AI written context files slightly lowered success and raised cost by over 20 percent. Human written ones helped by about 4 percent, still at higher cost. Codebase overviews did not help agents find files. The authors recommend only minimal requirements. That is why `AGENTS.md` here is short and the depth lives in files that load on demand.
+- Anthropic's Claude Code guidance: give the agent a check it can run, and treat the instruction file like code, reviewed and pruned. That is why every important rule here has a script.
+- Atlassian reported that agents invent components and find outdated patterns when design knowledge is spread across docs, Figma and code. Their fix was structured content beside the code, from which they generate the MCP server, a skill and DESIGN.md files. That is the pattern here: write once, deliver through several doors.
+- The Agent Skills standard loads only a skill's name and description at start, then the full instructions when the task matches, then extra files only when read. So a skill's `description` is its trigger. The plugin tool estimates this repo's three skills at about 182 tokens always on, and about 250 to 500 more only when a skill fires.
+
+## What stops it from rotting
+
+<Doc>
+
+| Risk | The check |
+| --- | --- |
+| A file points at something deleted | `npm run check:ai-docs` |
+| A file is missing its type, owner, date or `read_when` | `npm run check:ai-docs` |
+| The server stops answering correctly | `npm run check:mcp` |
+| The plugin bundle is out of date | `npm run check:mcp` (it rebuilds and compares) |
+| Figma and code disagree | `npm run check:figma-export` |
+
+</Doc>
+
+## Honest limits
+
+- Files supply context. They do not enforce anything. The scripts enforce.
+- The server and plugin are tested by a script and by the Claude Code plugin checks. They have not yet been used by a team.
+- The always on cost of the skills is a measured estimate from the plugin tool. Whether agents follow the files is tested by the tasks in `docs/ai/evals.md`, which are still to be run.
+
+<PageNav title="Method/How knowledge is written for agents" />

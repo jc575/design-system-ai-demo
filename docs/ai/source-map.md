@@ -1,6 +1,10 @@
+---
+type: process
+read_when: A question spans more than one area, or you need to find where something lives
+owner: Jeremy
+last_reviewed: 2026-12-07
+---
 # Source map
-
-Last reviewed: 2026-12-07. Owner: Jeremy.
 
 Open this only when a question spans more than one area, or you need to find where something lives. It is an index, not a summary. It says what each source is the truth for, so open the source before you answer, and trust the source over any summary.
 
@@ -21,6 +25,10 @@ Open this only when a question spans more than one area, or you need to find whe
 | `src/docs/MethodTeam.mdx` | Who owns which decision, the contribution path, and the measures for running this as a team | Anything about ownership, review, or scaling to more people |
 | `docs/adr/` | Decision records with reasons and revisit triggers | Before reversing a decision. Copy `docs/adr/0000-template.md` for a new one |
 | `.github/CODEOWNERS` and `.github/pull_request_template.md` | Who must review what, and the checklist for every change | Opening or reviewing a pull request |
+| `mcp/server.mjs` | The MCP server: tools that answer from the live repo (tokens, contrast, decisions, knowledge, components, checks). `.mcp.json` starts it | Lookups instead of guessing |
+| `.claude-plugin/` | The plugin and marketplace manifests that package the skills and the server for a team | Distributing this to other people |
+| `src/docs/MethodKnowledge.mdx` | How knowledge is written for agents: kinds, shape, delivery, research | Writing or reviewing any knowledge file |
+| `docs/demo/interview-demo.md` | The verified step by step demo | Presenting the ecosystem |
 | `docs/ai/scope.md` | What we build next and when it is done | Deciding what to work on |
 | `docs/ai/evals.md` | Cold start tasks that test whether these files change agent behavior | Changing any context file |
 | `src/components/<Name>/` | The real component, stories and docs page | Building something similar |

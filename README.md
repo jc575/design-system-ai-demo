@@ -11,6 +11,21 @@ A small prototype that shows a method: **give the AI your system's rules, then r
 - Scripts: `npm run generate:ramps`, `npm run lint:tokens`, `npm run contrast`, `npm run axe`, `npm run check:ai-docs`, `npm run export:figma`, `npm run check:figma-export`.
 - Process log inside Storybook (Process, Process log).
 
+## The ecosystem, in one list
+
+| Piece | Where | What it does |
+| --- | --- | --- |
+| Rules for agents | `AGENTS.md`, `CLAUDE.md`, `.github/` | Loaded by Claude Code and Copilot on their own |
+| Skills | `.claude/skills/` | Steps for building components, auditing tokens, writing knowledge |
+| Knowledge | `docs/ai/`, `docs/adr/` | Product, design and architecture files in one standard shape |
+| MCP server | `mcp/server.mjs`, started by `.mcp.json` | Answers from the live repo: tokens, contrast, decisions, checks |
+| Plugin | `.claude-plugin/` | Packages skills and the server for a team |
+| Checks | `npm run check` | Proves the rules, the server, the plugin bundle and the Figma contract |
+| Demo | `docs/demo/interview-demo.md` | A verified four minute walkthrough |
+
+Install as a plugin: `/plugin marketplace add jc575/design-system-ai-demo`, then `/plugin install ds-ecosystem@ds-ecosystem-marketplace`.
+
+
 This is a prototype, not production work. Four components, one brand, no Figma file attached.
 
 ## Run it

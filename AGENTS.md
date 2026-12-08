@@ -51,5 +51,7 @@ A person checks: prop names match Figma, `npm run check` passes, keyboard walkth
 - What to build next: `docs/ai/scope.md`.
 - Anything that spans several areas, or "where is X": `docs/ai/source-map.md`.
 - Auditing for drift: `.claude/skills/audit-tokens/SKILL.md`.
+- Writing or updating knowledge files: `.claude/skills/write-knowledge/SKILL.md`.
+- If the `design-system` MCP server is connected, use its tools instead of guessing: `find_token`, `check_contrast`, `get_decision`, `list_knowledge`, `list_components`, `run_checks`.
 
 If you learn something that changes a rule, propose the edit and add it to the Decision log. A person approves it.
