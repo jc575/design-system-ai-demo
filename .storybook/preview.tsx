@@ -65,6 +65,8 @@ const preview: Preview = {
           ['Button', 'TextField', 'Checkbox', 'Select', 'Combobox', 'Dialog', 'DataTable', 'Pagination', 'FormErrorSummary', 'StatusBadge', 'Icon'],
           'Patterns',
           ['Form footer', 'Destructive confirmation', 'Empty state', 'Data grids', 'Date entry', 'Review findings workflow'],
+          'Kits',
+          ['Website kit'],
           'Process',
           ['Process log'],
         ],

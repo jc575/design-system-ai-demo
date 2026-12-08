@@ -53,8 +53,8 @@ Splitting them lets foundations change slowly and safely while components move f
 | Token values | Generated export, checked in CI | Done |
 | Component props | Same names, checked by a person during review | Manual |
 | Component to code mapping | Code Connect files | Not built |
-| Docs link | Cover on each page links to Storybook | Not built |
-| Changes | A changelog entry for each published change, and semver | The repo changelog exists. The Figma one does not |
+| Docs link | Resources page links to Storybook | Partly built. Page covers do not link yet |
+| Changes | A changelog entry for each published change, and semver | The repo changelog exists, and so does a Changelog page in the Figma file |
 
 </Doc>
 
@@ -79,7 +79,7 @@ Each kit has a library page or file built only from the components library. If a
 These are practices that many teams use, not a tested standard. Where sources disagree, for example on whether to publish one library or several, the choice here favors slow changing foundations.
 
 <Callout title="What is not built">
-No Figma components library exists for this system. The foundations are exported as `figma/variables.json` and not yet imported into a shared Figma file, because that needs a decision on which Figma team and folder own it. Code Connect is not set up. This page is the plan, and the plan is untested.
+The library exists as one Figma file (https://www.figma.com/design/4UcgqVFRIiiG0IpUym8T8Y) with these pages: Welcome, Foundations, Components, Patterns, Kits and an Asset Library. For now foundations and components share one file. Split foundations into their own library when a second team consumes it. The file has not been published to a team library, and which Figma team and folder own it is still a decision (it belongs in a Design Systems folder). Code Connect is not set up, and the file is built by hand from the export, so drift between Figma and code is not caught automatically.
 </Callout>
 
 <PageNav title="Playbook/Figma library" />

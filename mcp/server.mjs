@@ -48,6 +48,8 @@ const decisions = () => {
   return out;
 };
 
+/** Build a fresh server. The stdio entry builds one. The hosted endpoint (api/mcp.mjs) builds one per request, so no state is shared between callers. */
+export async function createServer({ hosted = false } = {}) {
 const server = new McpServer({ name: NAME, version: pkg.version ?? '0.0.0' });
 
 /* ---------- core tools (every project) ---------- */
@@ -115,7 +117,7 @@ server.registerTool('list_sources', {
   return text(data.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]]))));
 });
 
-server.registerTool('run_checks', {
+if (!hosted) server.registerTool('run_checks', {
   description: 'Run the project checks and report pass or fail. Run this before you say work is done.',
   inputSchema: {},
 }, async () => {
@@ -171,4 +173,8 @@ if (has('src/components')) {
   });
 }
 
-await server.connect(new StdioServerTransport());
+return server;
+}
+
+/* Run over stdio unless something else (the hosted endpoint) imports this file. */
+if (process.env.DS_HOSTED !== '1') await (await createServer()).connect(new StdioServerTransport());

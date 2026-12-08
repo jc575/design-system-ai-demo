@@ -21,13 +21,15 @@ The core system gives you parts. A kit gives you a finished starting point for o
 
 Change flows down. A product can use a kit, but a kit never imports from a product. When three products build the same screen, the screen becomes a kit pattern.
 
-## The kit that exists
+## The kits that exist
 
-The **enterprise workflow kit** is the Patterns section: Data grids, Date entry and the Review findings workflow. It uses only core parts. It is small on purpose.
+- **Enterprise workflow kit:** the Patterns section. Data grids, Date entry and the Review findings workflow. Uses only core parts.
+- **Website kit:** the Kits section. Navigation, hero, feature grid, pricing, contact form, footer and a full page, for a marketing site. Uses only core parts and tokens. It has its own Figma page.
+
+Both are small on purpose.
 
 ## Kits that do not exist yet
 
-- **Marketing website kit:** hero, navigation, pricing table, footer, long form pages. It would share tokens with the core system but need different components and a different density. Not built.
 - **Settings and admin kit:** settings pages, permissions, audit lists. Not built.
 
 A kit is worth building when two or more teams need the same pattern and keep copying it. Build the first one only after you have watched it copied twice.
@@ -48,7 +50,7 @@ A kit is worth building when two or more teams need the same pattern and keep co
 `npm run export:kit` writes a clean copy of the ecosystem layer (server, checks, forms, workflows, templates) into a new folder, with your name and owner. It does not copy tokens or components, because those belong to the new company.
 
 <Callout title="Honest status">
-One kit exists, and no website kit has been built. A kit is a claim that teams will reuse it. Until a second team does, the pattern pages are examples.
+Two kits exist. A kit is a claim that teams will reuse it. Until a second team does, the pages are examples. The website kit has no mobile menu yet.
 </Callout>
 
 <PageNav title="Playbook/Kits" />

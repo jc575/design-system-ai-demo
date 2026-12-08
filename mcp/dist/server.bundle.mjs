@@ -36848,114 +36848,120 @@ var decisions = () => {
   }
   return out;
 };
-var server = new McpServer({ name: NAME, version: pkg.version ?? "0.0.0" });
-server.registerTool("list_knowledge", {
-  description: "List the knowledge files (product, design, architecture, process) with what each is for and when to read it. Start here when a question spans several areas.",
-  inputSchema: {}
-}, async () => text(knowledgeFiles().map((p) => {
-  const { meta: meta3 } = parseFrontmatter(read2(p));
-  return { path: p, type: meta3.type ?? "missing", read_when: meta3.read_when ?? "missing", owner: meta3.owner, last_reviewed: meta3.last_reviewed };
-})));
-server.registerTool("read_knowledge", {
-  description: "Read one knowledge file listed by list_knowledge, or AGENTS.md.",
-  inputSchema: { path: external_exports.string().describe("For example docs/ai/scope.md") }
-}, async ({ path }) => {
-  const clean = path.replace(/^\/+/, "");
-  if (clean !== "AGENTS.md" && !knowledgeFiles().includes(clean)) return fail(`"${path}" is not a knowledge file. Call list_knowledge to see the real ones.`);
-  return text(read2(clean));
-});
-server.registerTool("get_decision", {
-  description: "Search the decision records (why things are the way they are, what was rejected, when to revisit). Use this before suggesting a change to something that was decided.",
-  inputSchema: { query: external_exports.string().describe('A topic like "naming" or "dark mode", or an id like ADR-004 or 0002') }
-}, async ({ query }) => {
-  const q = query.toLowerCase();
-  const all = decisions();
-  const words = q.split(/\s+/).filter(Boolean);
-  const hits = all.filter((d) => d.id.toLowerCase().includes(q) || words.every((w) => d.body.toLowerCase().includes(w)));
-  if (!hits.length) return text({ message: `No decision matches "${query}".`, available: all.map((d) => d.title) });
-  return text(hits.slice(0, 3).map((d) => d.body).join("\n\n---\n\n"));
-});
-server.registerTool("list_products", {
-  description: "List the products and efforts that have knowledge files: what each is, its status and owner. Use this to find product context before designing or deciding.",
-  inputSchema: {}
-}, async () => text(filesIn("docs/products").map((p) => {
-  const { meta: meta3 } = parseFrontmatter(read2(p));
-  return { name: p.split("/").pop().replace(/\.md$/, ""), path: p, status: meta3.status ?? "unknown", owner: meta3.owner, read_when: meta3.read_when, last_reviewed: meta3.last_reviewed };
-})));
-server.registerTool("get_product", {
-  description: "Read the knowledge file for one product or effort: the problem, who it is for, success measures, decisions, and where the rest of the information lives.",
-  inputSchema: { name: external_exports.string().describe("A name from list_products") }
-}, async ({ name }) => {
-  const f = filesIn("docs/products").find((p) => p.split("/").pop().replace(/\.md$/, "") === name.toLowerCase());
-  return f ? text(read2(f)) : fail(`No product called "${name}". Call list_products.`);
-});
-server.registerTool("list_skills", {
-  description: "List the skills in this project (.claude/skills) with when to use each. Use this to find the right skill before starting a repeatable job such as onboarding, shipping a design or writing knowledge.",
-  inputSchema: {}
-}, async () => {
-  if (!has(".claude/skills")) return text("This project has no .claude/skills folder.");
-  const skills = readdirSync2(join3(ROOT, ".claude/skills")).filter((d) => has(`.claude/skills/${d}/SKILL.md`)).map((d) => ({ skill: d, ...parseFrontmatter(read2(`.claude/skills/${d}/SKILL.md`)).meta, path: `.claude/skills/${d}/SKILL.md` }));
-  return text(skills.map(({ skill, description, path }) => ({ skill, use_when: description, path })));
-});
-server.registerTool("list_sources", {
-  description: "List where information lives OUTSIDE the repo (Confluence, Notion, Figma, Jira, a docs site) and how to reach it. Use this when the repo does not hold the answer, then use the matching connector to read the source.",
-  inputSchema: {}
-}, async () => {
-  if (!has("docs/ai/external-sources.md")) return text("This project has no docs/ai/external-sources.md.");
-  const rows = parseFrontmatter(read2("docs/ai/external-sources.md")).body.split("\n").filter((l) => l.startsWith("|"));
-  const cells = rows.map((l) => l.split("|").slice(1, -1).map((c) => c.trim()));
-  const [head, , ...data] = cells;
-  return text(data.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]]))));
-});
-server.registerTool("run_checks", {
-  description: "Run the project checks and report pass or fail. Run this before you say work is done.",
-  inputSchema: {}
-}, async () => {
-  const script = pkg.scripts?.["check:fast"] ? "check:fast" : "check";
-  const r = spawnSync("npm", ["run", script], { cwd: ROOT, encoding: "utf8", timeout: 18e4, env: { ...process.env, DS_ROOT: ROOT } });
-  const out = `${r.stdout}
-${r.stderr}`.trim().split("\n").slice(-25).join("\n");
-  return { isError: r.status !== 0, content: [{ type: "text", text: `${r.status === 0 ? "PASS" : "FAIL"} (npm run ${script})
-${out}` }] };
-});
-if (has("src/tokens/semantic.css")) {
-  const { light: light2, dark: dark2, resolve: resolveToken, lightDecls: lightDecls2, darkDecls: darkDecls2, sharedDecls: sharedDecls2 } = await Promise.resolve().then(() => (init_tokens(), tokens_exports));
-  const { contrast: contrast2 } = await Promise.resolve().then(() => (init_color(), color_exports));
-  server.registerTool("find_token", {
-    description: "Find design tokens by name or meaning. Use this BEFORE inventing or hard coding any color, spacing or type value. Returns each match with its light and dark values and which primitive it points at.",
-    inputSchema: { query: external_exports.string().describe('Words to look for, such as "danger hover" or "text secondary"'), limit: external_exports.number().int().min(1).max(40).optional() }
-  }, async ({ query, limit = 15 }) => {
-    const words = query.toLowerCase().split(/[\s,_-]+/).filter(Boolean);
-    const names = Object.keys({ ...sharedDecls2, ...lightDecls2 });
-    const hits = names.filter((n) => words.every((w) => n.toLowerCase().includes(w))).slice(0, limit).map((n) => ({ token: n, light: resolveToken(light2, n), dark: resolveToken(dark2, n), aliasOf: darkDecls2[n] ?? lightDecls2[n] ?? sharedDecls2[n] }));
-    if (!hits.length) return text(`No token matches "${query}". Do not invent one. Ask the person, or see the "Which token do I use" page.`);
-    return text(hits);
+async function createServer({ hosted = false } = {}) {
+  const server = new McpServer({ name: NAME, version: pkg.version ?? "0.0.0" });
+  server.registerTool("list_knowledge", {
+    description: "List the knowledge files (product, design, architecture, process) with what each is for and when to read it. Start here when a question spans several areas.",
+    inputSchema: {}
+  }, async () => text(knowledgeFiles().map((p) => {
+    const { meta: meta3 } = parseFrontmatter(read2(p));
+    return { path: p, type: meta3.type ?? "missing", read_when: meta3.read_when ?? "missing", owner: meta3.owner, last_reviewed: meta3.last_reviewed };
+  })));
+  server.registerTool("read_knowledge", {
+    description: "Read one knowledge file listed by list_knowledge, or AGENTS.md.",
+    inputSchema: { path: external_exports.string().describe("For example docs/ai/scope.md") }
+  }, async ({ path }) => {
+    const clean = path.replace(/^\/+/, "");
+    if (clean !== "AGENTS.md" && !knowledgeFiles().includes(clean)) return fail(`"${path}" is not a knowledge file. Call list_knowledge to see the real ones.`);
+    return text(read2(clean));
   });
-  server.registerTool("check_contrast", {
-    description: "Check the WCAG contrast ratio between two color tokens (or two hex values) in light and dark mode. 4.5 is the minimum for text, 3 for icons and control borders.",
-    inputSchema: { foreground: external_exports.string().describe("A token like --color-text-primary, or a hex like #1a2b3c"), background: external_exports.string() }
-  }, async ({ foreground, background }) => {
-    const one = (map2, v) => v.startsWith("#") ? v : resolveToken(map2, v.startsWith("--") ? v : `--${v}`);
-    const out = {};
-    for (const [mode, map2] of [["light", light2], ["dark", dark2]]) {
-      const f = one(map2, foreground), b = one(map2, background);
-      if (!/^#[0-9a-f]{6}$/i.test(f ?? "") || !/^#[0-9a-f]{6}$/i.test(b ?? "")) return fail(`Could not resolve "${foreground}" or "${background}" to a hex color in ${mode} mode.`);
-      const ratio = Math.round(contrast2(f, b) * 100) / 100;
-      out[mode] = { foreground: f, background: b, ratio, passesText: ratio >= 4.5, passesUi: ratio >= 3 };
-    }
-    return text(out);
+  server.registerTool("get_decision", {
+    description: "Search the decision records (why things are the way they are, what was rejected, when to revisit). Use this before suggesting a change to something that was decided.",
+    inputSchema: { query: external_exports.string().describe('A topic like "naming" or "dark mode", or an id like ADR-004 or 0002') }
+  }, async ({ query }) => {
+    const q = query.toLowerCase();
+    const all = decisions();
+    const words = q.split(/\s+/).filter(Boolean);
+    const hits = all.filter((d) => d.id.toLowerCase().includes(q) || words.every((w) => d.body.toLowerCase().includes(w)));
+    if (!hits.length) return text({ message: `No decision matches "${query}".`, available: all.map((d) => d.title) });
+    return text(hits.slice(0, 3).map((d) => d.body).join("\n\n---\n\n"));
   });
-}
-if (has("src/components")) {
-  server.registerTool("list_components", {
-    description: "List the components in the system with their files, story file and docs page. Use this before building a component, to see whether one already exists.",
+  server.registerTool("list_products", {
+    description: "List the products and efforts that have knowledge files: what each is, its status and owner. Use this to find product context before designing or deciding.",
+    inputSchema: {}
+  }, async () => text(filesIn("docs/products").map((p) => {
+    const { meta: meta3 } = parseFrontmatter(read2(p));
+    return { name: p.split("/").pop().replace(/\.md$/, ""), path: p, status: meta3.status ?? "unknown", owner: meta3.owner, read_when: meta3.read_when, last_reviewed: meta3.last_reviewed };
+  })));
+  server.registerTool("get_product", {
+    description: "Read the knowledge file for one product or effort: the problem, who it is for, success measures, decisions, and where the rest of the information lives.",
+    inputSchema: { name: external_exports.string().describe("A name from list_products") }
+  }, async ({ name }) => {
+    const f = filesIn("docs/products").find((p) => p.split("/").pop().replace(/\.md$/, "") === name.toLowerCase());
+    return f ? text(read2(f)) : fail(`No product called "${name}". Call list_products.`);
+  });
+  server.registerTool("list_skills", {
+    description: "List the skills in this project (.claude/skills) with when to use each. Use this to find the right skill before starting a repeatable job such as onboarding, shipping a design or writing knowledge.",
     inputSchema: {}
   }, async () => {
-    const base = join3(ROOT, "src/components");
-    return text(readdirSync2(base).filter((d) => statSync(join3(base, d)).isDirectory()).map((d) => {
-      const files = readdirSync2(join3(base, d));
-      return { component: d, folder: `src/components/${d}/`, hasStories: files.some((f) => f.endsWith(".stories.tsx")), hasDocsPage: files.some((f) => f.endsWith(".mdx")) };
-    }));
+    if (!has(".claude/skills")) return text("This project has no .claude/skills folder.");
+    const skills = readdirSync2(join3(ROOT, ".claude/skills")).filter((d) => has(`.claude/skills/${d}/SKILL.md`)).map((d) => ({ skill: d, ...parseFrontmatter(read2(`.claude/skills/${d}/SKILL.md`)).meta, path: `.claude/skills/${d}/SKILL.md` }));
+    return text(skills.map(({ skill, description, path }) => ({ skill, use_when: description, path })));
   });
+  server.registerTool("list_sources", {
+    description: "List where information lives OUTSIDE the repo (Confluence, Notion, Figma, Jira, a docs site) and how to reach it. Use this when the repo does not hold the answer, then use the matching connector to read the source.",
+    inputSchema: {}
+  }, async () => {
+    if (!has("docs/ai/external-sources.md")) return text("This project has no docs/ai/external-sources.md.");
+    const rows = parseFrontmatter(read2("docs/ai/external-sources.md")).body.split("\n").filter((l) => l.startsWith("|"));
+    const cells = rows.map((l) => l.split("|").slice(1, -1).map((c) => c.trim()));
+    const [head, , ...data] = cells;
+    return text(data.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]]))));
+  });
+  if (!hosted) server.registerTool("run_checks", {
+    description: "Run the project checks and report pass or fail. Run this before you say work is done.",
+    inputSchema: {}
+  }, async () => {
+    const script = pkg.scripts?.["check:fast"] ? "check:fast" : "check";
+    const r = spawnSync("npm", ["run", script], { cwd: ROOT, encoding: "utf8", timeout: 18e4, env: { ...process.env, DS_ROOT: ROOT } });
+    const out = `${r.stdout}
+${r.stderr}`.trim().split("\n").slice(-25).join("\n");
+    return { isError: r.status !== 0, content: [{ type: "text", text: `${r.status === 0 ? "PASS" : "FAIL"} (npm run ${script})
+${out}` }] };
+  });
+  if (has("src/tokens/semantic.css")) {
+    const { light: light2, dark: dark2, resolve: resolveToken, lightDecls: lightDecls2, darkDecls: darkDecls2, sharedDecls: sharedDecls2 } = await Promise.resolve().then(() => (init_tokens(), tokens_exports));
+    const { contrast: contrast2 } = await Promise.resolve().then(() => (init_color(), color_exports));
+    server.registerTool("find_token", {
+      description: "Find design tokens by name or meaning. Use this BEFORE inventing or hard coding any color, spacing or type value. Returns each match with its light and dark values and which primitive it points at.",
+      inputSchema: { query: external_exports.string().describe('Words to look for, such as "danger hover" or "text secondary"'), limit: external_exports.number().int().min(1).max(40).optional() }
+    }, async ({ query, limit = 15 }) => {
+      const words = query.toLowerCase().split(/[\s,_-]+/).filter(Boolean);
+      const names = Object.keys({ ...sharedDecls2, ...lightDecls2 });
+      const hits = names.filter((n) => words.every((w) => n.toLowerCase().includes(w))).slice(0, limit).map((n) => ({ token: n, light: resolveToken(light2, n), dark: resolveToken(dark2, n), aliasOf: darkDecls2[n] ?? lightDecls2[n] ?? sharedDecls2[n] }));
+      if (!hits.length) return text(`No token matches "${query}". Do not invent one. Ask the person, or see the "Which token do I use" page.`);
+      return text(hits);
+    });
+    server.registerTool("check_contrast", {
+      description: "Check the WCAG contrast ratio between two color tokens (or two hex values) in light and dark mode. 4.5 is the minimum for text, 3 for icons and control borders.",
+      inputSchema: { foreground: external_exports.string().describe("A token like --color-text-primary, or a hex like #1a2b3c"), background: external_exports.string() }
+    }, async ({ foreground, background }) => {
+      const one = (map2, v) => v.startsWith("#") ? v : resolveToken(map2, v.startsWith("--") ? v : `--${v}`);
+      const out = {};
+      for (const [mode, map2] of [["light", light2], ["dark", dark2]]) {
+        const f = one(map2, foreground), b = one(map2, background);
+        if (!/^#[0-9a-f]{6}$/i.test(f ?? "") || !/^#[0-9a-f]{6}$/i.test(b ?? "")) return fail(`Could not resolve "${foreground}" or "${background}" to a hex color in ${mode} mode.`);
+        const ratio = Math.round(contrast2(f, b) * 100) / 100;
+        out[mode] = { foreground: f, background: b, ratio, passesText: ratio >= 4.5, passesUi: ratio >= 3 };
+      }
+      return text(out);
+    });
+  }
+  if (has("src/components")) {
+    server.registerTool("list_components", {
+      description: "List the components in the system with their files, story file and docs page. Use this before building a component, to see whether one already exists.",
+      inputSchema: {}
+    }, async () => {
+      const base = join3(ROOT, "src/components");
+      return text(readdirSync2(base).filter((d) => statSync(join3(base, d)).isDirectory()).map((d) => {
+        const files = readdirSync2(join3(base, d));
+        return { component: d, folder: `src/components/${d}/`, hasStories: files.some((f) => f.endsWith(".stories.tsx")), hasDocsPage: files.some((f) => f.endsWith(".mdx")) };
+      }));
+    });
+  }
+  return server;
 }
-await server.connect(new StdioServerTransport());
+if (process.env.DS_HOSTED !== "1") await (await createServer()).connect(new StdioServerTransport());
+export {
+  createServer
+};

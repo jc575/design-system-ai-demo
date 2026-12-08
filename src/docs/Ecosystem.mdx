@@ -19,7 +19,7 @@ The **repo is the source of truth.** Everything else is a view of it, or a check
 | **This Storybook** | The published, readable version of the repo. It is built from the repo and shows the components and the thinking. | design-system-ai-demo.vercel.app |
 | **The agent layer** | Plain markdown files in the repo that AI tools read before they write anything. It is not a feature of Storybook. | `AGENTS.md`, `docs/ai/`, `.github/`, `.claude/skills/` |
 | **The checks** | Scripts that prove the rules were followed, because a markdown file can ask but cannot enforce. | `scripts/`, run by `npm run check` |
-| **The Figma side** | A variables file generated from the same tokens, so design and code share names. | `figma/variables.json` (the Figma library itself is not built yet) |
+| **The Figma side** | A variables file generated from the same tokens, so design and code share names. | `figma/variables.json`, and the Figma library file built from it |
 
 </Doc>
 
@@ -48,7 +48,7 @@ The files are written as a **second brain, not a summary.** Each one holds the d
 | Second brain docs (`docs/ai/`) | Done |
 | Checks: tokens, contrast, accessibility, page order, context files, Figma variables export | Done, and each has been tested by breaking it on purpose |
 | Figma variables contract (`figma/variables.json`) | Done. Generated from the tokens |
-| Figma library in Figma itself | Not built yet |
+| Figma library in Figma itself | Built as one file: variables, styles, 11 components, patterns, kit and asset library. Not yet published to a team library |
 | Check that component props match Figma properties | Not built yet. The contract is written, nothing enforces it |
 | Components for the Triage security findings workflow | Not built yet |
 
