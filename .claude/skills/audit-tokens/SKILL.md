@@ -5,7 +5,7 @@ description: Audit tokens, components or a pull request for drift from the desig
 
 # Audit tokens
 
-Read first: `AGENTS.md` and `docs/ai/design-system.md`.
+Read first: `AGENTS.md` and `src/docs/MethodDecisions.mdx`.
 
 ## Steps
 

@@ -5,7 +5,7 @@ description: Build or change a design system component in this repo, following t
 
 # New component
 
-Read first: `AGENTS.md`, `docs/ai/source-map.md`, `docs/ai/design-system.md`, `docs/ai/accessibility.md`. Look at an existing component (`src/components/Button/`) as the pattern.
+Read first: `AGENTS.md`, then `src/docs/MethodWhichToken.mdx` and `docs/ai/scope.md`. Look at an existing component (`src/components/Button/`) as the pattern.
 
 ## Steps
 
@@ -15,7 +15,7 @@ Read first: `AGENTS.md`, `docs/ai/source-map.md`, `docs/ai/design-system.md`, `d
 4. **Register it.** Add the name to `COMPONENTS` in `scripts/component-tokens.mjs`.
 5. **Stories.** One per meaningful state, plus a `Playground`. Every prop gets an argType with a plain language description.
 6. **Docs page.** `<Name>.mdx` with when to use, do and don't, the generated Tokens used table, props and every state. End with `<PageNav title="..." />`. Add the page to `src/docs/pageOrder.ts` and, in the same order, to `.storybook/preview.tsx`.
-7. **Run** `npm run check`. Fix every failure. Do not weaken a check to pass it.
+7. **Run** `npm run check:fast` while you work and `npm run check` before review. Fix every failure. Do not weaken a check to pass it.
 8. **Verify what scripts cannot.** Keyboard only walkthrough, light and dark, phone width. Say plainly what you could not verify.
 9. **Record** what you got wrong in `src/docs/ProcessLog.mdx` and any decision in `src/docs/MethodDecisions.mdx`.
 10. **Stop for a person to review.** Never self approve.
