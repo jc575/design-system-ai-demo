@@ -1,0 +1,52 @@
+import { Meta, Canvas } from '@storybook/blocks';
+import { Doc, Callout, Steps, PageNav } from '../docs/blocks';
+import { FindingsReviewDemo } from './FindingsReviewDemo';
+
+<Meta title="Patterns/Review findings workflow" />
+
+# Review findings workflow
+
+A realistic workflow does more to prove a system than a page of separate components. This one asks a person to find the findings that matter, choose several, decide who investigates them, and confirm. It uses no employer data and no employer screens.
+
+<Doc>
+<FindingsReviewDemo />
+</Doc>
+
+Try it with the keyboard only. Choose a minimum severity, tick two rows, press **Assign selected**, then press **Assign** without choosing anyone.
+
+## What the workflow does, in order
+
+<Steps items={[
+  ['Narrow', 'A Select filters by severity. The page goes back to 1 so nobody lands on an empty page.'],
+  ['Choose', 'DataTable shows sortable columns and a checkbox on each row. The count reads "2 of 5 selected" in words.'],
+  ['Decide', 'Assign selected opens a Dialog. It names how many findings are affected.'],
+  ['Fix mistakes', 'Submitting without an owner shows a FormErrorSummary, moves focus to it, and the link goes to the Combobox.'],
+  ['Confirm', 'The dialog closes, focus returns to the button, and a status message says what happened in a full sentence.']
+]} />
+
+## Why this pattern exists
+
+- It finds the gaps. Building it showed that a table needs a checkbox, a dialog needs a way to name itself, and a form needs an error summary. Those became the components on this page.
+- It is the test for new components. If a new component breaks this screen in light mode, dark mode or with a keyboard, it is not ready.
+- It is the shape of most enterprise screens: filter, list, select, act, confirm.
+
+## Edge cases the pattern handles
+
+<Doc>
+
+| Case | What happens |
+| --- | --- |
+| Filter leaves no rows | A message says what to do: lower the minimum severity |
+| Filter changes while on page 3 | The page returns to 1 |
+| Nothing is selected | Assign selected is disabled, so nobody opens an empty dialog |
+| Assign submitted with no owner | The error summary appears and takes focus |
+| Cancel or Escape | The dialog closes, nothing changes, focus returns to the opening button |
+| Success | A polite status message says how many findings and who got them |
+
+</Doc>
+
+<Callout title="Not built yet">
+Saved filters, bulk undo, rows that update live, server side sorting and paging, and loading and failure states from a real API. This demo keeps its data in the page. A real screen needs all of those, and each needs its own accessibility test.
+</Callout>
+
+<PageNav title="Patterns/Review findings workflow" />

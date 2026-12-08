@@ -1,0 +1,68 @@
+import { Meta, Canvas, Controls, Stories } from '@storybook/blocks';
+import { Doc, Callout, PageNav } from '../docs/blocks';
+import * as S from './DataGrid.stories';
+
+<Meta of={S} />
+
+# Data grids
+
+Two tools handle tables here, and choosing the right one early saves months.
+
+<Canvas of={S.Playground} />
+
+## Which one to use
+
+<Doc>
+
+| You need | Use |
+| --- | --- |
+| Sort, select, page and act on up to a few hundred rows | The DataTable component. It is a plain HTML table: lighter, simpler and best for screen readers |
+| Cell editing, column resizing and reordering, pinned columns, grouping, tens of thousands of rows, spreadsheet feel | AG Grid, themed from tokens as below |
+| Excel style pivots, master detail, charts, range selection | AG Grid Enterprise. It is a paid license, so it needs a decision from the organization |
+
+</Doc>
+
+Default to the DataTable. Reach for a grid only when someone can name the feature they need. A grid is a product inside your product: it has its own keyboard model, its own bugs and its own upgrade work.
+
+## How the grid gets its look from the system
+
+One file, `src/patterns/agGridTheme.ts`, maps each AG Grid theme parameter to a semantic token. Light mode, dark mode and every future token change flow through, and nobody styles the grid by hand.
+
+<Doc>
+
+| Grid parameter | Token |
+| --- | --- |
+| Background | `--color-bg-raised` |
+| Text | `--color-text-primary` |
+| Header background | `--color-bg-inset` |
+| Row border | `--color-border-subtle` |
+| Row hover | `--color-bg-inset` |
+| Selected row | `--color-bg-action-subtle-hover` |
+| Accent (checkboxes, focus) | `--color-bg-action` |
+| Input focus | `--color-border-focus` |
+
+</Doc>
+
+The severity badge inside the grid is the system's own StatusBadge, passed in as a cell renderer, so a status looks the same in a table, a grid and a card.
+
+## What to check before shipping a grid screen
+
+- **Keyboard.** AG Grid has its own keyboard model (arrow keys move between cells). Test that people can reach the grid, move in it and leave it. Check that nothing traps focus.
+- **Names.** Every column has a heading. Every row action has a name that says which row.
+- **No color alone.** Status uses a word and a shape.
+- **Dark mode and zoom.** Check at 200 percent zoom and in both themes.
+- **Edits and errors.** An edited cell with a problem needs a message a screen reader announces. The grid does not write that for you.
+
+<Callout title="What was and was not verified">
+The grid renders from tokens in both themes in this Storybook, and the accessibility scan runs on it like every other story. Cell editing, column resizing, a screen reader pass and a large data test were not done. AG Grid documents its own conformance target (WCAG 2.1 AA for its newest product) and a keyboard model, but conformance of your screen is yours to test.
+</Callout>
+
+## Props
+
+<Controls of={S.Playground} />
+
+## Every state
+
+<Stories includePrimary={false} title="" />
+
+<PageNav title="Patterns/Data grids" />

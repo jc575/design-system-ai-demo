@@ -24,7 +24,10 @@ for (const theme of ['light', 'dark']) {
   for (const s of stories) {
     await page.goto(`${base}/iframe.html?id=${s.id}&viewMode=story&globals=theme:${theme}`);
     await page.waitForSelector('#storybook-root *', { timeout: 10000 });
-    await page.waitForTimeout(250);
+    // stories with a play function run it after render: wait longer, then fail if Storybook shows an error
+    await page.waitForTimeout(s.tags?.includes('play-fn') ? 1500 : 250);
+    const playError = await page.evaluate(() => (document.body.classList.contains('sb-show-errordisplay') ? document.querySelector('#error-message')?.textContent?.slice(0, 200) ?? 'unknown error' : null));
+    if (playError) { violations++; report.push({ story: s.id, theme, violations: [{ id: 'play-function-failed', impact: 'serious', help: playError, nodes: 1 }] }); continue; }
     await page.evaluate(axeSource);
     const result = await page.evaluate(async () => {
       const r = await window.axe.run('#storybook-root', { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] } });

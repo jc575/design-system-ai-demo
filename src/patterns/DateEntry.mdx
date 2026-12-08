@@ -1,0 +1,58 @@
+import { Meta } from '@storybook/blocks';
+import { Doc, Callout, DoDont, PageNav } from '../docs/blocks';
+import { TextField } from '../components/TextField/TextField';
+
+<Meta title="Patterns/Date entry" />
+
+# Date entry
+
+There is no custom calendar component here, on purpose. This page says what to use instead and why.
+
+## Choose by what the person knows
+
+<Doc>
+
+| The date is | Use | Why |
+| --- | --- | --- |
+| Known and far from today, such as a birth date | Three fields: day, month, year | People know it by heart. Scrolling a calendar back 40 years is slow and error prone |
+| Near today and picked by looking at a calendar, such as a due date | A TextField with type "date" | The browser supplies a calendar and a keyboard entry. It works with every screen reader and phone |
+| A range, such as a report period | Two date fields, "From" and "To", with the rule written under them | Each is a normal field. Check that From is not after To and say how to fix it |
+
+</Doc>
+
+## Live examples
+
+<Doc>
+<div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-lg)' }}>
+<TextField label="Due date" type="date" helperText="Choose a date from the calendar or type it." />
+<fieldset style={{ border: 0, padding: 0, margin: 0 }}>
+<legend style={{ font: 'var(--type-label-md)', marginBottom: 'var(--space-xs)' }}>Date of birth</legend>
+<p style={{ margin: '0 0 var(--space-sm)', font: 'var(--type-caption)', color: 'var(--color-text-secondary)' }}>For example, 27 3 2007</p>
+<div style={{ display: 'flex', gap: 'var(--space-md)' }}>
+<TextField label="Day" inputMode="numeric" autoComplete="bday-day" style={{ width: '4rem' }} />
+<TextField label="Month" inputMode="numeric" autoComplete="bday-month" style={{ width: '4rem' }} />
+<TextField label="Year" inputMode="numeric" autoComplete="bday-year" style={{ width: '6rem' }} />
+</div>
+</fieldset>
+<TextField label="To" type="date" required error errorMessage="Enter an end date that is on or after the start date." />
+</div>
+</Doc>
+
+## Why not a custom calendar
+
+- The W3C Authoring Practices date picker example carries a warning that its code is not for production use. A calendar is a grid with focus rules, month and year navigation, announcements and mobile behavior. Few teams test all of it.
+- A native date input is already tested by browser and screen reader makers on every platform.
+- A custom calendar is worth building only when the product needs something the native one cannot do, such as blocking dates, showing availability or picking a range in one view. If that happens, build on the WAI-ARIA date picker combobox and dialog patterns and budget screen reader testing.
+
+## Rules for every date field
+
+- The label says which date. "Date" alone is not a label.
+- Say the format or give an example when typing is possible.
+- Error messages say what is wrong and how to fix it. "Enter a date after today," not "Invalid date."
+- Never use the date field's placeholder as the label or the only hint.
+
+<Callout title="Known gaps">
+No time picker, no range picker, no relative dates ("last 30 days"). Each needs its own research and tests. The native field's calendar looks different in each browser, and it follows the browser's colors, not the tokens.
+</Callout>
+
+<PageNav title="Patterns/Date entry" />

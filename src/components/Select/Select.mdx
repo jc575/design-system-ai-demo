@@ -1,0 +1,55 @@
+import { Meta, Canvas, Controls, Stories } from '@storybook/blocks';
+import { Doc, Callout, DoDont, ComponentTokens, PageNav } from '../../docs/blocks';
+import { Select } from './Select';
+import * as S from './Select.stories';
+
+<Meta of={S} />
+
+# Select
+
+A select lets someone choose one option from a short, known list. This one is the browser's own select, styled. That is on purpose.
+
+<Canvas of={S.Playground} />
+
+## When to use it
+
+- **Use a Select** when there are about 3 to 15 fixed options and typing to search is not needed.
+- **Use a Combobox** when the list is long or people know the name they want.
+- **Not for** two options (use radio buttons) or turning something on or off (use a checkbox or switch).
+
+## How it behaves
+
+<Doc>
+
+| Action | What happens |
+| --- | --- |
+| Enter, Space, Down Arrow | Opens the list (browser behavior). |
+| Up and Down Arrow | Move through options. Type a letter to jump. |
+| Escape | Closes the list without changing the value. |
+
+</Doc>
+
+## Do and don't
+
+<div className="dx-pair"><DoDont ok title="A first option that is a prompt, with a label above" why="The label always says what the field is, even after a choice is made."><Select label="Minimum severity"><option value="">Choose a severity</option><option>High</option></Select></DoDont><DoDont ok={false} title="A select for two options" why="Two options need no menu. Radio buttons show both choices at once."><Select label="Notify me"><option>Yes</option><option>No</option></Select></DoDont></div>
+
+## Tokens used
+
+<ComponentTokens name="Select" />
+
+## Accessibility
+
+- A native select is announced correctly by every screen reader and gets the best picker on phones. A custom listbox has to rebuild all of that and usually loses something.
+- The label is visible, always above the field, and tied to the select.
+- Help and error text are linked with aria-describedby. Errors are announced when they appear.
+- The control is at least 40px tall.
+
+## Props
+
+<Controls of={S.Playground} />
+
+## Every state
+
+<Stories includePrimary={false} title="" />
+
+<PageNav title="Components/Select" />

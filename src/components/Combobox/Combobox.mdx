@@ -1,0 +1,54 @@
+import { Meta, Canvas, Controls, Stories } from '@storybook/blocks';
+import { Doc, Callout, DoDont, ComponentTokens, PageNav } from '../../docs/blocks';
+
+import * as S from './Combobox.stories';
+
+<Meta of={S} />
+
+# Combobox
+
+A combobox is a text field with a list of suggestions that narrows as someone types. It is the right tool when a list is too long to scroll and people usually know the name they want.
+
+<Canvas of={S.Playground} />
+
+## When to use it
+
+- **Use a Combobox** to pick one item from more than about 15, such as a person, an asset or a policy.
+- **Use a Select** for short lists.
+- **Not for** free text with no fixed list (use a TextField), or choosing several items at once (a multi select pattern is not built yet).
+
+## How it behaves
+
+<Doc>
+
+| Action | What happens |
+| --- | --- |
+| Type | Filters the list. The list opens and the first match is highlighted. |
+| Down and Up Arrow | Open the list, then move through options. Focus stays in the input. |
+| Enter | Chooses the highlighted option. |
+| Escape | Closes the list. Pressed again with the list closed, it clears the field. |
+| Tab or click away | Closes the list and restores the last chosen value, so a half typed word is never submitted. |
+
+</Doc>
+
+## Tokens used
+
+<ComponentTokens name="Combobox" />
+
+## Accessibility
+
+- Follows the WAI-ARIA Authoring Practices editable combobox with list autocomplete. The input has role combobox, aria-expanded, aria-controls and aria-autocomplete.
+- Focus never leaves the input. The highlighted option is announced through aria-activedescendant.
+- A polite status message announces how many results there are, and the empty message is announced too.
+- The empty state says what to do next, not just "No results".
+- Known limit: single choice only. A multi select needs its own design and tests.
+
+## Props
+
+<Controls of={S.Playground} />
+
+## Every state
+
+<Stories includePrimary={false} title="" />
+
+<PageNav title="Components/Combobox" />

@@ -1,0 +1,55 @@
+import { Meta, Canvas, Controls, Stories } from '@storybook/blocks';
+import { Doc, Callout, DoDont, ComponentTokens, PageNav } from '../../docs/blocks';
+
+import * as S from './DataTable.stories';
+
+<Meta of={S} />
+
+# DataTable
+
+A data table shows rows that people compare, sort and act on. It is the workhorse of enterprise screens. This one is a real HTML table, so screen readers get row and column navigation for free.
+
+<Canvas of={S.Playground} />
+
+## When to use it
+
+- **Use a DataTable** for lists with several attributes per row that people scan, sort or select.
+- **Use a card list** for content that reads as a story, or a few items with long text.
+- **Use a data grid library** (see the Data grids page) when you need spreadsheet style editing, grouping, pivoting or tens of thousands of rows with virtual scrolling.
+- **Not for** layout. Never use a table to position things.
+
+## How it behaves
+
+<Doc>
+
+| Action | What happens |
+| --- | --- |
+| Tab | Moves through sortable headings, row checkboxes and any controls inside cells. |
+| Enter or Space on a heading | Sorts the column: ascending, then descending, then off. |
+| Space on a row checkbox | Selects the row. The "select all" box in the header shows a dash when only some rows are selected. |
+| Scroll area | The table scrolls sideways in its own focusable region, so keyboard users can reach every column. |
+
+</Doc>
+
+## Tokens used
+
+<ComponentTokens name="DataTable" />
+
+## Accessibility
+
+- A caption names the table, and it is visible. The scroll area is a labelled region and a tab stop.
+- Sorted columns carry aria-sort, and a polite status message says "Sorted by Severity, ascending".
+- Every row checkbox has a name such as "Select Log retention below policy". The header box is named "Select all rows".
+- Meaning never depends on color alone: severity is a word and an icon shape.
+- Loading sets aria-busy. Empty and loading states are written in words.
+- Known limits: no column resize, reorder, pinned columns or virtual scrolling. Those are what a data grid library is for.
+
+## Props
+
+<Controls of={S.Playground} />
+
+## Every state
+
+<Stories includePrimary={false} title="" />
+
+<PageNav title="Components/DataTable" />
