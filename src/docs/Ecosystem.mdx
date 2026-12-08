@@ -1,0 +1,61 @@
+import { Meta } from '@storybook/blocks';
+import { Doc, Callout, PageNav } from './blocks';
+
+<Meta title="Ecosystem/How it all connects" />
+
+# How it all connects
+
+This page answers one question: **where does everything live, and how do the pieces talk to each other?**
+
+## The short version
+
+The **repo is the source of truth.** Everything else is a view of it, or a check on it.
+
+<Doc>
+
+| Piece | What it is | Where it lives |
+| --- | --- | --- |
+| **The repo** | The code, the tokens, the rules and the second brain. Change something here and the rest follows. | github.com/jc575/design-system-ai-demo |
+| **This Storybook** | The published, readable version of the repo. It is built from the repo and shows the components and the thinking. | design-system-ai-demo.vercel.app |
+| **The agent layer** | Plain markdown files in the repo that AI tools read before they write anything. It is not a feature of Storybook. | `AGENTS.md`, `docs/ai/`, `.github/`, `.claude/skills/` |
+| **The checks** | Scripts that prove the rules were followed, because a markdown file can ask but cannot enforce. | `scripts/`, run by `npm run check` |
+| **The Figma side** | A variables file generated from the same tokens, so design and code share names. | `figma/variables.json` (the Figma library itself is not built yet) |
+
+</Doc>
+
+## How a change flows
+
+1. A person says what they want in plain language.
+2. An AI tool reads `AGENTS.md`, then the source map, then the pages that matter for this task.
+3. It drafts the tokens, component, stories and docs.
+4. The scripts check what scripts can check: naming, contrast, accessibility, page order, that the context files point at real things, and that the Figma variables still match the tokens.
+5. A person checks what scripts cannot: keyboard, screen reader, plain language.
+6. A person approves. The AI never approves its own work.
+
+## Why the agent layer is files, not a feature
+
+Files travel with the code. Any tool can read them, a new teammate can read them, and a script can check them. A setting inside one tool disappears when the team changes tools.
+
+The files are written as a **second brain, not a summary.** Each one holds the decision and the reason, links to the real source behind it, and says when to read it. The front door is `docs/ai/source-map.md`.
+
+## Honest status
+
+<Doc>
+
+| Part | Status |
+| --- | --- |
+| Rules for AI tools (`AGENTS.md`, scoped instructions, two skills) | Done |
+| Second brain docs (`docs/ai/`) | Done |
+| Checks: tokens, contrast, accessibility, page order, context files, Figma variables export | Done, and each has been tested by breaking it on purpose |
+| Figma variables contract (`figma/variables.json`) | Done. Generated from the tokens |
+| Figma library in Figma itself | Not built yet |
+| Check that component props match Figma properties | Not built yet. The contract is written, nothing enforces it |
+| Components for the Triage security findings workflow | Not built yet |
+
+</Doc>
+
+<Callout title="Why list what is missing">
+A system that claims everything is done is hard to trust. This page says what is proven, what is only written down, and what is still ahead. Update it when that changes.
+</Callout>
+
+<PageNav title="Ecosystem/How it all connects" />

@@ -45,6 +45,8 @@ const preview: Preview = {
           // Keep identical to src/docs/pageOrder.ts. Storybook needs it written inline. `npm run check:pages` fails if they differ.
           'Introduction',
           'Use it in code',
+          'Ecosystem',
+          ['How it all connects'],
           'Method',
           ['Start here', 'How naming works', 'Which token do I use', 'Decision log', 'Scaling and contribution', 'Research and sources'],
           'Foundations',

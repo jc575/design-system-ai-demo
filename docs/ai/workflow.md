@@ -14,7 +14,7 @@ Last reviewed: 2026-12-07. Owner: Jeremy.
 
 The contract is in `src/docs/FigmaParity.mdx`: a property in Figma has a twin in code with the same name, and variables map to semantic tokens with the same names. If a name changes in one place, it changes in the other in the same pull request.
 
-Honest status: no Figma library exists yet and no automated parity check exists. The contract is written, and nothing enforces it. Building the library, a token export and a parity script that fails the build on drift is the next layer. Until then, do not claim parity is verified.
+Honest status: a generated variables contract exists (`figma/variables.json`, from `npm run export:figma`), and `npm run check:figma-export` fails the build if it drifts from the tokens. No Figma library exists yet, and nothing yet checks that component props match Figma component properties. Until those exist, do not claim parity is verified.
 
 ## Keeping this brain honest
 

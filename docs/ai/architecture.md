@@ -15,6 +15,7 @@ Change flows one way: primitive, then semantic, then component.
 ## Generated files (do not hand edit)
 
 - `src/tokens/primitives.color.css` and `src/tokens/ramps.json`, from `npm run generate:ramps`. The source is `scripts/generate-ramps.mjs`.
+- `figma/variables.json`, from `npm run export:figma`. It is the Figma variables contract. `npm run check:figma-export` fails if it is stale.
 - `src/docs/blocks/componentTokens.json`, from `npm run generate:docs`. It feeds the Tokens used table on each component page and runs before every Storybook build.
 
 ## Facts that trip people up

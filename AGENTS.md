@@ -86,6 +86,7 @@ Other families: `--space-<xs..3xl>`, `--radius-<control|surface|pill>`, `--type-
 - `npm run lint:tokens` checks naming, layers, raw values and the contrast pair rule.
 - `npm run check:pages` checks the docs reading order.
 - `npm run check:ai-docs` checks that the links and commands in these context files are real.
+- `npm run export:figma` writes `figma/variables.json` from the tokens. `npm run check:figma-export` fails if that file is out of date.
 - `npm run contrast` checks every registered color pair in light and dark.
 - `npm run build-storybook` then `npm run axe` scans every story and docs page in both themes.
 - `npm run storybook` starts the dev server on port 6006.
@@ -97,7 +98,8 @@ Other families: `--space-<xs..3xl>`, `--radius-<control|surface|pill>`, `--type-
 src/tokens/         primitives, semantic tokens, base styles (primitives.color.css is generated)
 src/components/     Button, TextField, StatusBadge, Icon (each has .tsx, .css, .stories.tsx, .mdx)
 src/patterns/       Form footer, Destructive confirmation, Empty state (mdx pages)
-src/docs/           Method, Foundations and Process pages, plus pageOrder.ts
+src/docs/           Method, Ecosystem, Foundations and Process pages, plus pageOrder.ts
+figma/              figma/variables.json, the generated Figma variables contract (do not hand edit)
 scripts/            lint, contrast, axe, generators, the contrast pair registry
 docs/ai/            the second brain: source map, scope, architecture, workflow, accessibility, design system
 .github/            Copilot pointer and scoped instructions

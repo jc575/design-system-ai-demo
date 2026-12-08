@@ -10,6 +10,8 @@ export type Order = (string | Order)[];
 export const STORY_ORDER: Order = [
   'Introduction',
   'Use it in code',
+  'Ecosystem',
+  ['How it all connects'],
   'Method',
   ['Start here', 'How naming works', 'Which token do I use', 'Decision log', 'Scaling and contribution', 'Research and sources'],
   'Foundations',

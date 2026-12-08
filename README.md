@@ -8,7 +8,7 @@ A small prototype that shows a method: **give the AI your system's rules, then r
 - Components: Button, TextField, StatusBadge, Icon.
 - Usage guidance with a decision matrix and an interactive button picker.
 - Light and dark themes.
-- Scripts: `npm run generate:ramps`, `npm run lint:tokens`, `npm run contrast`, `npm run axe`, `npm run check:ai-docs`.
+- Scripts: `npm run generate:ramps`, `npm run lint:tokens`, `npm run contrast`, `npm run axe`, `npm run check:ai-docs`, `npm run export:figma`, `npm run check:figma-export`.
 - Process log inside Storybook (Process, Process log).
 
 This is a prototype, not production work. Four components, one brand, no Figma file attached.
