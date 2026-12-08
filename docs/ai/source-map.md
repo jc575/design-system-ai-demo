@@ -18,6 +18,9 @@ Open this only when a question spans more than one area, or you need to find whe
 | `figma/variables.json` | Generated Figma variables contract. Never hand edit | Importing tokens into Figma |
 | `src/docs/ProcessLog.mdx` | What went wrong and how it was caught | Before repeating a kind of work that failed |
 | `src/docs/Ecosystem.mdx` | How repo, Storybook, agent layer, checks and Figma connect, and what is not built | Explaining the system to a newcomer |
+| `src/docs/MethodTeam.mdx` | Who owns which decision, the contribution path, and the measures for running this as a team | Anything about ownership, review, or scaling to more people |
+| `docs/adr/` | Decision records with reasons and revisit triggers | Before reversing a decision. Copy `docs/adr/0000-template.md` for a new one |
+| `.github/CODEOWNERS` and `.github/pull_request_template.md` | Who must review what, and the checklist for every change | Opening or reviewing a pull request |
 | `docs/ai/scope.md` | What we build next and when it is done | Deciding what to work on |
 | `docs/ai/evals.md` | Cold start tasks that test whether these files change agent behavior | Changing any context file |
 | `src/components/<Name>/` | The real component, stories and docs page | Building something similar |

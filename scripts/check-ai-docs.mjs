@@ -4,7 +4,7 @@
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-const ROOTS = ['AGENTS.md', 'CLAUDE.md', 'README.md', 'docs/ai', '.github', '.claude/skills'];
+const ROOTS = ['AGENTS.md', 'CLAUDE.md', 'README.md', 'docs/ai', 'docs/adr', '.github', '.claude/skills'];
 const PATH_START = /^(AGENTS\.md|CLAUDE\.md|README\.md|src\/|scripts\/|docs\/|\.github\/|\.claude\/|\.storybook\/)/;
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
 const errors = [];
@@ -40,6 +40,18 @@ for (const f of files) {
   // skills need name and description
   if (f.includes('.claude/skills/') && !(/^name:/m.test(text) && /^description:/m.test(text))) errors.push(`${f} is missing name or description`);
 }
+
+// CODEOWNERS must point at real paths, or reviews are silently never requested
+if (existsSync('.github/CODEOWNERS')) {
+  readFileSync('.github/CODEOWNERS', 'utf8').split('\n').forEach((line, i) => {
+    const t = line.trim();
+    if (!t || t.startsWith('#')) return;
+    const pat = t.split(/\s+/)[0];
+    if (pat === '*') return;
+    if (!existsSync(pat.replace(/^\//, '').replace(/\/$/, ''))) errors.push(`.github/CODEOWNERS:${i + 1} path "${pat}" does not exist`);
+  });
+} else errors.push('.github/CODEOWNERS is missing');
+if (!existsSync('.github/pull_request_template.md')) errors.push('.github/pull_request_template.md is missing');
 
 // the source map must exist
 if (!existsSync('docs/ai/source-map.md')) errors.push('docs/ai/source-map.md is missing');
