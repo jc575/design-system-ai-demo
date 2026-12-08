@@ -58,7 +58,7 @@ export const OpenAndCancel: Story = {
     const trigger = within(canvasElement).getByRole('button', { name: 'Assign finding' });
     await userEvent.click(trigger);
     const dialog = await within(document.body).findByRole('dialog', { name: 'Assign finding F-1043' });
-    await expect(dialog).toBeVisible();
+    await waitFor(() => expect(dialog).toBeVisible()); // it fades in, so wait for it
     await userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
     await waitFor(() => expect(dialog).not.toBeVisible());
     await waitFor(() => expect(trigger).toHaveFocus());

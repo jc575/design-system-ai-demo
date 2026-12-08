@@ -1,0 +1,47 @@
+import { Meta } from '@storybook/blocks';
+import { Doc, Callout, PageNav } from './blocks';
+
+<Meta title="Method/Where documentation lives" />
+
+# Where documentation lives
+
+The question: should the documentation live in Confluence, Notion or its own website? The answer here is a hybrid, with one rule. This page shows the reasoning so you can disagree with it.
+
+## The options
+
+<Doc>
+
+| Option | Strong at | Weak at |
+| --- | --- | --- |
+| Storybook | Showing the real, working code. Cannot drift from the components | Narrative, meeting notes, comments. Non engineers rarely write in it |
+| Confluence or Notion | Writing, comments, history, search, and people already know them | Not tied to Figma or code. Pages drift. AI tools cannot find their files by location |
+| A dedicated docs site | One URL, branding, any content, full control | Another thing to build and keep current. A fourth place |
+| The repo, as markdown | Review, history, and AI tools read it by file name | Hard for non engineers to edit |
+
+</Doc>
+
+## The decision
+
+- **Storybook is the front door for people** and holds the reference and the playbook. It already is a website.
+- **The repo holds what AI tools read:** rules, decisions, product scopes and the catalog.
+- **Confluence or Notion holds living, collaborative material:** requirements, research, meeting notes and the request queue if the company prefers it. Each links to Storybook, and Storybook links back.
+- **The rule: link, never copy.** A copied page is wrong within a month.
+
+## Reasons
+
+- A design system site that is built from the system itself shows the system working. Brad Frost has written about building the documentation from the system's own components.
+- Storybook's own writing says the closest source to the code is the most accurate for behavior.
+- Tools such as zeroheight sell a single destination for design and code docs. That is a reasonable product, but the claims come from a vendor, so weigh them with that in mind.
+- Product owners and researchers write best in tools they already use.
+
+## What would change this
+
+- If more than a few non engineers must edit the playbook weekly, move the playbook to Confluence or Notion and keep Storybook for reference.
+- If the company has a docs platform with search across everything, publish Storybook into it and keep the rule.
+- If Storybook build time or hosting becomes a burden, move the narrative pages to a docs site built with the same tokens.
+
+## What was not verified
+
+Some vendor and practitioner pages could not be fetched here, so parts rest on search summaries. No team has compared these options on this system. Notion and Confluence are not connected to this prototype.
+
+<PageNav title="Method/Where documentation lives" />

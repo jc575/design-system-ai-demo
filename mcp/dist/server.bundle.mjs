@@ -36889,6 +36889,14 @@ server.registerTool("get_product", {
   const f = filesIn("docs/products").find((p) => p.split("/").pop().replace(/\.md$/, "") === name.toLowerCase());
   return f ? text(read2(f)) : fail(`No product called "${name}". Call list_products.`);
 });
+server.registerTool("list_skills", {
+  description: "List the skills in this project (.claude/skills) with when to use each. Use this to find the right skill before starting a repeatable job such as onboarding, shipping a design or writing knowledge.",
+  inputSchema: {}
+}, async () => {
+  if (!has(".claude/skills")) return text("This project has no .claude/skills folder.");
+  const skills = readdirSync2(join3(ROOT, ".claude/skills")).filter((d) => has(`.claude/skills/${d}/SKILL.md`)).map((d) => ({ skill: d, ...parseFrontmatter(read2(`.claude/skills/${d}/SKILL.md`)).meta, path: `.claude/skills/${d}/SKILL.md` }));
+  return text(skills.map(({ skill, description, path }) => ({ skill, use_when: description, path })));
+});
 server.registerTool("list_sources", {
   description: "List where information lives OUTSIDE the repo (Confluence, Notion, Figma, Jira, a docs site) and how to reach it. Use this when the repo does not hold the answer, then use the matching connector to read the source.",
   inputSchema: {}

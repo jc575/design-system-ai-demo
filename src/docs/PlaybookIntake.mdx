@@ -1,0 +1,72 @@
+import { Meta } from '@storybook/blocks';
+import { Doc, Callout, Steps, PageNav } from './blocks';
+
+<Meta title="Playbook/Intake and requests" />
+
+# Intake and requests
+
+Intake is how a need becomes work. It fails when there are three places to ask, or when nobody answers. This page says where to ask, what happens next, and how it ties to the tools a company already has.
+
+## One front door
+
+All requests to the system go through one form: **System request** in the GitHub repo. It asks four things:
+
+<Doc>
+
+| Question | Why it asks |
+| --- | --- |
+| What job must it do? | So the team solves the problem, not the picture |
+| What did you try first? | Most requests are met by something that exists |
+| How far does it reach? | One product, several, or all. This sets who decides |
+| Links | Figma frames, product file, research |
+
+</Doc>
+
+A second form, **Product knowledge**, is for adding or fixing a product file.
+
+## What happens after you ask
+
+<Steps items={[
+  ['Triage, within 5 working days', 'The core owner reads it and labels it: answer, small change, new part, or not now. The requester always gets a reply.'],
+  ['Shape', 'If an existing part does the job, the answer is a link. If not, the core owner and an engineer shape a proposal.'],
+  ['Decide', 'By reach: one product is decided by that product team. Several or all go to the core owner, with a written reason.'],
+  ['Build and check', 'The pull request goes through the checks and a code owner review.'],
+  ['Close the loop', 'The requester is told what shipped, in plain words, with a link.']
+]} />
+
+## How it ties to a tracker
+
+The form is a good start for one team. A company usually already has a tracker. The rule is the same: **one system of record**. Pick one.
+
+<Doc>
+
+| Option | Fits when | What you do |
+| --- | --- | --- |
+| GitHub Issues | The team lives in GitHub | Use the forms as they are |
+| Jira or Jira Service Management | The company tracks work in Jira | Create a request type with the same four fields. Link each ticket to its pull request. Use a connector so Claude can read tickets |
+| Microsoft Lists | The company is on Microsoft 365 and non engineers need to file | A list with the same four columns and a Power Automate flow that opens the GitHub issue, or the other way round |
+| Notion database | The company is on Notion | A database with the same four properties, a status column, and a link to the pull request |
+
+</Doc>
+
+Whichever you pick, do not run two. A request that lives in a form and a ticket will be answered in neither.
+
+## What makes intake work
+
+- A named person answers within the agreed time. Without that, people stop asking.
+- Requests are visible to everyone who might have the same need. Duplicates show real demand.
+- Statuses are few: new, answered, accepted, building, shipped, declined.
+- A monthly look at what was asked, how long it took, and what was declined. Declined requests tell you what to document.
+
+## Measures
+
+- Time to first reply.
+- Share of requests answered by an existing part.
+- Time from accepted to shipped.
+- Requests per month, by product.
+
+<Callout title="What exists and what does not">
+The two GitHub forms exist and the checks keep them valid. Jira, Microsoft Lists and Notion versions are not built here. They need a company account, a decision on the system of record, and an owner. The measures are not collected anywhere yet.
+</Callout>
+
+<PageNav title="Playbook/Intake and requests" />

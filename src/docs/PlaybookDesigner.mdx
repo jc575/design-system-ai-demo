@@ -1,0 +1,85 @@
+import { Meta } from '@storybook/blocks';
+import { Doc, Callout, Steps, PageNav } from './blocks';
+
+<Meta title="Playbook/Designer" />
+
+# Designer
+
+A designer on this system turns a user need into a design that already uses the parts that exist, and brings back new parts only when the old ones cannot do the job.
+
+## What you own
+
+- The design of your product: flows, screens, content.
+- The Figma file for your work, kept to the system's library.
+- The product file in `docs/products/` for the part about who it is for and what good looks like.
+- The request when the system lacks something you need.
+
+## What you do not own
+
+- Token values, component code and release dates. The core owner and engineers decide those.
+- Whether a thing is accessible. Everyone owns it, and the checks enforce the floor.
+
+## Your tools
+
+<Doc>
+
+| Tool | You use it to |
+| --- | --- |
+| Figma library | Build screens from components and variables |
+| Storybook | See how a component behaves, with keyboard and dark mode, and copy its guidance |
+| Claude with the plugin | Ask which token to use, check contrast, find a decision, start a request |
+| System request form | Ask for something new or different |
+
+</Doc>
+
+## First week
+
+<Steps items={[
+  ['Day 1', 'Read Introduction and Use it in code. Install the Claude plugin if your company has it (the Onboarding by role page shows how).'],
+  ['Day 2', 'Open the Figma library. Find a Button and a TextField. Check that the property names match the Storybook controls.'],
+  ['Day 3', 'Read the product file for your product. Fix one thing that is wrong. That is your first contribution.'],
+  ['Day 4', 'Pick a small real screen. Build it only from library parts. Note every time you wanted something that was missing.'],
+  ['Day 5', 'File one System request for the most important missing thing. Include the job it must do, not the look.']
+]} />
+
+## Working on a screen
+
+1. Check the product file, so you know the audience and the success measure.
+2. Look for an existing component or pattern first. Most needs are already met.
+3. Use semantic tokens through the library variables. Never type a color or size.
+4. Check the states: empty, loading, error, long text, narrow screen, dark mode.
+5. Check the keyboard order and the reading order before you hand off.
+6. Write the content in plain words. Say what happened and what to do next.
+7. Hand off with the `ship-design` skill, or a link to the frames and a note of what is new.
+
+## Contributing
+
+- **Small:** a fix to a doc or a product file goes through a normal pull request.
+- **Medium:** a new variant or state starts as a System request. The core owner shapes it, an engineer builds it, you review the result.
+- **Large:** a new component needs a short written proposal with the user problem, what exists today, and why it is not enough. Expect questions.
+
+## Moving to another project
+
+- Carry over: your Figma library link, your habit of reading the product file first, and the checks.
+- Leave behind: copied styles. If you hand copied a color into your file, the next system will not know it.
+- On day one of the new project, read its `AGENTS.md`, its catalog and its product file. If they do not exist, that is the first thing to write.
+
+## Best practices
+
+- Design the empty, error and long text states before the happy path. Most real use hits them.
+- Use words for status, not color alone (WCAG 1.4.1).
+- Do not make a custom date picker or dropdown unless the product needs something the native one cannot do.
+- Prefer the smallest change that solves the problem. A new variant costs more than it looks like, because someone maintains it forever.
+
+## How you know it is working
+
+- Time from design done to design shipped.
+- Share of screens built only from library parts.
+- Number of requests answered with "use this existing part".
+- Accessibility defects found after release.
+
+<Callout title="Not measured yet">
+These measures are a proposal. No team has used this system, so there are no numbers. Pick a baseline in the first month and measure against that.
+</Callout>
+
+<PageNav title="Playbook/Designer" />

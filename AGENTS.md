@@ -53,6 +53,7 @@ A person checks: prop names match Figma, `npm run check` passes, keyboard walkth
 - Auditing for drift: `.claude/skills/audit-tokens/SKILL.md`.
 - Writing or updating knowledge files: `.claude/skills/write-knowledge/SKILL.md`.
 - Taking a finished design to reviewed code: `.claude/skills/ship-design/SKILL.md`. Helping someone who is new: `.claude/skills/onboard/SKILL.md`.
+- Do not know what exists: `docs/ai/catalog.md`, or call `list_skills`. Where documentation lives and why: ADR 0004.
 - Product context before designing for a product: `docs/products/`. Information that lives in Confluence, Notion or Figma: `docs/ai/external-sources.md`.
 - If the `design-system` MCP server is connected, use its tools instead of guessing: `find_token`, `check_contrast`, `get_decision`, `list_knowledge`, `list_components`, `list_products`, `get_product`, `list_sources`, `run_checks`.
 

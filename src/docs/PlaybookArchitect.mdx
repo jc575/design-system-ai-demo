@@ -1,0 +1,71 @@
+import { Meta } from '@storybook/blocks';
+import { Doc, Callout, Steps, PageNav } from './blocks';
+
+<Meta title="Playbook/Architect" />
+
+# Architect
+
+An architect on this system decides the boundaries: what is shared across products, what is not, and what must never break. The job is to make future change cheap.
+
+## What you own
+
+- Decision records (ADRs) for anything hard to undo.
+- The shape of the system: layers of tokens, how products consume it, how it versions.
+- Integration points: the server, Figma, the tracker, and the documentation tools.
+- The list of risks and the revisit triggers.
+
+## What you do not own
+
+- Component details. Engineers own them, inside your boundaries.
+- Priority. Product owners and the core owner set it.
+
+## Your tools
+
+<Doc>
+
+| Tool | You use it to |
+| --- | --- |
+| `docs/adr/` | Write down a decision, what was rejected, and when to revisit |
+| `get_decision` (server) | Check whether a question was already decided |
+| `docs/ai/external-sources.md` | Decide where a kind of truth lives |
+| Release rules in `docs/ai/maintainers.md` | Decide what is a major, minor or patch change |
+
+</Doc>
+
+## First week
+
+<Steps items={[
+  ['Day 1', 'Read every ADR. Note which ones have a revisit trigger that may have fired.'],
+  ['Day 2', 'Read the Scaling and Running it as a team pages. List which parts you doubt.'],
+  ['Day 3', 'Map the real consumers: which products and which frameworks use the system. Write what you find into `docs/products/`.'],
+  ['Day 4', 'Review the token layers and the version rules with the core owner. Say what breaks if a token is renamed.'],
+  ['Day 5', 'Write your first ADR, even a small one, so the team sees the format.']
+]} />
+
+## Writing a decision record
+
+1. Context: the problem and the constraints, in plain words.
+2. Decision: what we do, numbered.
+3. Why: the reasons, with evidence.
+4. What we rejected, and why. This is the part people skip and the part that saves the most time later.
+5. When to revisit: a trigger a person can check, such as "more than one team contributes" or "two frameworks need the same tokens".
+
+## Moving to another project
+
+- Reuse the format and the questions, not the answers. Your last ADR may be wrong for this company.
+- Start by finding the three decisions that are expensive to reverse and writing them down.
+
+## Best practices
+
+- Decide late on what is hard to reverse, and early on what blocks others.
+- Prefer boring parts: native elements, standard formats, plain files.
+- Say what would change your mind. A decision with no trigger becomes a rule nobody questions.
+- Check the cost of ownership. Every shared part has a maintainer for life.
+
+## How you know it is working
+
+- Questions answered by an existing ADR instead of a meeting.
+- Changes that stay inside a layer instead of breaking every product.
+- Decisions with a revisit trigger that was actually checked.
+
+<PageNav title="Playbook/Architect" />

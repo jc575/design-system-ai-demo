@@ -1,0 +1,64 @@
+import { Meta } from '@storybook/blocks';
+import { Doc, Callout, PageNav } from './blocks';
+
+<Meta title="Playbook/Working agreements" />
+
+# Working agreements
+
+Four roles share one system. These agreements say who decides, who is asked, and what each role promises the others. Write your own names next to them. An agreement nobody signed is a wish.
+
+## Who decides what
+
+<Doc>
+
+| Decision | Designer | Engineer | Architect | Product owner | Core owner |
+| --- | --- | --- | --- | --- | --- |
+| What problem a product solves | Consulted | Informed | Informed | **Decides** | Informed |
+| How a screen is designed | **Decides** | Consulted | Informed | Consulted | Informed |
+| Whether a component is built to spec | Consulted | **Decides** | Informed | Informed | Consulted |
+| A new shared token or component | Consulted | Consulted | Consulted | Consulted | **Decides** |
+| A rename or removal | Consulted | Consulted | **Recommends** | Informed | **Decides** |
+| Where a kind of information lives | Informed | Consulted | **Decides** | Consulted | Informed |
+| Whether work is ready to ship | Consulted | **Decides** | Informed | Accepts | Informed |
+
+</Doc>
+
+Exactly one role decides each row. If two roles decide, nobody does. This is a starting point for a team to argue over and change.
+
+## What each role promises the others
+
+<Doc>
+
+| From | To | Promise |
+| --- | --- | --- |
+| Designer | Engineer | Frames use only library parts, show every state, and mark what is new |
+| Designer | Product owner | Designs trace to a job and a success measure in the product file |
+| Engineer | Designer | Say within two working days if a design cannot be built from the system, and why |
+| Engineer | Product owner | Release notes in plain words, with what changed for users |
+| Product owner | Designer and engineer | Requests state the job, the evidence and the measure. No solution disguised as a request |
+| Architect | Everyone | Decisions are written down with what was rejected and when to revisit |
+| Core owner | Everyone | Answer every request within a week, even if the answer is "not now" |
+
+</Doc>
+
+## Rules for working together
+
+- **Handoff is a conversation, then a document.** The designer and engineer look at the screens together first.
+- **No surprises in review.** If a pull request adds a new part, the request was already accepted.
+- **Disagreement goes in writing.** Write the options and the evidence. If it is not settled in a week, the row owner decides and records why.
+- **Say no with a reason and an alternative.**
+
+## The handoff checklist
+
+1. Frames use library components and variables. Anything new is marked.
+2. States shown: default, hover, focus, disabled, error, empty, loading, long text.
+3. Keyboard order and focus noted.
+4. Content written in plain words.
+5. Product file linked, with the success measure.
+6. Dark mode checked.
+
+<Callout title="Not tested">
+No real team has signed these agreements. They are a first draft built from common practice. Expect the table to change within a month of use. That is the point of writing it down.
+</Callout>
+
+<PageNav title="Playbook/Working agreements" />

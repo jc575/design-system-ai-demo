@@ -34,10 +34,10 @@ export const FilterAndChooseWithKeyboard: Story = {
   play: async ({ canvasElement }) => {
     const input = within(canvasElement).getByRole('combobox', { name: 'Assign to' });
     await userEvent.click(input);
-    await userEvent.keyboard('ma');
+    await userEvent.keyboard('may');
     await expect(input).toHaveAttribute('aria-expanded', 'true');
     const list = within(canvasElement).getByRole('listbox');
-    await expect(within(list).getAllByRole('option')).toHaveLength(1); // "Maya Chen" only
+    await expect(within(list).getAllByRole('option')).toHaveLength(1); // only Maya Chen contains "may"
     await userEvent.keyboard('{ArrowDown}');
     await userEvent.keyboard('{Enter}');
     await expect(input).toHaveValue('Maya Chen');

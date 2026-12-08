@@ -1,0 +1,71 @@
+import { Meta } from '@storybook/blocks';
+import { Doc, Callout, Steps, PageNav } from './blocks';
+
+<Meta title="Playbook/Product owner" />
+
+# Product owner
+
+A product owner on this system keeps the answer to "what is this for, who is it for, and how will we know it works?" true and current. Everyone else builds on that answer.
+
+## What you own
+
+- The product file in `docs/products/`: problem, audience, scope, success measures, status.
+- Priority of requests that touch your product.
+- Acceptance: whether the shipped result does the job.
+
+## What you do not own
+
+- How the part is designed or built. You say the job and the measure. Designers and engineers choose the solution.
+- The system roadmap. You influence it through requests and evidence.
+
+## Your tools
+
+<Doc>
+
+| Tool | You use it to |
+| --- | --- |
+| `docs/products/<name>.md` | State scope and success in one place AI tools and people both read |
+| The System request form | Ask the system for something and say why |
+| Confluence or Notion | Keep requirements, research and notes. Link them from the product file |
+| The tracker (Jira or similar) | Track work in flight. The product file links, never copies |
+| Claude with the plugin | Draft or update a product file with the `write-knowledge` skill |
+
+</Doc>
+
+## First week
+
+<Steps items={[
+  ['Day 1', 'Read your product file. If it does not exist, copy the template and fill the seven sections.'],
+  ['Day 2', 'Read Working agreements and Intake and requests. Learn what to put in a request so it is answered fast.'],
+  ['Day 3', 'Meet your designer and your engineer. Agree where each of your documents lives.'],
+  ['Day 4', 'Write down the success measure and where the number comes from. Check that someone can really get that number.'],
+  ['Day 5', 'Review the open requests for your product. Order them by user value and say why.']
+]} />
+
+## What a good request looks like
+
+- The job: "A reviewer must assign twenty findings at once." Not "add a bulk button".
+- Who: which users, how many, how often.
+- Evidence: a number, a quote, a support ticket.
+- Constraint: a date, a regulation, a dependency.
+- Measure: how you will know it worked.
+
+## Moving to another product
+
+- Hand over the product file, the links and the open requests. A person who reads only the product file should understand the product in ten minutes.
+- Set the status to paused or retired when you leave a product with no owner. Do not leave it marked active.
+
+## Best practices
+
+- Write success measures that can go down as well as up. A measure that cannot fail tells you nothing.
+- Say what is out of scope. It saves more arguments than what is in scope.
+- Bring evidence of the problem, not only the solution you picked.
+- Keep the product file short enough that you will actually update it.
+
+## How you know it is working
+
+- A new team member understands the product from the file alone.
+- Requests arrive with a job, evidence and a measure.
+- Product files are reviewed on the 90 day schedule without reminders.
+
+<PageNav title="Playbook/Product owner" />

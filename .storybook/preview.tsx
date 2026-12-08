@@ -48,7 +48,9 @@ const preview: Preview = {
           'Ecosystem',
           ['How it all connects'],
           'Method',
-          ['Start here', 'How naming works', 'Which token do I use', 'Decision log', 'Scaling and contribution', 'Running it as a team', 'Onboarding by role', 'Operating the ecosystem', 'From design to production', 'How knowledge is written for agents', 'Research and sources'],
+          ['Start here', 'How naming works', 'Which token do I use', 'Decision log', 'Scaling and contribution', 'Where documentation lives', 'Running it as a team', 'Onboarding by role', 'Operating the ecosystem', 'From design to production', 'How knowledge is written for agents', 'Research and sources'],
+          'Playbook',
+          ['Where everything lives', 'Designer', 'Engineer', 'Architect', 'Product owner', 'Working agreements', 'Intake and requests', 'Skills library', 'Kits', 'Figma library'],
           'Foundations',
           [
             'Start here',

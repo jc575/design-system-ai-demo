@@ -37,7 +37,7 @@ Expected: `get_decision` returns ADR-013: right aligned, tertiary then secondary
 
 **5. It proves its own work (45 seconds).**
 Ask: *"Run the checks."*
-Expected: `run_checks` returns PASS, with 199 primitives, 86 semantic tokens, 96 contrast checks (48 pairs in two themes), 37 docs pages, context files and Figma export all current.
+Expected: `run_checks` returns PASS, with 199 primitives, 86 semantic tokens, 102 contrast checks (51 pairs in two themes), 61 docs pages, context files and Figma export all current.
 
 **6. Show that it can break, and the check catches it (45 seconds).**
 Break a link in `docs/ai/source-map.md`, run `npm run check:ai-docs`, show it fail, then undo. Say: "Files advise. Scripts enforce."

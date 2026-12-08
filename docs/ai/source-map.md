@@ -29,6 +29,7 @@ Open this only when a question spans more than one area, or you need to find whe
 | `.claude-plugin/` | The plugin and marketplace manifests that package the skills and the server for a team | Distributing this to other people |
 | `src/docs/MethodKnowledge.mdx` | How knowledge is written for agents: kinds, shape, delivery, research | Writing or reviewing any knowledge file |
 | `docs/products/` | One file per product: problem, who it is for, success measures, scope, decisions, handoff notes | Before designing or building for a product |
+| `docs/ai/catalog.md` | Generated list of every skill, tool, knowledge file, form and automation | You do not know what exists or what it is called |
 | `docs/ai/external-sources.md` | Where truth lives outside the repo (Confluence, Notion, Figma, tickets) and how to reach it | The repo does not hold the answer |
 | `docs/ai/onboarding.md` | A short path per role for someone new | Getting someone set up |
 | `docs/ai/maintainers.md` | Roles, the rhythm, how a release works, what happens when an owner leaves | Ownership, review or release questions |

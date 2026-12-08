@@ -18,16 +18,30 @@ const axeSource = readFileSync(new URL('../node_modules/axe-core/axe.min.js', im
 // CHROMIUM_PATH lets a machine that already has Chromium skip the download. Unset, Playwright uses its own.
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const page = await browser.newPage();
+// Listen to Storybook's own channel from the first moment of each page load.
+await page.addInitScript(() => {
+  window.__sb = { done: false, error: null };
+  const t = setInterval(() => {
+    const ch = window.__STORYBOOK_ADDONS_CHANNEL__;
+    if (!ch) return;
+    clearInterval(t);
+    ch.on('storyRendered', () => { window.__sb.done = true; });
+    for (const e of ['playFunctionThrewException', 'storyThrewException', 'storyErrored', 'storyMissing']) {
+      ch.on(e, (x) => { window.__sb.error = `${e}: ${String(x?.message ?? JSON.stringify(x)).slice(0, 200)}`; window.__sb.done = true; });
+    }
+  }, 1);
+});
 const report = [];
 let violations = 0;
 for (const theme of ['light', 'dark']) {
   for (const s of stories) {
     await page.goto(`${base}/iframe.html?id=${s.id}&viewMode=story&globals=theme:${theme}`);
     await page.waitForSelector('#storybook-root *', { timeout: 10000 });
-    // stories with a play function run it after render: wait longer, then fail if Storybook shows an error
-    await page.waitForTimeout(s.tags?.includes('play-fn') ? 1500 : 250);
-    const playError = await page.evaluate(() => (document.body.classList.contains('sb-show-errordisplay') ? document.querySelector('#error-message')?.textContent?.slice(0, 200) ?? 'unknown error' : null));
-    if (playError) { violations++; report.push({ story: s.id, theme, violations: [{ id: 'play-function-failed', impact: 'serious', help: playError, nodes: 1 }] }); continue; }
+    // Wait until Storybook says the story finished rendering AND its play function ran. A throwing play function is a failure.
+    await page.waitForFunction(() => window.__sb?.done, null, { timeout: 20000 });
+    await page.waitForTimeout(150);
+    const playError = await page.evaluate(() => window.__sb.error);
+    if (playError) { violations++; report.push({ story: s.id, theme, violations: [{ id: 'story-or-play-failed', impact: 'serious', help: playError, nodes: 1 }] }); continue; }
     await page.evaluate(axeSource);
     const result = await page.evaluate(async () => {
       const r = await window.axe.run('#storybook-root', { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] } });
