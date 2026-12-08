@@ -28,6 +28,13 @@ Open this only when a question spans more than one area, or you need to find whe
 | `mcp/server.mjs` | The MCP server: tools that answer from the live repo (tokens, contrast, decisions, knowledge, components, checks). `.mcp.json` starts it | Lookups instead of guessing |
 | `.claude-plugin/` | The plugin and marketplace manifests that package the skills and the server for a team | Distributing this to other people |
 | `src/docs/MethodKnowledge.mdx` | How knowledge is written for agents: kinds, shape, delivery, research | Writing or reviewing any knowledge file |
+| `docs/products/` | One file per product: problem, who it is for, success measures, scope, decisions, handoff notes | Before designing or building for a product |
+| `docs/ai/external-sources.md` | Where truth lives outside the repo (Confluence, Notion, Figma, tickets) and how to reach it | The repo does not hold the answer |
+| `docs/ai/onboarding.md` | A short path per role for someone new | Getting someone set up |
+| `docs/ai/maintainers.md` | Roles, the rhythm, how a release works, what happens when an owner leaves | Ownership, review or release questions |
+| `docs/ai/portability.md` | What travels to another product, system or company, and how chat reaches the server | Moving, or running more than one system |
+| `.github/workflows/` | The checks that run on every pull request and the monthly knowledge review | Why a pull request is red, or how staleness is found |
+| `CHANGELOG.md` | What changed in each version | Releasing, or asking what changed |
 | `docs/demo/interview-demo.md` | The verified step by step demo | Presenting the ecosystem |
 | `docs/ai/scope.md` | What we build next and when it is done | Deciding what to work on |
 | `docs/ai/evals.md` | Cold start tasks that test whether these files change agent behavior | Changing any context file |
@@ -52,3 +59,7 @@ Open this only when a question spans more than one area, or you need to find whe
 | Docs pages are ordered and navigable | `npm run check:pages` |
 | These context files point at real things | `npm run check:ai-docs` |
 | Figma variables match the tokens | `npm run check:figma-export` |
+| The MCP server and its bundle answer correctly | `npm run check:mcp` |
+| No knowledge file has gone unreviewed for 90 days | `npm run check:stale` (monthly, in CI) |
+| Setup on a new machine works | `npm run doctor` |
+| The kit works in an empty folder | `npm run export:kit`, then its own `npm run check` |

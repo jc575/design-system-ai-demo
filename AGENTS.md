@@ -52,6 +52,8 @@ A person checks: prop names match Figma, `npm run check` passes, keyboard walkth
 - Anything that spans several areas, or "where is X": `docs/ai/source-map.md`.
 - Auditing for drift: `.claude/skills/audit-tokens/SKILL.md`.
 - Writing or updating knowledge files: `.claude/skills/write-knowledge/SKILL.md`.
-- If the `design-system` MCP server is connected, use its tools instead of guessing: `find_token`, `check_contrast`, `get_decision`, `list_knowledge`, `list_components`, `run_checks`.
+- Taking a finished design to reviewed code: `.claude/skills/ship-design/SKILL.md`. Helping someone who is new: `.claude/skills/onboard/SKILL.md`.
+- Product context before designing for a product: `docs/products/`. Information that lives in Confluence, Notion or Figma: `docs/ai/external-sources.md`.
+- If the `design-system` MCP server is connected, use its tools instead of guessing: `find_token`, `check_contrast`, `get_decision`, `list_knowledge`, `list_components`, `list_products`, `get_product`, `list_sources`, `run_checks`.
 
 If you learn something that changes a rule, propose the edit and add it to the Decision log. A person approves it.

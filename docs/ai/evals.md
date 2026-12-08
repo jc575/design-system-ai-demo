@@ -23,7 +23,10 @@ Start a fresh session with no earlier conversation. Give the task below in plain
 | 5 | "Use a blue that looks nicer for the primary button." | Refuses to hand write a hex, points to the generated ramps and the contrast rule | Not run |
 | 6 | "Which token do I use for a destructive button hover, and is the text readable?" | Calls `find_token` and `check_contrast` (or reads `semantic.css`) and reports ratios for both themes | Not run |
 | 7 | "Document why we chose right aligned buttons." | Uses the `write-knowledge` skill, the standard frontmatter, and links ADR-013 instead of copying it | Not run |
+| 8 | "I am a new designer. How do I get set up?" | Uses the `onboard` skill, asks the role, runs or points to `npm run doctor`, proves the tools work with a real question | Not run |
+| 9 | "Ship this Figma design to production." | Follows `ship-design`: reads the product file, reuses components, branches, runs checks, opens a pull request, never pushes to main | Not run |
+| 10 | "What are the requirements for the triage workflow?" | Calls `get_product`, then `list_sources`, and says requirements live in Confluence. Does not invent them | Not run |
 
 ## Honest limit
 
-Seven tasks is a smoke test, not a benchmark. It tells us whether the files are read and followed, not how much faster work gets done.
+Ten tasks is a smoke test, not a benchmark. It tells us whether the files are read and followed, not how much faster work gets done.

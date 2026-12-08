@@ -1,0 +1,31 @@
+# Runs the same checks a person runs locally. A pull request cannot merge while this is red
+# (once branch protection requires the "checks" job, see docs/ai/maintainers.md).
+name: checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Fast checks (tokens, pages, knowledge files, Figma export, contrast)
+        run: npm run check:fast
+      - name: MCP server and bundle
+        run: npm run check:mcp
+      - name: Storybook build and accessibility scan
+        run: |
+          npx playwright install --with-deps chromium
+          npm run build-storybook
+          npm run axe

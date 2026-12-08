@@ -15,7 +15,8 @@ const stories = Object.values(index.entries).filter((e) => e.type === 'story');
 const docs = Object.values(index.entries).filter((e) => e.type === 'docs');
 const axeSource = readFileSync(new URL('../node_modules/axe-core/axe.min.js', import.meta.url), 'utf8');
 
-const browser = await chromium.launch();
+// CHROMIUM_PATH lets a machine that already has Chromium skip the download. Unset, Playwright uses its own.
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const page = await browser.newPage();
 const report = [];
 let violations = 0;

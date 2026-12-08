@@ -1,13 +1,17 @@
 {
   "name": "ds-ecosystem",
-  "version": "0.1.0",
-  "description": "Design system knowledge for AI tools: skills for building components and auditing tokens, plus an MCP server that answers from the live repo (tokens, contrast, decisions, components, checks).",
-  "author": { "name": "Jeremy Candelario" },
+  "version": "0.2.0",
+  "description": "Design system knowledge for AI tools: skills for building components, auditing tokens, writing knowledge, onboarding people and shipping a design, plus an MCP server that answers from the live repo (knowledge, products, sources, tokens, contrast, decisions, components, checks).",
+  "author": {
+    "name": "Jeremy Candelario"
+  },
   "skills": "./.claude/skills",
   "mcpServers": {
     "design-system": {
       "command": "node",
-      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/dist/server.bundle.mjs"]
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/mcp/dist/server.bundle.mjs"
+      ]
     }
   }
 }

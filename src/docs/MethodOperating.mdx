@@ -1,0 +1,64 @@
+import { Meta } from '@storybook/blocks';
+import { Doc, Callout, Steps, PageNav } from './blocks';
+
+<Meta title="Method/Operating the ecosystem" />
+
+# Operating the ecosystem
+
+This page answers one question: **how does this stay alive when it is not one person's side project?**
+
+Each question below is one a team will ask. Each answer says what exists, what is automatic, and what is still a person's job.
+
+## The questions and the honest answers
+
+<Doc>
+
+| Question | Answer | Status |
+| --- | --- | --- |
+| Does it work for a team of designers? | The knowledge lives in one repo. Designers read it through their AI tool and Figma, and contribute through issue forms, no git needed | Built. Not tried with a team |
+| How do people contribute product work? | One file per product in docs/products/ with the same seven sections. A check fails if a section is missing. Anyone can use the Product knowledge form | Built |
+| How is version control handled? | Git holds every change. A version, a changelog entry and the plugin version must agree, and a check fails if they do not. Decisions are numbered records | Built |
+| Who maintains it? | Named roles in docs/ai/maintainers.md. Every file has an owner. A monthly workflow opens an issue for files not reviewed in 90 days | Built. One person holds every role today |
+| How do designers retrieve product information? | Ask the AI tool. The server answers from product files and decision records. For requirements and research it points to the source | Built for the repo. Not connected to Confluence or Notion |
+| Is it connected to Confluence or Notion? | Not in this prototype. The plan is the vendor connector in Claude, with docs/ai/external-sources.md as the map | Not built |
+| What if I move to another product? | Hand the product file over with its handoff notes, change the owner line | Written down |
+| What if there are several design systems? | One server serves one system, chosen by DS_ROOT. Register one server per system. Two systems must record how they relate | Built and tested with two projects |
+| What if I change companies? | npm run export:kit writes a clean project with no content from anywhere else | Built and tested on an empty folder |
+| Do architects, product owners and engineers get served? | Each has a path in the onboarding page and a door into the same files | Built |
+
+</Doc>
+
+## Version control, in practice
+
+<Steps items={[
+  ['Every change is a pull request', 'Nothing lands on main directly. The template asks whether an AI tool drafted it.'],
+  ['The checks run on their own', 'A workflow runs the same checks as npm run check on every pull request.'],
+  ['A code owner approves', 'The ownership file names who. Making the checks and the approval required is a repository setting an admin must turn on. It is not on yet.'],
+  ['A release is a version, a changelog line and a tag', 'The size follows the rules on the Scaling page: new is minor, value change is a patch, rename or removal is major with an alias.'],
+  ['People update the plugin', 'claude plugin marketplace update pulls the new version.']
+]} />
+
+## Where information lives
+
+Rule: one truth lives in one place.
+
+<Doc>
+
+| Kind of truth | Lives in | The ecosystem does |
+| --- | --- | --- |
+| Rules, decisions, product summaries | This repo | Serves them through files, the server and the plugin |
+| Requirements, research, meeting notes | Confluence or Notion | Links to them. The vendor connector reads them |
+| Variables and components | Figma | Exports variables and checks they match code |
+| Work in flight | A tracker | Links to it |
+| The live system | Storybook | Publishes it on every merge |
+
+</Doc>
+
+## What would make this fail
+
+- **No time.** If nobody has hours for it, the knowledge goes stale. The monthly review makes staleness visible, but a person must act on it.
+- **One owner.** One person on vacation freezes the queue. Add a second code owner first.
+- **Copies.** The first time someone pastes a requirements page into the repo, there are two truths. Link instead.
+- **Tools that ignore the files.** A file can ask. Only a check can enforce.
+
+<PageNav title="Method/Operating the ecosystem" />

@@ -1,6 +1,6 @@
 {
   "name": "design-system-ai-demo",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "A rules-driven design system prototype: token methodology, foundations, three components, Storybook docs.",
@@ -22,7 +22,10 @@
     "check:fast": "npm run lint:tokens && npm run check:pages && npm run check:ai-docs && npm run check:figma-export && npm run contrast",
     "check:mcp": "node scripts/build-mcp.mjs --check && node scripts/check-mcp.mjs && node scripts/check-mcp.mjs mcp/dist/server.bundle.mjs",
     "mcp": "node mcp/server.mjs",
-    "build:mcp": "node scripts/build-mcp.mjs"
+    "build:mcp": "node scripts/build-mcp.mjs",
+    "check:stale": "node scripts/check-stale.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "export:kit": "node scripts/export-kit.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",
@@ -42,8 +45,9 @@
     "@types/react": "^18.3.31",
     "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "^4.7.0",
-    "axe-core": "^4.14.0",
+    "axe-core": "^4.14.1",
     "esbuild": "^0.28.2",
+    "playwright": "^1.65.2",
     "remark-gfm": "^4.0.1",
     "storybook": "^8.6.19",
     "typescript": "^7.0.2",

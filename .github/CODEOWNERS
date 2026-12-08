@@ -20,3 +20,10 @@
 
 # Components: a contributing team may build, the core owner approves
 /src/components/                 @jc575
+
+# Product knowledge. Each product file also names its own owner in its frontmatter
+/docs/products/                  @jc575
+
+# The server, the plugin and the checks that deliver knowledge to AI tools
+/mcp/                            @jc575
+/.claude-plugin/                 @jc575

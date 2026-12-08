@@ -6,6 +6,14 @@ var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __esm = (fn, res, err) => function __init() {
+  if (err) throw err[0];
+  try {
+    return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+  } catch (e) {
+    throw err = [e], e;
+  }
+};
 var __commonJS = (cb, mod) => function __require() {
   try {
     return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
@@ -3912,50 +3920,50 @@ var require_fast_uri = __commonJS({
       schemelessOptions.skipEscape = true;
       return serialize(resolved, schemelessOptions);
     }
-    function resolveComponent(base, relative2, options, skipNormalization) {
+    function resolveComponent(base, relative, options, skipNormalization) {
       const target = {};
       if (!skipNormalization) {
         base = parse3(serialize(base, options), options);
-        relative2 = parse3(serialize(relative2, options), options);
+        relative = parse3(serialize(relative, options), options);
       }
       options = options || {};
-      if (!options.tolerant && relative2.scheme) {
-        target.scheme = relative2.scheme;
-        target.userinfo = relative2.userinfo;
-        target.host = relative2.host;
-        target.port = relative2.port;
-        target.path = removeDotSegments(relative2.path || "");
-        target.query = relative2.query;
+      if (!options.tolerant && relative.scheme) {
+        target.scheme = relative.scheme;
+        target.userinfo = relative.userinfo;
+        target.host = relative.host;
+        target.port = relative.port;
+        target.path = removeDotSegments(relative.path || "");
+        target.query = relative.query;
       } else {
-        if (relative2.userinfo !== void 0 || relative2.host !== void 0 || relative2.port !== void 0) {
-          target.userinfo = relative2.userinfo;
-          target.host = relative2.host;
-          target.port = relative2.port;
-          target.path = removeDotSegments(relative2.path || "");
-          target.query = relative2.query;
+        if (relative.userinfo !== void 0 || relative.host !== void 0 || relative.port !== void 0) {
+          target.userinfo = relative.userinfo;
+          target.host = relative.host;
+          target.port = relative.port;
+          target.path = removeDotSegments(relative.path || "");
+          target.query = relative.query;
         } else {
-          if (!relative2.path) {
+          if (!relative.path) {
             target.path = base.path;
-            if (relative2.query !== void 0) {
-              target.query = relative2.query;
+            if (relative.query !== void 0) {
+              target.query = relative.query;
             } else {
               target.query = base.query;
             }
           } else {
-            if (relative2.path[0] === "/") {
-              target.path = removeDotSegments(relative2.path);
+            if (relative.path[0] === "/") {
+              target.path = removeDotSegments(relative.path);
             } else {
               const baseHasAuthority = base.userinfo !== void 0 || base.host !== void 0 || base.port !== void 0;
               if (baseHasAuthority && !base.path) {
-                target.path = "/" + relative2.path;
+                target.path = "/" + relative.path;
               } else if (!base.path) {
-                target.path = relative2.path;
+                target.path = relative.path;
               } else {
-                target.path = base.path.slice(0, base.path.lastIndexOf("/") + 1) + relative2.path;
+                target.path = base.path.slice(0, base.path.lastIndexOf("/") + 1) + relative.path;
               }
               target.path = base.scheme === void 0 && !baseHasAuthority && target.path[0] !== "/" ? removeDotSegmentsRelative(target.path) : removeDotSegments(target.path);
             }
-            target.query = relative2.query;
+            target.query = relative.query;
           }
           target.userinfo = base.userinfo;
           target.host = base.host;
@@ -3963,7 +3971,7 @@ var require_fast_uri = __commonJS({
         }
         target.scheme = base.scheme;
       }
-      target.fragment = relative2.fragment;
+      target.fragment = relative.fragment;
       return target;
     }
     function equal(uriA, uriB, options) {
@@ -7253,6 +7261,156 @@ var require_dist = __commonJS({
     module.exports = exports = formatsPlugin;
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = formatsPlugin;
+  }
+});
+
+// scripts/lib/root.mjs
+import { existsSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+var find, ROOT;
+var init_root = __esm({
+  "scripts/lib/root.mjs"() {
+    "use strict";
+    find = () => {
+      if (process.env.DS_ROOT) {
+        const r = resolve(process.env.DS_ROOT);
+        if (!existsSync(join(r, "AGENTS.md"))) throw new Error(`DS_ROOT is "${r}" but there is no AGENTS.md there.`);
+        return r;
+      }
+      let dir = dirname(fileURLToPath(import.meta.url));
+      while (!existsSync(join(dir, "AGENTS.md"))) {
+        const up = dirname(dir);
+        if (up === dir) throw new Error("Could not find the project root (a folder with AGENTS.md). Set DS_ROOT.");
+        dir = up;
+      }
+      return dir;
+    };
+    ROOT = find();
+  }
+});
+
+// scripts/lib/color.mjs
+var color_exports = {};
+__export(color_exports, {
+  colorAtLuminance: () => colorAtLuminance,
+  contrast: () => contrast,
+  hexLuminance: () => hexLuminance,
+  inGamut: () => inGamut,
+  linearToHex: () => linearToHex,
+  luminanceOfLinear: () => luminanceOfLinear,
+  oklchToLinear: () => oklchToLinear,
+  toRad: () => toRad
+});
+function oklchToLinear(L, C, hDeg) {
+  const a = C * Math.cos(toRad(hDeg));
+  const b = C * Math.sin(toRad(hDeg));
+  const l_ = L + 0.3963377774 * a + 0.2158037573 * b;
+  const m_ = L - 0.1055613458 * a - 0.0638541728 * b;
+  const s_ = L - 0.0894841775 * a - 1.291485548 * b;
+  const l = l_ ** 3, m = m_ ** 3, s = s_ ** 3;
+  return [
+    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s
+  ];
+}
+function colorAtLuminance(targetY, hDeg, maxC) {
+  const solveL = (C) => {
+    let lo = 0, hi = 1;
+    for (let i = 0; i < 40; i++) {
+      const mid = (lo + hi) / 2;
+      const y = luminanceOfLinear(oklchToLinear(mid, C, hDeg));
+      if (y < targetY) lo = mid;
+      else hi = mid;
+    }
+    return (lo + hi) / 2;
+  };
+  let loC = 0, hiC = maxC;
+  let L = solveL(hiC);
+  if (inGamut(oklchToLinear(L, hiC, hDeg))) return { L, C: hiC, hex: linearToHex(oklchToLinear(L, hiC, hDeg)) };
+  for (let i = 0; i < 30; i++) {
+    const midC = (loC + hiC) / 2;
+    const Lm = solveL(midC);
+    if (inGamut(oklchToLinear(Lm, midC, hDeg))) loC = midC;
+    else hiC = midC;
+  }
+  L = solveL(loC);
+  return { L, C: loC, hex: linearToHex(oklchToLinear(L, loC, hDeg)) };
+}
+var toRad, luminanceOfLinear, inGamut, gamma, linearToHex, hexLuminance, contrast;
+var init_color = __esm({
+  "scripts/lib/color.mjs"() {
+    "use strict";
+    toRad = (d) => d * Math.PI / 180;
+    luminanceOfLinear = ([r, g, b]) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    inGamut = (rgb, eps = 1e-4) => rgb.every((v) => v >= -eps && v <= 1 + eps);
+    gamma = (v) => {
+      const c = Math.min(1, Math.max(0, v));
+      return c <= 31308e-7 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055;
+    };
+    linearToHex = (rgb) => "#" + rgb.map((v) => Math.round(gamma(v) * 255).toString(16).padStart(2, "0")).join("");
+    hexLuminance = (hex3) => {
+      const n = parseInt(hex3.slice(1), 16);
+      const c = [n >> 16 & 255, n >> 8 & 255, n & 255].map((x) => {
+        x /= 255;
+        return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    };
+    contrast = (a, b) => {
+      const [hi, lo] = [hexLuminance(a), hexLuminance(b)].sort((x, y) => y - x);
+      return (hi + 0.05) / (lo + 0.05);
+    };
+  }
+});
+
+// scripts/lib/tokens.mjs
+var tokens_exports = {};
+__export(tokens_exports, {
+  dark: () => dark,
+  darkDecls: () => darkDecls,
+  decls: () => decls,
+  hexLuminance: () => hexLuminance,
+  light: () => light,
+  lightDecls: () => lightDecls,
+  read: () => read,
+  refs: () => refs,
+  resolve: () => resolve2,
+  rules: () => rules,
+  sharedDecls: () => sharedDecls,
+  stripComments: () => stripComments
+});
+import { readFileSync, readdirSync } from "node:fs";
+import { join as join2 } from "node:path";
+var read, stripComments, rules, decls, primitiveFiles, refs, semRules, lightRule, darkRule, sharedRule, lightDecls, darkDecls, sharedDecls, light, dark, resolve2;
+var init_tokens = __esm({
+  "scripts/lib/tokens.mjs"() {
+    "use strict";
+    init_color();
+    init_root();
+    read = (f) => readFileSync(join2(ROOT, "src", "tokens", f), "utf8");
+    stripComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, "");
+    rules = (css) => [...stripComments(css).matchAll(/([^{}]+)\{([^}]*)\}/g)].map((m) => ({ selector: m[1].trim(), body: m[2] }));
+    decls = (body) => Object.fromEntries([...body.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map((d) => [d[1], d[2].trim()]));
+    primitiveFiles = ["primitives.css", "primitives.color.css"];
+    refs = Object.assign({}, ...primitiveFiles.flatMap((f) => rules(read(f)).filter((r) => r.selector === ":root").map((r) => decls(r.body))));
+    semRules = rules(read("semantic.css"));
+    lightRule = semRules.find((r) => r.selector.includes("[data-theme='light']"));
+    darkRule = semRules.find((r) => r.selector.includes("[data-theme='dark']"));
+    sharedRule = semRules.find((r) => r.selector === ":root");
+    if (!lightRule || !darkRule || !sharedRule) throw new Error("Could not find the light, dark and shared blocks in semantic.css");
+    lightDecls = decls(lightRule.body);
+    darkDecls = decls(darkRule.body);
+    sharedDecls = decls(sharedRule.body);
+    light = { ...refs, ...sharedDecls, ...lightDecls };
+    dark = { ...refs, ...sharedDecls, ...lightDecls, ...darkDecls };
+    resolve2 = (map2, name, depth = 0) => {
+      const v = map2[name];
+      if (v === void 0 || depth > 8) return void 0;
+      const m = v.match(/^var\((--[\w-]+)\)$/);
+      return m ? resolve2(map2, m[1], depth + 1) : v;
+    };
   }
 });
 
@@ -36549,7 +36707,7 @@ var EMPTY_COMPLETION_RESULT = {
 };
 
 // node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.js
-import process from "node:process";
+import process2 from "node:process";
 
 // node_modules/@modelcontextprotocol/sdk/dist/esm/shared/stdio.js
 var STDIO_DEFAULT_MAX_BUFFER_SIZE = 10 * 1024 * 1024;
@@ -36590,7 +36748,7 @@ function serializeMessage(message) {
 
 // node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.js
 var StdioServerTransport = class {
-  constructor(_stdin = process.stdin, _stdout = process.stdout, options) {
+  constructor(_stdin = process2.stdin, _stdout = process2.stdout, options) {
     this._stdin = _stdin;
     this._stdout = _stdout;
     this._started = false;
@@ -36656,68 +36814,16 @@ var StdioServerTransport = class {
 };
 
 // mcp/server.mjs
+init_root();
 import { readFileSync as readFileSync2, readdirSync as readdirSync2, existsSync as existsSync2, statSync } from "node:fs";
-import { join as join3, resolve as resolve2, relative, sep } from "node:path";
+import { join as join3 } from "node:path";
 import { spawnSync } from "node:child_process";
-
-// scripts/lib/tokens.mjs
-import { readFileSync, readdirSync } from "node:fs";
-import { join as join2 } from "node:path";
-
-// scripts/lib/color.mjs
-var hexLuminance = (hex3) => {
-  const n = parseInt(hex3.slice(1), 16);
-  const c = [n >> 16 & 255, n >> 8 & 255, n & 255].map((x) => {
-    x /= 255;
-    return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
-};
-var contrast = (a, b) => {
-  const [hi, lo] = [hexLuminance(a), hexLuminance(b)].sort((x, y) => y - x);
-  return (hi + 0.05) / (lo + 0.05);
-};
-
-// scripts/lib/root.mjs
-import { existsSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
-var dir = dirname(fileURLToPath(import.meta.url));
-while (!existsSync(join(dir, "src", "tokens", "semantic.css"))) {
-  const up = dirname(dir);
-  if (up === dir) throw new Error("Could not find the design system repo root (src/tokens/semantic.css).");
-  dir = up;
-}
-var ROOT = dir;
-
-// scripts/lib/tokens.mjs
-var read = (f) => readFileSync(join2(ROOT, "src", "tokens", f), "utf8");
-var stripComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, "");
-var rules = (css) => [...stripComments(css).matchAll(/([^{}]+)\{([^}]*)\}/g)].map((m) => ({ selector: m[1].trim(), body: m[2] }));
-var decls = (body) => Object.fromEntries([...body.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map((d) => [d[1], d[2].trim()]));
-var primitiveFiles = ["primitives.css", "primitives.color.css"];
-var refs = Object.assign({}, ...primitiveFiles.flatMap((f) => rules(read(f)).filter((r) => r.selector === ":root").map((r) => decls(r.body))));
-var semRules = rules(read("semantic.css"));
-var lightRule = semRules.find((r) => r.selector.includes("[data-theme='light']"));
-var darkRule = semRules.find((r) => r.selector.includes("[data-theme='dark']"));
-var sharedRule = semRules.find((r) => r.selector === ":root");
-if (!lightRule || !darkRule || !sharedRule) throw new Error("Could not find the light, dark and shared blocks in semantic.css");
-var lightDecls = decls(lightRule.body);
-var darkDecls = decls(darkRule.body);
-var sharedDecls = decls(sharedRule.body);
-var light = { ...refs, ...sharedDecls, ...lightDecls };
-var dark = { ...refs, ...sharedDecls, ...lightDecls, ...darkDecls };
-var resolve = (map2, name, depth = 0) => {
-  const v = map2[name];
-  if (v === void 0 || depth > 8) return void 0;
-  const m = v.match(/^var\((--[\w-]+)\)$/);
-  return m ? resolve(map2, m[1], depth + 1) : v;
-};
-
-// mcp/server.mjs
 var text = (s) => ({ content: [{ type: "text", text: typeof s === "string" ? s : JSON.stringify(s, null, 2) }] });
 var fail = (s) => ({ isError: true, content: [{ type: "text", text: s }] });
-var KNOWLEDGE_DIRS = ["docs/ai", "docs/adr"];
+var has = (p) => existsSync2(join3(ROOT, p));
+var pkg = has("package.json") ? JSON.parse(readFileSync2(join3(ROOT, "package.json"), "utf8")) : {};
+var NAME = process.env.DS_NAME || pkg.name || "design-system";
+var KNOWLEDGE_DIRS = ["docs/ai", "docs/adr", "docs/products"];
 var parseFrontmatter = (src) => {
   const m = src.match(/^---\n([\s\S]*?)\n---\n?/);
   if (!m) return { meta: {}, body: src };
@@ -36728,44 +36834,26 @@ var parseFrontmatter = (src) => {
   }
   return { meta: meta3, body: src.slice(m[0].length) };
 };
-var knowledgeFiles = () => KNOWLEDGE_DIRS.flatMap((d) => existsSync2(join3(ROOT, d)) ? readdirSync2(join3(ROOT, d)).filter((f) => f.endsWith(".md")).map((f) => `${d}/${f}`) : []);
+var filesIn = (d) => has(d) ? readdirSync2(join3(ROOT, d)).filter((f) => f.endsWith(".md") && !f.startsWith("_")).map((f) => `${d}/${f}`) : [];
+var knowledgeFiles = () => KNOWLEDGE_DIRS.flatMap(filesIn);
+var read2 = (p) => readFileSync2(join3(ROOT, p), "utf8");
 var decisions = () => {
-  const src = readFileSync2(join3(ROOT, "src/docs/MethodDecisions.mdx"), "utf8");
-  return src.split(/^## /m).slice(1).filter((s) => /^ADR-\d+/.test(s)).map((s) => {
-    const title = s.split("\n")[0].trim();
-    return { id: title.match(/^ADR-\d+/)[0], title, body: s.replace(/\n---\s*$/, "").trim() };
-  });
-};
-var server = new McpServer({ name: "design-system", version: "0.1.0" });
-server.registerTool("find_token", {
-  description: "Find design tokens by name or meaning. Use this BEFORE inventing or hard coding any color, spacing or type value. Returns each match with its light and dark values and which primitive it points at.",
-  inputSchema: { query: external_exports.string().describe('Words to look for, such as "danger hover" or "text secondary"'), limit: external_exports.number().int().min(1).max(40).optional() }
-}, async ({ query, limit = 15 }) => {
-  const words = query.toLowerCase().split(/[\s,_-]+/).filter(Boolean);
-  const names = Object.keys({ ...sharedDecls, ...lightDecls });
-  const hits = names.filter((n) => words.every((w) => n.toLowerCase().includes(w))).slice(0, limit).map((n) => ({ token: n, light: resolve(light, n), dark: resolve(dark, n), aliasOf: darkDecls[n] ?? lightDecls[n] ?? sharedDecls[n] }));
-  if (!hits.length) return text(`No token matches "${query}". Do not invent one. Ask the person, or see the "Which token do I use" page.`);
-  return text(hits);
-});
-server.registerTool("check_contrast", {
-  description: "Check the WCAG contrast ratio between two color tokens (or two hex values) in light and dark mode. 4.5 is the minimum for text, 3 for icons and control borders.",
-  inputSchema: { foreground: external_exports.string().describe("A token like --color-text-primary, or a hex like #1a2b3c"), background: external_exports.string() }
-}, async ({ foreground, background }) => {
-  const one = (map2, v) => v.startsWith("#") ? v : resolve(map2, v.startsWith("--") ? v : `--${v}`);
-  const out = {};
-  for (const [mode, map2] of [["light", light], ["dark", dark]]) {
-    const f = one(map2, foreground), b = one(map2, background);
-    if (!/^#[0-9a-f]{6}$/i.test(f ?? "") || !/^#[0-9a-f]{6}$/i.test(b ?? "")) return fail(`Could not resolve "${foreground}" or "${background}" to a hex color in ${mode} mode.`);
-    const ratio = Math.round(contrast(f, b) * 100) / 100;
-    out[mode] = { foreground: f, background: b, ratio, passesText: ratio >= 4.5, passesUi: ratio >= 3 };
+  const out = filesIn("docs/adr").filter((p) => !p.includes("0000-template")).map((p) => ({ id: p.split("/").pop().replace(/\.md$/, ""), title: read2(p).split("\n").find((l) => l.startsWith("# ")) ?? p, body: read2(p) }));
+  if (has("src/docs/MethodDecisions.mdx")) {
+    const src = read2("src/docs/MethodDecisions.mdx");
+    for (const s of src.split(/^## /m).slice(1).filter((x) => /^ADR-\d+/.test(x))) {
+      const title = s.split("\n")[0].trim();
+      out.push({ id: title.match(/^ADR-\d+/)[0], title, body: s.replace(/\n---\s*$/, "").trim() });
+    }
   }
-  return text(out);
-});
+  return out;
+};
+var server = new McpServer({ name: NAME, version: pkg.version ?? "0.0.0" });
 server.registerTool("list_knowledge", {
-  description: "List the knowledge files (product, design, architecture) with what each is for and when to read it. Start here when a question spans several areas.",
+  description: "List the knowledge files (product, design, architecture, process) with what each is for and when to read it. Start here when a question spans several areas.",
   inputSchema: {}
 }, async () => text(knowledgeFiles().map((p) => {
-  const { meta: meta3 } = parseFrontmatter(readFileSync2(join3(ROOT, p), "utf8"));
+  const { meta: meta3 } = parseFrontmatter(read2(p));
   return { path: p, type: meta3.type ?? "missing", read_when: meta3.read_when ?? "missing", owner: meta3.owner, last_reviewed: meta3.last_reviewed };
 })));
 server.registerTool("read_knowledge", {
@@ -36774,37 +36862,92 @@ server.registerTool("read_knowledge", {
 }, async ({ path }) => {
   const clean = path.replace(/^\/+/, "");
   if (clean !== "AGENTS.md" && !knowledgeFiles().includes(clean)) return fail(`"${path}" is not a knowledge file. Call list_knowledge to see the real ones.`);
-  return text(readFileSync2(join3(ROOT, clean), "utf8"));
+  return text(read2(clean));
 });
 server.registerTool("get_decision", {
-  description: "Search the design decision records (why the system is the way it is, what was rejected, when to revisit). Use this before suggesting a change to naming, layers, color or action groups.",
-  inputSchema: { query: external_exports.string().describe('A topic like "naming", "dark mode", "action groups", or an id like ADR-004') }
+  description: "Search the decision records (why things are the way they are, what was rejected, when to revisit). Use this before suggesting a change to something that was decided.",
+  inputSchema: { query: external_exports.string().describe('A topic like "naming" or "dark mode", or an id like ADR-004 or 0002') }
 }, async ({ query }) => {
   const q = query.toLowerCase();
   const all = decisions();
   const words = q.split(/\s+/).filter(Boolean);
-  const hits = all.filter((d) => d.id.toLowerCase() === q || words.every((w) => d.body.toLowerCase().includes(w)));
+  const hits = all.filter((d) => d.id.toLowerCase().includes(q) || words.every((w) => d.body.toLowerCase().includes(w)));
   if (!hits.length) return text({ message: `No decision matches "${query}".`, available: all.map((d) => d.title) });
   return text(hits.slice(0, 3).map((d) => d.body).join("\n\n---\n\n"));
 });
-server.registerTool("list_components", {
-  description: "List the components in the system with their files, story file and docs page. Use this before building a component, to see whether one already exists.",
+server.registerTool("list_products", {
+  description: "List the products and efforts that have knowledge files: what each is, its status and owner. Use this to find product context before designing or deciding.",
+  inputSchema: {}
+}, async () => text(filesIn("docs/products").map((p) => {
+  const { meta: meta3 } = parseFrontmatter(read2(p));
+  return { name: p.split("/").pop().replace(/\.md$/, ""), path: p, status: meta3.status ?? "unknown", owner: meta3.owner, read_when: meta3.read_when, last_reviewed: meta3.last_reviewed };
+})));
+server.registerTool("get_product", {
+  description: "Read the knowledge file for one product or effort: the problem, who it is for, success measures, decisions, and where the rest of the information lives.",
+  inputSchema: { name: external_exports.string().describe("A name from list_products") }
+}, async ({ name }) => {
+  const f = filesIn("docs/products").find((p) => p.split("/").pop().replace(/\.md$/, "") === name.toLowerCase());
+  return f ? text(read2(f)) : fail(`No product called "${name}". Call list_products.`);
+});
+server.registerTool("list_sources", {
+  description: "List where information lives OUTSIDE the repo (Confluence, Notion, Figma, Jira, a docs site) and how to reach it. Use this when the repo does not hold the answer, then use the matching connector to read the source.",
   inputSchema: {}
 }, async () => {
-  const base = join3(ROOT, "src/components");
-  return text(readdirSync2(base).filter((d) => statSync(join3(base, d)).isDirectory()).map((d) => {
-    const files = readdirSync2(join3(base, d));
-    return { component: d, folder: `src/components/${d}/`, hasStories: files.some((f) => f.endsWith(".stories.tsx")), hasDocsPage: files.some((f) => f.endsWith(".mdx")) };
-  }));
+  if (!has("docs/ai/external-sources.md")) return text("This project has no docs/ai/external-sources.md.");
+  const rows = parseFrontmatter(read2("docs/ai/external-sources.md")).body.split("\n").filter((l) => l.startsWith("|"));
+  const cells = rows.map((l) => l.split("|").slice(1, -1).map((c) => c.trim()));
+  const [head, , ...data] = cells;
+  return text(data.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]]))));
 });
 server.registerTool("run_checks", {
-  description: 'Run the design system checks and report pass or fail. "fast" runs token lint, page order, context files, Figma export drift and contrast. Run this before you say work is done.',
-  inputSchema: { scope: external_exports.enum(["fast"]).default("fast") }
+  description: "Run the project checks and report pass or fail. Run this before you say work is done.",
+  inputSchema: {}
 }, async () => {
-  const r = spawnSync("npm", ["run", "check:fast"], { cwd: ROOT, encoding: "utf8", timeout: 12e4 });
+  const script = pkg.scripts?.["check:fast"] ? "check:fast" : "check";
+  const r = spawnSync("npm", ["run", script], { cwd: ROOT, encoding: "utf8", timeout: 18e4, env: { ...process.env, DS_ROOT: ROOT } });
   const out = `${r.stdout}
 ${r.stderr}`.trim().split("\n").slice(-25).join("\n");
-  return { isError: r.status !== 0, content: [{ type: "text", text: `${r.status === 0 ? "PASS" : "FAIL"}
+  return { isError: r.status !== 0, content: [{ type: "text", text: `${r.status === 0 ? "PASS" : "FAIL"} (npm run ${script})
 ${out}` }] };
 });
+if (has("src/tokens/semantic.css")) {
+  const { light: light2, dark: dark2, resolve: resolveToken, lightDecls: lightDecls2, darkDecls: darkDecls2, sharedDecls: sharedDecls2 } = await Promise.resolve().then(() => (init_tokens(), tokens_exports));
+  const { contrast: contrast2 } = await Promise.resolve().then(() => (init_color(), color_exports));
+  server.registerTool("find_token", {
+    description: "Find design tokens by name or meaning. Use this BEFORE inventing or hard coding any color, spacing or type value. Returns each match with its light and dark values and which primitive it points at.",
+    inputSchema: { query: external_exports.string().describe('Words to look for, such as "danger hover" or "text secondary"'), limit: external_exports.number().int().min(1).max(40).optional() }
+  }, async ({ query, limit = 15 }) => {
+    const words = query.toLowerCase().split(/[\s,_-]+/).filter(Boolean);
+    const names = Object.keys({ ...sharedDecls2, ...lightDecls2 });
+    const hits = names.filter((n) => words.every((w) => n.toLowerCase().includes(w))).slice(0, limit).map((n) => ({ token: n, light: resolveToken(light2, n), dark: resolveToken(dark2, n), aliasOf: darkDecls2[n] ?? lightDecls2[n] ?? sharedDecls2[n] }));
+    if (!hits.length) return text(`No token matches "${query}". Do not invent one. Ask the person, or see the "Which token do I use" page.`);
+    return text(hits);
+  });
+  server.registerTool("check_contrast", {
+    description: "Check the WCAG contrast ratio between two color tokens (or two hex values) in light and dark mode. 4.5 is the minimum for text, 3 for icons and control borders.",
+    inputSchema: { foreground: external_exports.string().describe("A token like --color-text-primary, or a hex like #1a2b3c"), background: external_exports.string() }
+  }, async ({ foreground, background }) => {
+    const one = (map2, v) => v.startsWith("#") ? v : resolveToken(map2, v.startsWith("--") ? v : `--${v}`);
+    const out = {};
+    for (const [mode, map2] of [["light", light2], ["dark", dark2]]) {
+      const f = one(map2, foreground), b = one(map2, background);
+      if (!/^#[0-9a-f]{6}$/i.test(f ?? "") || !/^#[0-9a-f]{6}$/i.test(b ?? "")) return fail(`Could not resolve "${foreground}" or "${background}" to a hex color in ${mode} mode.`);
+      const ratio = Math.round(contrast2(f, b) * 100) / 100;
+      out[mode] = { foreground: f, background: b, ratio, passesText: ratio >= 4.5, passesUi: ratio >= 3 };
+    }
+    return text(out);
+  });
+}
+if (has("src/components")) {
+  server.registerTool("list_components", {
+    description: "List the components in the system with their files, story file and docs page. Use this before building a component, to see whether one already exists.",
+    inputSchema: {}
+  }, async () => {
+    const base = join3(ROOT, "src/components");
+    return text(readdirSync2(base).filter((d) => statSync(join3(base, d)).isDirectory()).map((d) => {
+      const files = readdirSync2(join3(base, d));
+      return { component: d, folder: `src/components/${d}/`, hasStories: files.some((f) => f.endsWith(".stories.tsx")), hasDocsPage: files.some((f) => f.endsWith(".mdx")) };
+    }));
+  });
+}
 await server.connect(new StdioServerTransport());
