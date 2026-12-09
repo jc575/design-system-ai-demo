@@ -1,51 +1,443 @@
 {
-  "_about": "User journeys through the ecosystem. Each one is a real thing a person tries to do. Steps call the MCP tools the way an AI assistant would, and 'expect' is text that must be in the answer. npm run eval:journeys runs all of them. Notion mirrors this list for people.",
-  "journeys": [
-    { "id": "J01", "role": "Designer", "title": "I am new. Where do I start?", "trigger": "First day on the team", "goal": "Know what to read, what I can touch, and who to ask",
-      "steps": [
-        { "ask": "Which skills exist for getting set up?", "tool": "list_skills", "args": {}, "expect": ["onboard"] },
-        { "ask": "What is the onboarding guide?", "tool": "read_knowledge", "args": { "path": "docs/ai/onboarding.md" }, "expect": ["role"] },
-        { "ask": "Who owns what?", "tool": "read_knowledge", "args": { "path": "docs/ai/maintainers.md" }, "expect": ["owner"] } ] },
-    { "id": "J02", "role": "Product owner", "title": "What is this product and what has been decided?", "trigger": "Asked to speak for a product in a meeting", "goal": "Problem, user, success measures, open decisions in one read",
-      "steps": [
-        { "ask": "What products exist?", "tool": "list_products", "args": {}, "expect": ["triage-security-findings"] },
-        { "ask": "Read the product file", "tool": "get_product", "args": { "name": "triage-security-findings" }, "expect": ["## Problem", "## Success measures", "## Handoff notes"] } ] },
-    { "id": "J03", "role": "Any", "title": "I was moved to a new product", "trigger": "Reassigned on Monday", "goal": "Be useful by Wednesday",
-      "steps": [
-        { "ask": "What products exist?", "tool": "list_products", "args": {}, "expect": ["status"] },
-        { "ask": "Read the product file", "tool": "get_product", "args": { "name": "triage-security-findings" }, "expect": ["Who it is for"] },
-        { "ask": "Where is the info that is not in the repo?", "tool": "list_sources", "args": {}, "expect": ["Confluence"] },
-        { "ask": "Which components will I use?", "tool": "list_components", "args": {}, "expect": ["DataTable", "StatusBadge"] } ] },
-    { "id": "J04", "role": "Designer", "title": "Which token do I use, and is it readable?", "trigger": "Styling a destructive button hover", "goal": "A real token and contrast ratios, not a guess",
-      "steps": [
-        { "ask": "Find the token", "tool": "find_token", "args": { "query": "danger hover" }, "expect": ["--color-bg-danger-hover"] },
-        { "ask": "Is the text readable on it?", "tool": "check_contrast", "args": { "foreground": "--color-text-on-danger", "background": "--color-bg-danger-hover" }, "expect": ["passesText"] },
-        { "ask": "What if the token does not exist?", "tool": "find_token", "args": { "query": "zzz nothing" }, "expect": ["Do not invent"] } ] },
-    { "id": "J05", "role": "Engineer", "title": "Before I touch a component", "trigger": "Ticket says: add a loading state to DataTable", "goal": "Know the current API, the Figma node and the decisions that apply",
-      "steps": [
-        { "ask": "What is DataTable today?", "tool": "get_component", "args": { "name": "DataTable" }, "expect": ["loading", "compact", "nodeId"] },
-        { "ask": "Is there a rule about how components start?", "tool": "get_decision", "args": { "query": "components start local" }, "expect": ["ADR-007"] },
-        { "ask": "Which skill do I follow?", "tool": "list_skills", "args": {}, "expect": ["new-component"] } ] },
-    { "id": "J06", "role": "Architect", "title": "Why is it built this way?", "trigger": "Review asks why there are three token layers", "goal": "The decision, its reasons and what it costs",
-      "steps": [
-        { "ask": "Find the decision", "tool": "get_decision", "args": { "query": "three layers" }, "expect": ["ADR-001"] },
-        { "ask": "Find the delivery decision", "tool": "get_decision", "args": { "query": "mcp" }, "expect": ["0002"] },
-        { "ask": "What about a topic nobody decided?", "tool": "get_decision", "args": { "query": "zzz no such decision" }, "expect": ["No decision matches"] } ] },
-    { "id": "J07", "role": "Business analyst", "title": "Where are the requirements?", "trigger": "Asked for requirements of the triage workflow", "goal": "Be told honestly where they live, not given invented ones",
-      "steps": [
-        { "ask": "What does the product file say?", "tool": "get_product", "args": { "name": "triage-security-findings" }, "expect": ["Success measures"] },
-        { "ask": "Where do requirements live?", "tool": "list_sources", "args": {}, "expect": ["Confluence"] } ] },
-    { "id": "J08", "role": "Designer", "title": "I changed Figma. Does it still match the code?", "trigger": "Before publishing a library version", "goal": "A clear pass or a list of what differs",
-      "steps": [
-        { "ask": "What does Button look like in code?", "tool": "get_component", "args": { "name": "Button" }, "expect": ["destructive", "stateCovers"] },
-        { "ask": "Is the parity gate part of the checks?", "tool": "read_knowledge", "args": { "path": "AGENTS.md" }, "expect": ["parity"] } ] },
-    { "id": "J09", "role": "Researcher", "title": "Add what I learned", "trigger": "Finished a round of usability tests", "goal": "Findings written where people and AI will find them",
-      "steps": [
-        { "ask": "Which skill writes knowledge?", "tool": "list_skills", "args": {}, "expect": ["write-knowledge"] },
-        { "ask": "What shape must it have?", "tool": "read_knowledge", "args": { "path": "docs/ai/maintainers.md" }, "expect": ["type"] } ] },
-    { "id": "J10", "role": "Designer", "title": "Ship a finished design to code", "trigger": "Design approved", "goal": "Reviewed code, no surprise",
-      "steps": [
-        { "ask": "Which skill?", "tool": "list_skills", "args": {}, "expect": ["ship-design"] },
-        { "ask": "Does the component exist already?", "tool": "get_component", "args": { "name": "Select" }, "expect": ["Select"] } ] }
-  ]
+ "_about": "User journeys through the ecosystem. Each one is a real thing a person tries to do. Steps call the MCP tools the way an AI assistant would, and 'expect' is text that must be in the answer. npm run eval:journeys runs all of them. Notion mirrors this list for people.",
+ "journeys": [
+  {
+   "id": "J01",
+   "role": "Designer",
+   "title": "I am new. Where do I start?",
+   "trigger": "First day on the team",
+   "goal": "Know what to read, what I can touch, and who to ask",
+   "steps": [
+    {
+     "ask": "Which skills exist for getting set up?",
+     "tool": "list_skills",
+     "args": {},
+     "expect": [
+      "onboard"
+     ]
+    },
+    {
+     "ask": "What is the onboarding guide?",
+     "tool": "read_knowledge",
+     "args": {
+      "path": "docs/ai/onboarding.md"
+     },
+     "expect": [
+      "role"
+     ]
+    },
+    {
+     "ask": "Who owns what, and what can I change?",
+     "tool": "read_knowledge",
+     "args": {
+      "path": "maintainers"
+     },
+     "expect": [
+      "What can I change",
+      "Core owner"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "J02",
+   "role": "Product owner",
+   "title": "What is this product and what has been decided?",
+   "trigger": "Asked to speak for a product in a meeting",
+   "goal": "Problem, user, success measures, open decisions in one read",
+   "steps": [
+    {
+     "ask": "What products exist?",
+     "tool": "list_products",
+     "args": {},
+     "expect": [
+      "triage-security-findings"
+     ]
+    },
+    {
+     "ask": "Read the product file",
+     "tool": "get_product",
+     "args": {
+      "name": "triage-security-findings"
+     },
+     "expect": [
+      "## Problem",
+      "## Success measures",
+      "## Handoff notes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "J03",
+   "role": "Any",
+   "title": "I was moved to a new product",
+   "trigger": "Reassigned on Monday",
+   "goal": "Be useful by Wednesday",
+   "steps": [
+    {
+     "ask": "What products exist?",
+     "tool": "list_products",
+     "args": {},
+     "expect": [
+      "status"
+     ]
+    },
+    {
+     "ask": "Read the product file",
+     "tool": "get_product",
+     "args": {
+      "name": "triage-security-findings"
+     },
+     "expect": [
+      "Who it is for"
+     ]
+    },
+    {
+     "ask": "Where is the info that is not in the repo?",
+     "tool": "list_sources",
+     "args": {},
+     "expect": [
+      "Confluence"
+     ]
+    },
+    {
+     "ask": "Which components will I use?",
+     "tool": "list_components",
+     "args": {},
+     "expect": [
+      "DataTable",
+      "StatusBadge"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "J04",
+   "role": "Designer",
+   "title": "Which token do I use, and is it readable?",
+   "trigger": "Styling a destructive button hover",
+   "goal": "A real token and contrast ratios, not a guess",
+   "steps": [
+    {
+     "ask": "Find the token",
+     "tool": "find_token",
+     "args": {
+      "query": "danger hover"
+     },
+     "expect": [
+      "--color-bg-danger-hover"
+     ]
+    },
+    {
+     "ask": "Is the text readable on it?",
+     "tool": "check_contrast",
+     "args": {
+      "foreground": "--color-text-on-danger",
+      "background": "--color-bg-danger-hover"
+     },
+     "expect": [
+      "passesText"
+     ]
+    },
+    {
+     "ask": "What if the token does not exist?",
+     "tool": "find_token",
+     "args": {
+      "query": "zzz nothing"
+     },
+     "expect": [
+      "Do not invent"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "J05",
+   "role": "Engineer",
+   "title": "Before I touch a component",
+   "trigger": "Ticket says: add a loading state to DataTable",
+   "goal": "Know the current API, the Figma node and the decisions that apply",
+   "steps": [
+    {
+     "ask": "What is DataTable today?",
+     "tool": "get_component",
+     "args": {
+      "name": "DataTable"
+     },
+     "expect": [
+      "loading",
+      "compact",
+      "nodeId"
+     ]
+    },
+    {
+     "ask": "Is there a rule about how components start?",
+     "tool": "get_decision",
+     "args": {
+      "query": "components start local"
+     },
+     "expect": [
+      "ADR-007"
+     ]
+    },
+    {
+     "ask": "Which skill do I follow?",
+     "tool": "list_skills",
+     "args": {},
+     "expect": [
+      "new-component"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "J06",
+   "role": "Architect",
+   "title": "Why is it built this way?",
+   "trigger": "Review asks why there are three token layers",
+   "goal": "The decision, its reasons and what it costs",
+   "steps": [
+    {
+     "ask": "Find the decision",
+     "tool": "get_decision",
+     "args": {
+      "query": "three layers"
+     },
+     "expect": [
+      "ADR-001"
+     ]
+    },
+    {
+     "ask": "Find the delivery decision",
+     "tool": "get_decision",
+     "args": {
+      "query": "mcp"
+     },
+     "expect": [
+      "0002"
+     ]
+    },
+    {
+     "ask": "What about a topic nobody decided?",
+     "tool": "get_decision",
+     "args": {
+      "query": "zzz no such decision"
+     },
+     "expect": [
+      "No decision matches"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "J07",
+   "role": "Business analyst",
+   "title": "Where are the requirements?",
+   "trigger": "Asked for requirements of the triage workflow",
+   "goal": "Be told honestly where they live, not given invented ones",
+   "steps": [
+    {
+     "ask": "What does the product file say?",
+     "tool": "get_product",
+     "args": {
+      "name": "triage-security-findings"
+     },
+     "expect": [
+      "Success measures"
+     ]
+    },
+    {
+     "ask": "Where do requirements live?",
+     "tool": "list_sources",
+     "args": {},
+     "expect": [
+      "Confluence"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "J08",
+   "role": "Designer",
+   "title": "I changed Figma. Does it still match the code?",
+   "trigger": "Before publishing a library version",
+   "goal": "A clear pass or a list of what differs",
+   "steps": [
+    {
+     "ask": "What does Button look like in code?",
+     "tool": "get_component",
+     "args": {
+      "name": "Button"
+     },
+     "expect": [
+      "destructive",
+      "stateCovers"
+     ]
+    },
+    {
+     "ask": "Is the parity gate part of the checks?",
+     "tool": "read_knowledge",
+     "args": {
+      "path": "AGENTS.md"
+     },
+     "expect": [
+      "parity"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "J09",
+   "role": "Researcher",
+   "title": "Add what I learned",
+   "trigger": "Finished a round of usability tests",
+   "goal": "Findings written where people and AI will find them",
+   "steps": [
+    {
+     "ask": "Which skill writes knowledge?",
+     "tool": "list_skills",
+     "args": {},
+     "expect": [
+      "write-knowledge"
+     ]
+    },
+    {
+     "ask": "What shape must it have?",
+     "tool": "read_knowledge",
+     "args": {
+      "path": "docs/ai/maintainers.md"
+     },
+     "expect": [
+      "type"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "J10",
+   "role": "Designer",
+   "title": "Ship a finished design to code",
+   "trigger": "Design approved",
+   "goal": "Reviewed code, no surprise",
+   "steps": [
+    {
+     "ask": "Which skill?",
+     "tool": "list_skills",
+     "args": {},
+     "expect": [
+      "ship-design"
+     ]
+    },
+    {
+     "ask": "Does the component exist already?",
+     "tool": "get_component",
+     "args": {
+      "name": "Select"
+     },
+     "expect": [
+      "Select"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "J11",
+   "role": "Architect",
+   "title": "Why can a kit override semantic tokens but not primitives?",
+   "trigger": "Review comment on the Website kit",
+   "goal": "A written decision with cost and revisit trigger",
+   "steps": [
+    {
+     "ask": "Find the kit decision",
+     "tool": "get_decision",
+     "args": {
+      "query": "kit override semantic"
+     },
+     "expect": [
+      "Kits get their own Storybook",
+      "Cost",
+      "Revisit"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "J12",
+   "role": "Engineer",
+   "title": "I guess a name instead of a path",
+   "trigger": "An assistant calls read_knowledge with a short name",
+   "goal": "It still works",
+   "steps": [
+    {
+     "ask": "Read AGENTS by name",
+     "tool": "read_knowledge",
+     "args": {
+      "name": "AGENTS"
+     },
+     "expect": [
+      "Design system rules"
+     ]
+    },
+    {
+     "ask": "Read a skill by name",
+     "tool": "read_knowledge",
+     "args": {
+      "path": "new-component"
+     },
+     "expect": [
+      "New component"
+     ]
+    },
+    {
+     "ask": "Read a docs page by name",
+     "tool": "read_knowledge",
+     "args": {
+      "path": "MethodDecisions"
+     },
+     "expect": [
+      "Decision log"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "J13",
+   "role": "Designer",
+   "title": "Design a destructive confirmation",
+   "trigger": "Delete flow needs a confirmation",
+   "goal": "Find the pattern, the components and the rule that applies",
+   "steps": [
+    {
+     "ask": "Which patterns exist?",
+     "tool": "list_patterns",
+     "args": {},
+     "expect": [
+      "DestructiveConfirmation"
+     ]
+    },
+    {
+     "ask": "What is Dialog and where is it used?",
+     "tool": "get_component",
+     "args": {
+      "name": "Dialog"
+     },
+     "expect": [
+      "used_in_patterns",
+      "DestructiveConfirmation"
+     ]
+    },
+    {
+     "ask": "Button rule for action order",
+     "tool": "get_decision",
+     "args": {
+      "query": "action groups right aligned"
+     },
+     "expect": [
+      "ADR-013"
+     ]
+    }
+   ]
+  }
+ ]
 }

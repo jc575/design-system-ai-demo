@@ -36857,24 +36857,57 @@ async function createServer({ hosted = false } = {}) {
     const { meta: meta3 } = parseFrontmatter(read2(p));
     return { path: p, type: meta3.type ?? "missing", read_when: meta3.read_when ?? "missing", owner: meta3.owner, last_reviewed: meta3.last_reviewed };
   })));
+  const readable = () => [
+    ...knowledgeFiles(),
+    ...["AGENTS.md", "CLAUDE.md", "CHANGELOG.md"].filter(has),
+    ...has(".claude/skills") ? readdirSync2(join3(ROOT, ".claude/skills")).filter((d) => has(`.claude/skills/${d}/SKILL.md`)).map((d) => `.claude/skills/${d}/SKILL.md`) : [],
+    ...has("src/docs") ? readdirSync2(join3(ROOT, "src/docs")).filter((f) => f.endsWith(".mdx")).map((f) => `src/docs/${f}`) : [],
+    ...has("docs/journeys") ? readdirSync2(join3(ROOT, "docs/journeys")).filter((f) => f.endsWith(".json")).map((f) => `docs/journeys/${f}`) : []
+  ];
+  const resolveReadable = (raw) => {
+    const q = raw.trim().replace(/^\/+/, "").toLowerCase();
+    const all = readable();
+    const exact = all.find((f) => f.toLowerCase() === q);
+    if (exact) return { file: exact };
+    const stem = (f) => f.split("/").slice(-1)[0].replace(/\.(md|mdx|json)$/i, "").toLowerCase();
+    const exactStem = all.filter((f) => stem(f) === q || stem(f) === "skill" && f.toLowerCase().includes(`/${q}/`));
+    if (exactStem.length) return { file: exactStem.sort((a, b) => a.length - b.length)[0] };
+    const byName = all.filter((f) => stem(f) === q || stem(f) === "skill" && f.toLowerCase().includes(`/${q}/`) || f.toLowerCase().includes(q));
+    if (byName.length === 1) return { file: byName[0] };
+    if (byName.length > 1) return { options: byName.slice(0, 8) };
+    return {};
+  };
   server.registerTool("read_knowledge", {
-    description: "Read one knowledge file listed by list_knowledge, or AGENTS.md.",
-    inputSchema: { path: external_exports.string().describe("For example docs/ai/scope.md") }
-  }, async ({ path }) => {
-    const clean = path.replace(/^\/+/, "");
-    if (clean !== "AGENTS.md" && !knowledgeFiles().includes(clean)) return fail(`"${path}" is not a knowledge file. Call list_knowledge to see the real ones.`);
-    return text(read2(clean));
+    description: "Read one file by path or by short name. Works for knowledge files (docs/ai, docs/adr, docs/products), AGENTS.md, skills (use the skill name, such as new-component), and the docs pages in src/docs (such as MethodDecisions or FigmaParity). Call list_knowledge or list_skills if unsure.",
+    inputSchema: { path: external_exports.string().optional().describe("A path like docs/ai/scope.md, or a short name like AGENTS, onboarding, new-component, MethodDecisions"), name: external_exports.string().optional().describe("Same as path. Accepted so a wrong guess still works.") }
+  }, async ({ path, name }) => {
+    const raw = path ?? name;
+    if (!raw) return fail('Give a path or a short name, for example {"path":"docs/ai/scope.md"} or {"path":"new-component"}.');
+    const r = resolveReadable(raw);
+    if (r.file) return text(read2(r.file));
+    if (r.options) return fail(`"${raw}" matches several files. Pick one path: ${r.options.join(", ")}`);
+    return fail(`"${raw}" is not something this tool reads. Call list_knowledge for knowledge files or list_skills for skills.`);
   });
   server.registerTool("get_decision", {
-    description: "Search the decision records (why things are the way they are, what was rejected, when to revisit). Use this before suggesting a change to something that was decided.",
-    inputSchema: { query: external_exports.string().describe('A topic like "naming" or "dark mode", or an id like ADR-004 or 0002') }
+    description: 'Search the decision records (why things are the way they are, what was rejected, what it costs, when to revisit). Matches on meaning words, not exact titles. Use this before suggesting a change to something that was decided. Try plain words such as "dark mode", "kit override", "why three layers".',
+    inputSchema: { query: external_exports.string().describe("A topic in plain words, or an id like ADR-004 or 0002") }
   }, async ({ query }) => {
-    const q = query.toLowerCase();
+    const q = query.toLowerCase().trim();
     const all = decisions();
-    const words = q.split(/\s+/).filter(Boolean);
-    const hits = all.filter((d) => d.id.toLowerCase().includes(q) || words.every((w) => d.body.toLowerCase().includes(w)));
-    if (!hits.length) return text({ message: `No decision matches "${query}".`, available: all.map((d) => d.title) });
-    return text(hits.slice(0, 3).map((d) => d.body).join("\n\n---\n\n"));
+    const stop = /* @__PURE__ */ new Set(["the", "and", "for", "why", "are", "there", "what", "how", "can", "does", "with", "that", "this", "when", "but", "not"]);
+    const words = [...new Set(q.split(/[^a-z0-9-]+/).filter((w) => w.length > 2 && !stop.has(w)))];
+    const stem = (w) => w.replace(/(ing|es|s|ed)$/, "");
+    const scored = all.map((d) => {
+      const id = d.id.toLowerCase(), title = d.title.toLowerCase(), body = d.body.toLowerCase();
+      let score = id.includes(q) || q.length > 2 && id.replace(/^adr-0*/, "adr-") === q.replace(/^adr-0*/, "adr-") ? 100 : 0;
+      for (const w of words) {
+        const st = stem(w);
+        score += (title.includes(st) ? 5 : 0) + Math.min(4, body.split(st).length - 1);
+      }
+      return { d, score };
+    }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score);
+    if (!scored.length) return text({ message: `No decision matches "${query}".`, available: all.map((d) => d.title) });
+    return text(scored.slice(0, 3).map((x) => x.d.body).join("\n\n---\n\n"));
   });
   server.registerTool("list_products", {
     description: "List the products and efforts that have knowledge files: what each is, its status and owner. Use this to find product context before designing or deciding.",
@@ -36959,6 +36992,12 @@ ${out}` }] };
       }));
     });
   }
+  if (has("src/patterns")) {
+    server.registerTool("list_patterns", {
+      description: "List the patterns (how components work together for a job): form footer, destructive confirmation, empty state, data grids, date entry, findings review. Use this before designing a flow, such as a delete confirmation.",
+      inputSchema: {}
+    }, async () => text(readdirSync2(join3(ROOT, "src/patterns")).filter((f) => f.endsWith(".mdx")).map((f) => ({ pattern: f.replace(".mdx", ""), file: `src/patterns/${f}`, title: read2(`src/patterns/${f}`).match(/^# (.+)$/m)?.[1] ?? f, summary: (read2(`src/patterns/${f}`).split("\n").find((l) => l.length > 60 && !l.startsWith("import") && !l.startsWith("<") && !l.startsWith("#")) ?? "").slice(0, 220) }))));
+  }
   if (has("figma/design-system.json")) {
     server.registerTool("get_component", {
       description: "Everything about one component in one answer: its props and variants, where the code is, its Storybook page, its Figma node, and any written-down differences between code and Figma. Use this before changing, using or documenting a component.",
@@ -36967,7 +37006,10 @@ ${out}` }] };
       const spec = JSON.parse(read2("figma/design-system.json"));
       const c = spec.components.find((x) => x.name.toLowerCase() === name.toLowerCase());
       if (!c) return fail(`No component called "${name}". Call list_components. Known: ${spec.components.map((x) => x.name).join(", ")}.`);
-      return text({ ...c, spec_version: spec.hash, storybook_site: spec.storybook, note: "Figma node ids are in figma.nodeId. Differences listed under figma.deviations are accepted and written down." });
+      const dir = `src/components/${c.name}`;
+      const files = has(dir) ? readdirSync2(join3(ROOT, dir)) : [];
+      const patterns = has("src/patterns") ? readdirSync2(join3(ROOT, "src/patterns")).filter((f) => /\.(mdx|tsx)$/.test(f) && read2(`src/patterns/${f}`).includes(c.name)).map((f) => `src/patterns/${f}`) : [];
+      return text({ ...c, code_folder: dir + "/", has_stories: files.some((f) => f.endsWith(".stories.tsx")), has_docs_page: files.some((f) => f.endsWith(".mdx")), used_in_patterns: patterns, spec_version: spec.hash, storybook_site: spec.storybook, note: "Figma node ids are in figma.nodeId. Differences listed under figma.deviations are accepted and written down." });
     });
   }
   return server;

@@ -6,7 +6,7 @@ last_reviewed: 2026-12-08
 ---
 # ADR 0004: Storybook is the front door, the repo holds what AI reads, and everything links
 
-Status: Accepted
+Status: Superseded by ADR 0006 (Notion is the connective tissue, Storybook is reference only)
 Date: 2026-12-08
 Deciders: Jeremy
 

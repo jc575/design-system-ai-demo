@@ -20,6 +20,18 @@ A system nobody maintains is a museum. This file says who does what, how often, 
 
 One person can hold several roles at the start. The rule that matters is that nobody holds all of them forever, and every file has an `owner` in its frontmatter.
 
+## What can I change, and who do I ask?
+
+| If you are a | You may change | Ask before changing | Ask |
+| --- | --- | --- | --- |
+| Designer | Figma files, product knowledge files, your own components in a branch | A token, a component API, a rename | Core owner (Jeremy) |
+| Engineer | Component code and stories in a branch, with a pull request | A token or a prop name (it must match Figma) | Core owner, then a code owner reviews |
+| Product owner | Your product file in `docs/products/`, requests in the System requests list | Success measures that other products rely on | Core owner |
+| Architect | Decision records (new ones as proposals) | Changing an accepted decision | Core owner |
+| Business analyst or researcher | Knowledge files through the `write-knowledge` skill | Anything outside your product | Knowledge steward |
+
+Nobody pushes to main. Every change goes through a pull request and the checks. For the demo, one person (Jeremy) holds every role. In a real team the roles above go to different people and this table gets names and a chat channel.
+
 ## The rhythm
 
 | How often | What | Who | How it is enforced |

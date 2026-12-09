@@ -16,7 +16,7 @@ A library of unrelated components shows nothing. One realistic workflow exposes 
 A security analyst who must sort a long list of findings, understand one, assign it and close it out.
 
 ## Success measures
-Not defined yet. Proposed: time to complete a triage task in a usability test, and the number of workflow steps that need a component the system does not have.
+Not defined by users yet. Proposed: time to complete a triage task in a usability test, and the number of workflow steps that need a component the system does not have. The system's own measures (accessibility scan at 0, contrast passing, 0 one-off detaches) are in `docs/ai/scope.md`.
 
 ## Scope and non-goals
 In: the flow and the components it forces, in the order listed in `docs/ai/scope.md`. Out: anything that does not serve this workflow, and any real security data.
@@ -31,4 +31,4 @@ In: the flow and the components it forces, in the order listed in `docs/ai/scope
 - Everything outside the repo: `docs/ai/external-sources.md`.
 
 ## Handoff notes
-Nothing outside this repo is needed to continue. The next component to build is Checkbox. Use the `new-component` skill.
+Nothing outside this repo is needed to continue. The next components to build are drawer or side panel, then toast and inline alert (see `docs/ai/scope.md`). Use the `new-component` skill.
