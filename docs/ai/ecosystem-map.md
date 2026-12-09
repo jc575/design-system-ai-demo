@@ -22,7 +22,7 @@ This is the map. Read it before you build. It answers three questions: what do w
       └──────────────── MCP server (local and /api/mcp) ◀───────────────────────── requests, hub)
 ```
 
-Dependency direction is one way: Library, then Asset Library, then Project Template. A file may use things above it. It may never reach down. The Library owns the variables and text styles. The Asset Library and the Template hold none of their own and use the published Library's. The Library cover and brief are plain frames, the Asset Library uses its own components, and the Template uses Asset Library instances.
+Two things flow, in two directions, and neither is circular. Variables and text styles flow down: the Library owns them, and the Asset Library and the Template use the published Library's. Documentation components flow up: the Library's own cover, brief, section headers and changelog are instances of Asset Library components. Components never depend on each other in a loop. The cost is that a change in either library needs both republished, Library first for variables, Asset Library for documentation parts.
 
 ## Resources and when to use each
 
@@ -63,3 +63,7 @@ Any change to a token or an asset needs a republish of that file, then the files
 - The Asset Library still has its own copy of the two charcoal variables until the Library is republished (see `docs/ai/figma-file-framework.md`).
 - Parity covers only the Library file, not the Asset Library or Template.
 - Storybook Playbook pages overlap Notion and could be slimmed. Not started.
+
+## Pilot
+
+The ecosystem is pressure tested by one real project, the findings triage console. Plan, scorecard and risks are in `docs/ai/pilot-plan.md`.

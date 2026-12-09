@@ -40,7 +40,7 @@ The Library owns the variables and text styles. The Asset Library and the Templa
 ## Page rules inside each file
 
 - Same structure in all three files. A section page is ALL CAPS with an emoji in front (`🎨 FOUNDATIONS`) and holds one Section header frame that lists its pages. Child pages start with an arrow (`↪ Color`). Sections are divided by `---` pages.
-- Every file starts with one page, `🗂️ FILE BRIEF`. The cover frame and the brief card sit side by side on it. There is no separate Cover page. Right click the cover frame and choose Set as thumbnail. The Library file uses plain frames there because it sits above the Asset Library and cannot depend on it. The Asset Library uses its own File brief component. The Template uses plain frames until the libraries are published, then swaps to instances.
+- Every file starts with one page, `🗂️ FILE BRIEF`. The cover frame and the brief card sit side by side on it. There is no separate Cover page. Right click the cover frame and choose Set as thumbnail. Every file uses the Asset Library File brief component: Document mode (charcoal) in the Library and Asset Library, Project mode (blue) in the Template.
 - Template section order is the original one: File brief, Brief, Completed, Ready for review, Discovery, Ideation, Designs, Research, Local components, Archived.
 
 ## Page order and naming
