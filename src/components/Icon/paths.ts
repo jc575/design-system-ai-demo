@@ -15,6 +15,7 @@ export const ICON_PATHS = {
   bell: ['M6 16.5V11a6 6 0 0112 0v5.5l1.5 2h-15zM10 21h4'],
   'shield-check': ['M12 3l7.5 3v5.5c0 4.5-3 8-7.5 9.5-4.5-1.5-7.5-5-7.5-9.5V6z', 'M8.8 12l2.4 2.4 4-4.4'],
   info: ['circle:12,12,9', 'M12 11v5.5M12 7.6v.01'],
+  'circle-check': ['circle:12,12,9', 'M8 12.3l2.8 2.8 5.2-5.7'],
   'circle-alert': ['circle:12,12,9', 'M12 7.5v5.5M12 16.5v.01'],
   'octagon-alert': ['M8 3h8l5 5v8l-5 5H8l-5-5V8z', 'M12 7.5v5.5M12 16.5v.01'],
   'triangle-alert': ['M12 3.5l9.5 16.5h-19z', 'M12 10v4.5M12 17.2v.01'],

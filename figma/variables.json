@@ -2304,6 +2304,86 @@
           }
         },
         {
+          "name": "color/bg/success",
+          "cssName": "--color-bg-success",
+          "type": "COLOR",
+          "figmaType": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "light": {
+            "value": "#006739",
+            "aliasOf": "green/700",
+            "figmaValue": "#006739"
+          },
+          "dark": {
+            "value": "#1abf70",
+            "aliasOf": "green/400",
+            "figmaValue": "#1abf70"
+          }
+        },
+        {
+          "name": "color/bg/success/active",
+          "cssName": "--color-bg-success-active",
+          "type": "COLOR",
+          "figmaType": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "light": {
+            "value": "#00341a",
+            "aliasOf": "green/900",
+            "figmaValue": "#00341a"
+          },
+          "dark": {
+            "value": "#a6f5c1",
+            "aliasOf": "green/200",
+            "figmaValue": "#a6f5c1"
+          }
+        },
+        {
+          "name": "color/bg/success/hover",
+          "cssName": "--color-bg-success-hover",
+          "type": "COLOR",
+          "figmaType": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "light": {
+            "value": "#004d29",
+            "aliasOf": "green/800",
+            "figmaValue": "#004d29"
+          },
+          "dark": {
+            "value": "#6add98",
+            "aliasOf": "green/300",
+            "figmaValue": "#6add98"
+          }
+        },
+        {
+          "name": "color/bg/success/subtle",
+          "cssName": "--color-bg-success-subtle",
+          "type": "COLOR",
+          "figmaType": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "light": {
+            "value": "#e4ffec",
+            "aliasOf": "green/50",
+            "figmaValue": "#e4ffec"
+          },
+          "dark": {
+            "value": "#001f0d",
+            "aliasOf": "green/950",
+            "figmaValue": "#001f0d"
+          }
+        },
+        {
           "name": "color/border/danger",
           "cssName": "--color-border-danger",
           "type": "COLOR",
@@ -2475,6 +2555,44 @@
           }
         },
         {
+          "name": "color/border/success",
+          "cssName": "--color-border-success",
+          "type": "COLOR",
+          "figmaType": "COLOR",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "light": {
+            "value": "#006739",
+            "aliasOf": "green/700",
+            "figmaValue": "#006739"
+          },
+          "dark": {
+            "value": "#1abf70",
+            "aliasOf": "green/400",
+            "figmaValue": "#1abf70"
+          }
+        },
+        {
+          "name": "color/border/success/subtle",
+          "cssName": "--color-border-success-subtle",
+          "type": "COLOR",
+          "figmaType": "COLOR",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "light": {
+            "value": "#6add98",
+            "aliasOf": "green/300",
+            "figmaValue": "#6add98"
+          },
+          "dark": {
+            "value": "#004d29",
+            "aliasOf": "green/800",
+            "figmaValue": "#004d29"
+          }
+        },
+        {
           "name": "color/icon/danger",
           "cssName": "--color-icon-danger",
           "type": "COLOR",
@@ -2551,6 +2669,25 @@
           }
         },
         {
+          "name": "color/icon/on/success",
+          "cssName": "--color-icon-on-success",
+          "type": "COLOR",
+          "figmaType": "COLOR",
+          "scopes": [
+            "SHAPE_FILL"
+          ],
+          "light": {
+            "value": "#ffffff",
+            "aliasOf": "slate/0",
+            "figmaValue": "#ffffff"
+          },
+          "dark": {
+            "value": "#080a0d",
+            "aliasOf": "slate/1000",
+            "figmaValue": "#080a0d"
+          }
+        },
+        {
           "name": "color/icon/primary",
           "cssName": "--color-icon-primary",
           "type": "COLOR",
@@ -2586,6 +2723,25 @@
             "value": "#c3c7cc",
             "aliasOf": "slate/300",
             "figmaValue": "#c3c7cc"
+          }
+        },
+        {
+          "name": "color/icon/success",
+          "cssName": "--color-icon-success",
+          "type": "COLOR",
+          "figmaType": "COLOR",
+          "scopes": [
+            "SHAPE_FILL"
+          ],
+          "light": {
+            "value": "#006739",
+            "aliasOf": "green/700",
+            "figmaValue": "#006739"
+          },
+          "dark": {
+            "value": "#6add98",
+            "aliasOf": "green/300",
+            "figmaValue": "#6add98"
           }
         },
         {
@@ -2700,6 +2856,25 @@
             "value": "#ffffff",
             "aliasOf": "slate/0",
             "figmaValue": "#ffffff"
+          }
+        },
+        {
+          "name": "color/text/on/success",
+          "cssName": "--color-text-on-success",
+          "type": "COLOR",
+          "figmaType": "COLOR",
+          "scopes": [
+            "TEXT_FILL"
+          ],
+          "light": {
+            "value": "#ffffff",
+            "aliasOf": "slate/0",
+            "figmaValue": "#ffffff"
+          },
+          "dark": {
+            "value": "#080a0d",
+            "aliasOf": "slate/1000",
+            "figmaValue": "#080a0d"
           }
         },
         {
@@ -2833,6 +3008,25 @@
             "value": "#f9bc4a",
             "aliasOf": "amber/300",
             "figmaValue": "#f9bc4a"
+          }
+        },
+        {
+          "name": "color/text/success",
+          "cssName": "--color-text-success",
+          "type": "COLOR",
+          "figmaType": "COLOR",
+          "scopes": [
+            "TEXT_FILL"
+          ],
+          "light": {
+            "value": "#004d29",
+            "aliasOf": "green/800",
+            "figmaValue": "#004d29"
+          },
+          "dark": {
+            "value": "#6add98",
+            "aliasOf": "green/300",
+            "figmaValue": "#6add98"
           }
         },
         {

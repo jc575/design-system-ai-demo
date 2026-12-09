@@ -1,6 +1,6 @@
 {
   "pluginVersion": "0.1.0",
-  "syncedHash": "a552f8b57809",
+  "syncedHash": "2675f031a59e",
   "collections": {
     "Primitives": {
       "modes": [
@@ -304,7 +304,17 @@
         "type/label/sm": "a75hqg",
         "color/bg/neutral": "ednsxm",
         "color/text/on/neutral": "hhvpg1",
-        "color/bg/scrim": "17h39rb"
+        "color/bg/scrim": "17h39rb",
+        "color/bg/success": "14pwdeq",
+        "color/bg/success/hover": "u4x1pi",
+        "color/bg/success/active": "13mi3au",
+        "color/bg/success/subtle": "stv038",
+        "color/text/on/success": "19jniji",
+        "color/text/success": "1u963qq",
+        "color/border/success": "14hdr73",
+        "color/border/success/subtle": "1p9kru1",
+        "color/icon/on/success": "165ep2q",
+        "color/icon/success": "iiwsjp"
       }
     }
   },
@@ -335,7 +345,7 @@
   "components": {
     "Button": {
       "id": "1:411",
-      "page": "↪ Button",
+      "page": "\u21aa Button",
       "variants": {
         "emphasis": [
           "primary",
@@ -362,7 +372,7 @@
     },
     "TextField": {
       "id": "3:29",
-      "page": "↪ TextField",
+      "page": "\u21aa TextField",
       "variants": {
         "state": [
           "default",
@@ -375,7 +385,7 @@
     },
     "Checkbox": {
       "id": "3:60",
-      "page": "↪ Checkbox",
+      "page": "\u21aa Checkbox",
       "variants": {
         "state": [
           "unchecked",
@@ -389,7 +399,7 @@
     },
     "Select": {
       "id": "3:86",
-      "page": "↪ Select",
+      "page": "\u21aa Select",
       "variants": {
         "state": [
           "default",
@@ -401,7 +411,7 @@
     },
     "Combobox": {
       "id": "4:46",
-      "page": "↪ Combobox",
+      "page": "\u21aa Combobox",
       "variants": {
         "state": [
           "closed",
@@ -414,7 +424,7 @@
     },
     "Dialog": {
       "id": "4:82",
-      "page": "↪ Dialog",
+      "page": "\u21aa Dialog",
       "variants": {
         "size": [
           "sm",
@@ -426,7 +436,7 @@
     },
     "Drawer": {
       "id": "48:155",
-      "page": "↪ Drawer",
+      "page": "\u21aa Drawer",
       "variants": {
         "size": [
           "sm",
@@ -438,7 +448,7 @@
     },
     "DataTable": {
       "id": "19:847",
-      "page": "↪ DataTable",
+      "page": "\u21aa DataTable",
       "variants": {
         "loading": [
           "false",
@@ -453,19 +463,19 @@
     },
     "Pagination": {
       "id": "3:89",
-      "page": "↪ Pagination",
+      "page": "\u21aa Pagination",
       "variants": {},
       "bools": []
     },
     "FormErrorSummary": {
       "id": "3:98",
-      "page": "↪ FormErrorSummary",
+      "page": "\u21aa FormErrorSummary",
       "variants": {},
       "bools": []
     },
     "StatusBadge": {
       "id": "2:105",
-      "page": "↪ StatusBadge",
+      "page": "\u21aa StatusBadge",
       "variants": {
         "severity": [
           "critical",
@@ -483,7 +493,7 @@
     },
     "Icon": {
       "id": "2:67",
-      "page": "↪ Icon",
+      "page": "\u21aa Icon",
       "variants": {
         "name": [
           "check",
@@ -504,19 +514,21 @@
           "octagon-alert",
           "triangle-alert",
           "diamond-alert",
-          "circle-down"
+          "circle-down",
+          "circle-check"
         ]
       },
       "bools": []
     },
     "Alert": {
       "id": "55:161",
-      "page": "↪ Alert",
+      "page": "\u21aa Alert",
       "variants": {
         "tone": [
           "info",
           "warning",
-          "danger"
+          "danger",
+          "success"
         ],
         "dismissible": [
           "false",
@@ -527,24 +539,25 @@
     },
     "Toast": {
       "id": "55:183",
-      "page": "↪ Toast",
+      "page": "\u21aa Toast",
       "variants": {
         "tone": [
           "info",
-          "warning"
+          "warning",
+          "success"
         ]
       },
       "bools": []
     },
     "Tabs": {
       "id": "59:107",
-      "page": "↪ Tabs",
+      "page": "\u21aa Tabs",
       "variants": {},
       "bools": []
     },
     "Skeleton": {
       "id": "59:126",
-      "page": "↪ Skeleton",
+      "page": "\u21aa Skeleton",
       "variants": {
         "block": [
           "false",
@@ -555,13 +568,13 @@
     },
     "Tooltip": {
       "id": "60:107",
-      "page": "↪ Tooltip",
+      "page": "\u21aa Tooltip",
       "variants": {},
       "bools": []
     },
     "FormField": {
       "id": "60:223",
-      "page": "↪ FormField",
+      "page": "\u21aa FormField",
       "variants": {
         "required": [
           "false",

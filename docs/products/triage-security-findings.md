@@ -31,4 +31,4 @@ In: the flow and the components it forces, in the order listed in `docs/ai/scope
 - Everything outside the repo: `docs/ai/external-sources.md`.
 
 ## Handoff notes
-Nothing outside this repo is needed to continue. The Drawer is built (modal, see ADR-015). Toast and inline alert are built (no success tone yet, which needs new tokens and a decision). Tabs, loading skeleton, tooltip and form field wrapper are built too, so the forced component list is complete. What is left is assembling the screens from library parts and counting detaches (see `docs/ai/pilot-plan.md`). Use the `new-component` skill if a screen needs something new.
+Nothing outside this repo is needed to continue. The Drawer is built (modal, see ADR-015). Toast and inline alert are built (with a success tone, on the success tokens). Tabs, loading skeleton, tooltip and form field wrapper are built too, so the forced component list is complete. What is left is assembling the screens from library parts and counting detaches (see `docs/ai/pilot-plan.md`). Use the `new-component` skill if a screen needs something new.

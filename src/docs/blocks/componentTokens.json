@@ -1539,6 +1539,36 @@
       },
       {
         "name": "--alert-bg",
+        "where": "tone=success",
+        "value": "var(--color-bg-success-subtle)",
+        "semantic": "--color-bg-success-subtle",
+        "refLight": "--ref-green-50",
+        "refDark": "--ref-green-950",
+        "hexLight": "#e4ffec",
+        "hexDark": "#001f0d"
+      },
+      {
+        "name": "--alert-fg",
+        "where": "tone=success",
+        "value": "var(--color-text-success)",
+        "semantic": "--color-text-success",
+        "refLight": "--ref-green-800",
+        "refDark": "--ref-green-300",
+        "hexLight": "#004d29",
+        "hexDark": "#6add98"
+      },
+      {
+        "name": "--alert-border",
+        "where": "tone=success",
+        "value": "var(--color-border-success-subtle)",
+        "semantic": "--color-border-success-subtle",
+        "refLight": "--ref-green-300",
+        "refDark": "--ref-green-800",
+        "hexLight": "#6add98",
+        "hexDark": "#004d29"
+      },
+      {
+        "name": "--alert-bg",
         "where": "tone=warning",
         "value": "var(--color-bg-severity-medium)",
         "semantic": "--color-bg-severity-medium",
@@ -1733,6 +1763,16 @@
         "refDark": null,
         "hexLight": null,
         "hexDark": null
+      },
+      {
+        "name": "--toast-icon",
+        "where": "tone=success",
+        "value": "var(--color-icon-success)",
+        "semantic": "--color-icon-success",
+        "refLight": "--ref-green-700",
+        "refDark": "--ref-green-300",
+        "hexLight": "#006739",
+        "hexDark": "#6add98"
       },
       {
         "name": "--toast-icon",

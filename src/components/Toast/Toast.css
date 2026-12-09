@@ -23,6 +23,7 @@
   border: var(--border-width-default) solid var(--toast-border); border-radius: var(--toast-radius); box-shadow: var(--toast-shadow);
   font: var(--type-body-md);
 }
+.ds-toast[data-tone='success'] { --toast-icon: var(--color-icon-success); }
 .ds-toast[data-tone='warning'] { --toast-icon: var(--color-text-severity-medium); }
 .ds-toast__icon { display: inline-flex; flex: none; color: var(--toast-icon); }
 .ds-toast__message { flex: 1; min-width: 0; margin: 0; }

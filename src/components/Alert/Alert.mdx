@@ -24,6 +24,7 @@ An alert is a message that sits in the page, next to the thing it is about. It s
 | Tone | Announced as | Icon shape |
 | --- | --- | --- |
 | Info | Polite status. Does not interrupt. | Circle with i |
+| Success | Polite status. Does not interrupt. | Circle with a check |
 | Warning | Polite status. Does not interrupt. | Triangle |
 | Danger | Alert. Interrupts right away. | Octagon |
 
@@ -35,10 +36,10 @@ An alert is a message that sits in the page, next to the thing it is about. It s
 
 ## Accessibility
 
-- Meaning is never color alone. Each tone has its own icon shape and a hidden word (Information, Warning, Error) read before the title.
+- Meaning is never color alone. Each tone has its own icon shape and a hidden word (Information, Success, Warning, Error) read before the title.
 - Danger uses role alert so a screen reader announces it at once. The other tones use role status.
 - The close button, when shown, is a real button named "Dismiss" with a visible focus ring.
-- Text and background pairs for each tone come from the severity tokens and are checked at 4.5 to 1.
+- Text and background pairs for each tone come from the severity tokens, and the success tokens for the success tone, and are checked at 4.5 to 1.
 
 ## Props
 

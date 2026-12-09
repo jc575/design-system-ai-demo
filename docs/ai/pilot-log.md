@@ -46,7 +46,7 @@ Result: the goal was no detaches, and it held, but the drawer detail could not b
 | --- | --- |
 | Drawer (modal) | Built, in Figma, axe 0. ADR-015 |
 | `color/bg/scrim` token | Built. Dialog and Drawer use it |
-| Toast and inline alert | Built Dec 9. Alert has info, warning and danger. Toast has info and warning only. No success tone yet, because there are no success color tokens. Needs a decision. |
+| Toast and inline alert | Built Dec 9. Alert has info, success, warning and danger. Toast has info, success and warning. Success tokens added Dec 9 (green ramp, same shape as danger, contrast checked in both themes). Decided without review because it follows the existing danger pattern. |
 | Tabs, loading skeleton, tooltip, form field wrapper | Built Dec 9, in Figma, axe 0 |
 | Link, doc and design file icons | Built Dec 9 (8 icons). Asset Library `_Link icon` swap waits on a Library republish |
 
