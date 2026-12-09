@@ -11,7 +11,7 @@ const OUT = 'figma/design-system.json';
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
 const vars = JSON.parse(readFileSync('figma/variables.json', 'utf8'));
 const map = JSON.parse(readFileSync('figma/components.map.json', 'utf8'));
-const STORYBOOK = 'https://design-system-ai-demo-git-e-3f9d13-jeremy-candelario-s-projects.vercel.app';
+const STORYBOOK = 'https://design-system-ai-demo.vercel.app';
 
 /* ---- component props, read from source ---- */
 const aliases = (src) => {
