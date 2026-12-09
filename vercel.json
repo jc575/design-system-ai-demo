@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/mcp.mjs": {
+      "includeFiles": "{AGENTS.md,package.json,docs/**,src/tokens/**,src/components/**,src/docs/MethodDecisions.mdx,scripts/lib/**,.claude/skills/**,figma/**}"
+    }
+  }
+}

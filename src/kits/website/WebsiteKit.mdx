@@ -1,0 +1,57 @@
+import { Meta, Canvas } from '@storybook/blocks';
+import { Doc, Callout, Steps } from '../../docs/blocks';
+import * as Stories from './WebsiteKit.stories';
+
+<Meta of={Stories} />
+
+# Website kit
+
+Marketing pages for one kind of product: a company site with a home page, pricing and a contact form. It reads the same primitives and core tokens as the product system, then adds its own small semantic layer (see Kit tokens). The site and the app look related, not identical.
+
+**Job it does:** let a team assemble a credible, accessible marketing page in an afternoon.
+**Not for:** logged in product screens (use Patterns) or long editorial content.
+
+## Parts
+
+<Doc>
+
+| Part | Built from | Notes |
+| --- | --- | --- |
+| SkipLink | tokens | First thing on every page. Hidden until focused. |
+| SiteNav | tokens, Button | One `nav` landmark. The current page uses `aria-current`. |
+| Hero | Button | One `h1` per page. One primary action, one quiet one. |
+| FeatureGrid | Icon | A real list. Three to six items. |
+| PricingTable | Button | Cards, not a table. The recommended plan says so in words, not only in color. |
+| ContactForm | TextField, Select, Checkbox, FormErrorSummary, Button | Validates on submit. Summary first, then field messages. |
+| SiteFooter | tokens | Each column is its own labelled `nav`. |
+
+</Doc>
+
+## The full page
+
+<Canvas of={Stories.FullPage} />
+
+## Contact form with errors
+
+<Canvas of={Stories.ContactFormErrors} />
+
+## Rules for this kit
+
+<Steps items={[
+  ['Only core parts and tokens', 'No hex values, no new components. A missing part goes through a System request.'],
+  ['One h1, headings in order', 'Each section is labelled by its heading.'],
+  ['Words carry meaning', 'Recommended plan, error, success: never color alone.'],
+  ['Mobile first', 'Grids use auto-fit columns so they stack on narrow screens. Check at 320px wide.'],
+  ['Plain language', 'Say what the thing does and what it costs. No slogans.']
+]} />
+
+## Known gaps
+
+- No mobile menu yet. Below about 600px the links wrap under the brand. A disclosure menu is the next pattern.
+- No image, logo wall, testimonial or blog list parts.
+- The copy belongs to Northwind, the fictional company used across the whole demo. Real copy needs content design review.
+
+<Callout title="Honest status">
+First version, built for the demo. It has been checked in Light and Dark with automated accessibility tests, not by a screen reader user and not on real devices.
+</Callout>
+

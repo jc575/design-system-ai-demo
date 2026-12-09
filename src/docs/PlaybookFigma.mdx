@@ -1,0 +1,85 @@
+import { Meta } from '@storybook/blocks';
+import { Doc, Callout, Steps, PageNav } from './blocks';
+
+<Meta title="Playbook/Figma library" />
+
+# Figma library
+
+Each Storybook and each kit has a matching Figma library. This page says how to build one so it stays true to the code.
+
+## One rule decides everything
+
+**Code is the source of truth. Figma follows it.** Token level matching can be automated today. Component level matching cannot, so it is checked by people and by naming.
+
+## Two libraries, not one
+
+<Doc>
+
+| Library | Holds | Changes | Who uses it |
+| --- | --- | --- | --- |
+| Foundations | Variables (tokens), text styles, effect styles, icons | Rarely, with care | Everyone, and the components library |
+| Components | Components built on the foundations | Often | Designers, building screens |
+| Kit libraries | Patterns for one kit, built from the components | By the kit owner | Teams using that kit |
+
+</Doc>
+
+Splitting them lets foundations change slowly and safely while components move faster. The foundations file in this project is generated from the tokens: `figma/variables.json`, checked by `npm run check:figma-export`.
+
+## Variables
+
+<Steps items={[
+  ['Primitives', 'One collection, one mode. Raw values like amber 500. Hide them from publishing so designers cannot pick them by mistake.'],
+  ['Semantic', 'One collection with two modes: Light and Dark. Names say purpose, such as bg/action. This is what designers use.'],
+  ['Component', 'Optional. Tokens that belong to one component, such as button/bg. Not exported yet.'],
+  ['Names', 'Use the same names as code, with slashes for groups. A person should be able to guess one from the other.'],
+  ['Shadows', 'Shadows are effect styles in Figma, not variables. Keep the list in step with the elevation tokens by hand.']
+]} />
+
+## Components
+
+- One component per page, or one clear section per component, so it is easy to find.
+- A cover for each page with the name, a status (draft, ready, deprecated) and the matching Storybook link.
+- Slash names for variants: Button / Primary / Large.
+- **Property names equal code prop names.** If code says `emphasis`, Figma says `emphasis`. This is what lets Code Connect map one to the other. A mismatch means the mapping fails or lies.
+- Build every state, not only the default.
+- Use auto layout and variables everywhere. A hard coded color in a component is a defect.
+
+## Keeping Figma and code in step
+
+<Doc>
+
+| Item | How | Status here |
+| --- | --- | --- |
+| Token values | Generated export, checked in CI | Done |
+| Component props | Same names, checked by a person during review | Manual |
+| Component to code mapping | Code Connect files | Not built |
+| Docs link | Resources page links to Storybook | Partly built. Page covers do not link yet |
+| Changes | A changelog entry for each published change, and semver | The repo changelog exists, and so does a Changelog page in the Figma file |
+
+</Doc>
+
+## Publishing and changing
+
+1. Change on a branch of the library file, not on main.
+2. Review the diff with the core owner.
+3. Merge, then publish with a message that names what changed.
+4. Add the entry to the changelog.
+5. Tell teams if a rename needs action. Keep the old name as an alias for one release.
+
+## How a kit pairs with a library
+
+Each kit has a library page or file built only from the components library. If a kit needs a new component, it goes through a System request, not a local copy.
+
+## What this is based on
+
+- Figma's own guidance on structuring variables and libraries.
+- Practitioner write ups on separating foundations from components, on naming, and on Code Connect.
+- This repo's own token export.
+
+These are practices that many teams use, not a tested standard. Where sources disagree, for example on whether to publish one library or several, the choice here favors slow changing foundations.
+
+<Callout title="What is not built">
+The library exists as one Figma file (https://www.figma.com/design/4UcgqVFRIiiG0IpUym8T8Y) with these pages: Welcome, Foundations, Components, Patterns, Kits and an Asset Library. For now foundations and components share one file. Split foundations into their own library when a second team consumes it. The file has not been published to a team library, and which Figma team and folder own it is still a decision (it belongs in a Design Systems folder). Code Connect is not set up, and the file is built by hand from the export, so drift between Figma and code is not caught automatically.
+</Callout>
+
+<PageNav title="Playbook/Figma library" />

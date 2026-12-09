@@ -1,0 +1,94 @@
+import { Meta } from '@storybook/blocks';
+import { Doc, Callout, Steps, PageNav } from './blocks';
+
+<Meta title="Method/Running it as a team" />
+
+# Running it as a team
+
+This page answers one question: **what changes when more than one person uses this?**
+
+The short answer: one person stops being the system and starts running it. The rules stay in the repo. The people around it change.
+
+## The goal
+
+One source of truth for the product, the decisions and the reasons. Many ways in. Everyone, and every AI tool, gets the same answer.
+
+## Who owns what
+
+Governance is not one gate. Different decisions travel different distances, so they have different owners and different speeds.
+
+<Doc>
+
+| Decision | Example | Who decides | How fast |
+| --- | --- | --- | --- |
+| Reaches every product | A new semantic token, a rename, a color change | The core owner and a code owner | Written proposal, reviewed within a few working days |
+| Reaches one component | A new prop, a new state | The core owner approves, the contributing team builds | Normal pull request |
+| Reaches one product | A pattern only one team uses | That product's designer decides and tells the core owner | Same day |
+| Removes something | Deprecating a token or component | The core owner, with a written migration path | One release of overlap |
+
+</Doc>
+
+This is a hybrid model. A small core owns the standards. Product teams contribute and carry real product knowledge. A part time owner with clear standards and a short review queue beats an elaborate structure nobody has time to run, so start light.
+
+## The contribution path
+
+<Steps items={[
+  ['Request', 'Anyone opens an issue that says the job the thing must do, not the look they want.'],
+  ['Shape', 'The core owner checks whether an existing token or component already does the job. Most requests end here, and that is a good outcome.'],
+  ['Build', 'The contributor, or an AI tool they direct, builds against AGENTS.md. A person reads every line.'],
+  ['Check', 'The scripts run: naming, layers, contrast, accessibility, page order, context files, Figma variables.'],
+  ['Review', 'A code owner approves, using the checklist in the pull request template. Humans check keyboard, plain language and Figma parity.'],
+  ['Publish and record', 'It ships. A decision record explains any choice someone might later question.'],
+  ['Measure', 'Look at whether teams use it, as below. If nobody does, find out why.']
+]} />
+
+## Who can use AI, and what stops mistakes
+
+Anyone may use an AI tool to draft. Nobody may let it approve. The rule is the same one everywhere: **AI drafts, rules and checks decide, a person approves.**
+
+- Drafts go to a branch and a pull request, never straight to the main branch.
+- The pull request template asks whether an AI tool drafted the change, and what it got wrong. Those answers feed the process log.
+- Code owners are listed in `.github/CODEOWNERS`, so the right person is asked automatically.
+- Tools that follow `AGENTS.md` still need checks, because a file can ask but cannot enforce.
+
+## How different people get the same knowledge
+
+Each kind of person has a different door. All doors open onto the same repo.
+
+<Doc>
+
+| Who | Their door | How it reaches them |
+| --- | --- | --- |
+| Engineers using Claude Code | `AGENTS.md` and `CLAUDE.md` in the repo | Loaded when the session starts. An organization can also deploy a managed policy file that loads in every session |
+| Designers working in Claude chat | An organization skill and connectors | An admin provisions the skill for everyone. Connectors let chat search the team's docs |
+| Anyone building UI with an agent | The Storybook MCP server | The agent reads the component list and usage notes instead of guessing |
+| Designers in Figma | The variables file and Code Connect | Figma and code share names, and Figma components point at real code |
+
+</Doc>
+
+Which doors to build first depends on which tools the team already uses. Ask before building.
+
+## How we know it is working
+
+These are proposed measures. The baselines are not known yet, so the first job is to take a baseline.
+
+<Doc>
+
+| Measure | What it tells you | Where it comes from |
+| --- | --- | --- |
+| Adoption | Are teams using the library, or detaching from it | Figma library analytics: component inserts and detaches |
+| Contribution lead time | How long from request to published | Pull request dates |
+| Drift | Did code and Figma quietly disagree | `npm run check:figma-export` failures |
+| Accessibility | Did a violation slip through | `npm run axe` |
+| Agent quality | Do tools follow the rules cold | The tasks in `docs/ai/evals.md` |
+
+</Doc>
+
+## Honest limits
+
+- This repo is a prototype with one owner. Nothing here has been proven with a team yet.
+- The ownership file lists one person. A real team needs real handles, and a plan for when the owner is away.
+- Splitting time between product work and system work usually fails in practice. Name the time, or the system goes stale.
+- Which AI tools a team uses is a fact to find out, not to assume.
+
+<PageNav title="Method/Running it as a team" />

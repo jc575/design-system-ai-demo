@@ -9,7 +9,7 @@ This page is about how the work was run, not just what came out. The short versi
 
 ## How the work is steered
 
-1. **Rules first.** `CLAUDE.md` holds the decisions the assistant must follow: token layers, naming grammar, accessibility floor, review checklist. Rules live in a file, not in anyone's head.
+1. **Rules first.** `AGENTS.md` holds the decisions the assistant must follow: token layers, naming grammar, accessibility floor, review checklist. Rules live in a file, not in anyone's head.
 2. **A person sets direction in plain language.** Each round started with Jeremy saying what was missing or confusing, not with a spec.
 3. **The assistant drafts.** Tokens, components, stories and docs, against the rules.
 4. **Scripts check what scripts can check.** Contrast, token lint, axe, build.
@@ -125,8 +125,8 @@ What the assistant got wrong, and what caught it:
 
 ## Honest limits
 
-- Four components, not forty. No tables, navigation, dialogs or data visualization. The destructive confirmation pattern shows the tokens a dialog would use. It does not ship a dialog.
-- No Figma file is attached. Figma to code parity is a written contract, not an automated check.
+- Eleven components, not forty. No navigation component, tabs, toasts or data visualization.
+- The Figma file is built by hand from the export. Figma to code parity is a written contract, not an automated check.
 - Automated tools find roughly a third to half of accessibility problems. Zero violations is a floor, not a finish line.
 - The scripts prove the rules are followed. They cannot prove the rules are right. That is the human job.
 

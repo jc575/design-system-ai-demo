@@ -1,0 +1,31 @@
+.ds-select {
+  --select-bg: var(--color-bg-raised);
+  --select-fg: var(--color-text-primary);
+  --select-border: var(--color-border-strong);
+  --select-focus: var(--color-border-focus);
+  --select-radius: var(--radius-control);
+  --select-help: var(--color-text-secondary);
+  --select-error: var(--color-text-danger);
+  --select-width: 20rem;
+  --select-min-height: 2.5rem;
+  --select-pad-end: 2.5rem;
+
+  display: flex; flex-direction: column; gap: var(--space-xs);
+  width: var(--select-width); max-width: 100%; font: var(--type-body-md);
+}
+.ds-select__label { color: var(--select-fg); font: var(--type-label-md); }
+.ds-select__required { color: var(--select-help); font-weight: normal; }
+.ds-select__control { position: relative; display: flex; align-items: center; }
+.ds-select__input {
+  appearance: none; width: 100%; box-sizing: border-box; min-height: var(--select-min-height);
+  padding: var(--space-sm) var(--select-pad-end) var(--space-sm) var(--space-md);
+  background: var(--select-bg); color: var(--select-fg); font: var(--type-body-md);
+  border: var(--border-width-default) solid var(--select-border); border-radius: var(--select-radius); cursor: pointer;
+}
+.ds-select__input:focus-visible { outline: var(--focus-ring-width) solid var(--select-focus); outline-offset: var(--focus-ring-offset); }
+.ds-select__chevron { position: absolute; right: var(--space-sm); display: inline-flex; color: var(--select-help); pointer-events: none; }
+.ds-select__help, .ds-select__error { margin: 0; font: var(--type-caption); }
+.ds-select__help { color: var(--select-help); }
+.ds-select__error { display: flex; gap: var(--space-xs); align-items: flex-start; color: var(--select-error); font: var(--type-label-sm); }
+.ds-select[data-error] .ds-select__input { border-color: var(--select-error); border-width: var(--border-width-emphasis); }
+.ds-select[data-disabled] .ds-select__input { background: var(--color-bg-disabled); color: var(--color-text-disabled); border-color: var(--color-border-subtle); cursor: not-allowed; }

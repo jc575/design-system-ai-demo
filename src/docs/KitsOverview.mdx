@@ -1,0 +1,26 @@
+import { Meta } from '@storybook/blocks';
+import { Doc, Callout, PageNav } from './blocks';
+
+<Meta title="Kits/Overview" />
+
+# Kits
+
+A kit is a set of parts for one kind of product, built on the core system. Each kit has its own Storybook and its own semantic token layer.
+
+<Doc>
+
+| Kit | For | Storybook | Tokens |
+| --- | --- | --- | --- |
+| Website kit | Marketing pages: home, pricing, contact | [Open the Website kit Storybook](./kits/website/) | `src/kits/website/tokens.css` |
+
+</Doc>
+
+## How it fits together
+
+Base Storybook = primitives and core semantic tokens plus the components. A kit Storybook loads those same files, then adds its own semantic layer on top. Think of it like tokens themselves: primitives at the bottom, semantic roles above, and the kit is one more layer of roles.
+
+<Callout title="Where this is explained in depth">
+The method and the journeys (new to a kit, adding a kit, changing a kit token) live in Notion, linked from the Introduction.
+</Callout>
+
+<PageNav title="Kits/Overview" />

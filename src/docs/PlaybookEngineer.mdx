@@ -1,0 +1,81 @@
+import { Meta } from '@storybook/blocks';
+import { Doc, Callout, Steps, PageNav } from './blocks';
+
+<Meta title="Playbook/Engineer" />
+
+# Engineer
+
+An engineer on this system builds the parts, keeps them safe to change, and makes the right way the easy way.
+
+## What you own
+
+- Component code, token files and the build.
+- The checks: token lint, contrast, accessibility scan, page order, AI context check.
+- Releases: version, changelog, plugin version and the bundled server.
+
+## What you do not own
+
+- Which problems the system should solve first. The core owner and product owners decide that.
+- The design of a screen. You build it from the system and say when it cannot be built that way.
+
+## Your tools
+
+<Doc>
+
+| Tool | You use it to |
+| --- | --- |
+| The repo and `AGENTS.md` | Learn the rules before you change anything |
+| `npm run check:fast` | Run the quick checks before you push |
+| `npm run check` | Run everything, including the Storybook build and the accessibility scan |
+| Storybook play functions | Test keyboard behavior as part of the story |
+| Claude with the plugin | Build with the `new-component` skill, audit with `audit-tokens` |
+
+</Doc>
+
+## First week
+
+<Steps items={[
+  ['Day 1', 'Clone the repo. Run npm install and npm run doctor. Fix whatever it reports.'],
+  ['Day 2', 'Read AGENTS.md and the Naming page. Run npm run check:fast and break one rule on purpose to see the failure.'],
+  ['Day 3', 'Read one finished component end to end: the code, the CSS, the story, the docs page. Note how the tokens are used.'],
+  ['Day 4', 'Fix a small real issue from the issue list through a pull request. Read the pull request template.'],
+  ['Day 5', 'Pair with a designer on a System request. Say aloud what you would need before you could build it.']
+]} />
+
+## Building a component
+
+1. Start from the request. Confirm the job it does and that nothing existing covers it.
+2. Use the `new-component` skill, or follow the same steps by hand.
+3. Use a native element when one exists: button, select, dialog, input. Add ARIA only when native cannot do the job.
+4. Style only with component tokens that point at semantic tokens. Register contrast pairs.
+5. Write the story with every state, and a play function for keyboard behavior.
+6. Write the docs page: when to use, when not to, keyboard, known gaps.
+7. Run the checks. Open the pull request.
+
+## Safety checks on every change
+
+- Lint finds hard coded values and layer breaks.
+- Contrast is calculated for every registered pair, in both themes.
+- Axe scans every story and every docs page, in both themes, and fails if a play function throws.
+- A human tests with the keyboard. Automated scans find only part of the problems.
+
+## Moving to another project
+
+- Use the kit export to start a new system with the same server, checks and templates. See the Kits page.
+- Rewrite the rules in `AGENTS.md` for the new product. Do not carry over rules that no longer apply.
+
+## Best practices
+
+- Keep `AGENTS.md` short. Put long explanations in docs and link to them.
+- Prefer deleting a rule to adding a rule nobody follows.
+- A grid library is a product inside your product. Use the plain table until someone names a feature it cannot do.
+- When a check fails, fix the cause. Do not add an exemption without a written reason.
+
+## How you know it is working
+
+- Checks pass in CI on every pull request.
+- Time from request to released component.
+- Number of exemptions, and whether each still has a reason.
+- Defects found in production that a check could have caught. Each one becomes a new check.
+
+<PageNav title="Playbook/Engineer" />

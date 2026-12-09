@@ -1,0 +1,56 @@
+import { Meta, Canvas, Controls, Stories } from '@storybook/blocks';
+import { Doc, Callout, DoDont, ComponentTokens, PageNav } from '../../docs/blocks';
+import { Checkbox } from './Checkbox';
+import * as S from './Checkbox.stories';
+
+<Meta of={S} />
+
+# Checkbox
+
+A checkbox lets someone say yes or no to one thing, or pick several things from a list. It has two real states, checked and not checked, plus a third "some" state for a parent that controls a list.
+
+<Canvas of={S.Playground} />
+
+## When to use it
+
+- **Use a Checkbox** for independent yes or no choices, or when several options can be picked at once.
+- **Use the indeterminate state** only on a "select all" box when some, not all, children are checked.
+- **Not for** an instant on or off setting (use a switch), or one choice from a list of two or more (use radio buttons or a select).
+
+## How it behaves
+
+<Doc>
+
+| Action | What happens |
+| --- | --- |
+| Space | Toggles the box when focused. |
+| Tab | Moves to the next control. Each checkbox is its own tab stop. |
+| Click on the label | Toggles the box. The label is tied to the input. |
+
+</Doc>
+
+## Do and don't
+
+<div className="dx-pair"><DoDont ok title="A label that says what happens" why="The label is a full sentence the person can say yes or no to."><Checkbox label="Email me when a critical finding is assigned to me" /></DoDont><DoDont ok={false} title="A vague label" why='The word Notifications does not say which ones or when. People guess.'><Checkbox label="Notifications" /></DoDont></div>
+
+## Tokens used
+
+<ComponentTokens name="Checkbox" />
+
+## Accessibility
+
+- It is the native checkbox input, styled. Screen readers, browser autofill and form posts work without extra code.
+- Indeterminate is set through the DOM property, as the platform requires. It is announced as "mixed".
+- The text label is always present. Inside a table row it can be hidden visually, never removed.
+- A checked box does not rely on color alone: it shows a check mark. Indeterminate shows a dash.
+- Follows the WAI-ARIA Authoring Practices checkbox pattern.
+
+## Props
+
+<Controls of={S.Playground} />
+
+## Every state
+
+<Stories includePrimary={false} title="" />
+
+<PageNav title="Components/Checkbox" />

@@ -1,0 +1,40 @@
+.ds-checkbox {
+  --checkbox-size: 1.25rem;
+  --checkbox-bg: var(--color-bg-raised);
+  --checkbox-bg-checked: var(--color-bg-action);
+  --checkbox-border: var(--color-border-strong);
+  --checkbox-mark: var(--color-icon-on-action);
+  --checkbox-radius: var(--radius-control);
+  --checkbox-focus: var(--color-border-focus);
+  --checkbox-label: var(--color-text-primary);
+  --checkbox-help: var(--color-text-secondary);
+  --checkbox-error: var(--color-text-danger);
+  --checkbox-gap: var(--space-sm);
+  --checkbox-dash-height: 0.125rem;
+  --checkbox-dash-width: 0.625rem;
+
+  display: flex;
+  align-items: flex-start;
+  gap: var(--checkbox-gap);
+  font: var(--type-body-md);
+}
+.ds-checkbox__control { position: relative; display: inline-flex; flex: none; width: var(--checkbox-size); height: var(--checkbox-size); }
+.ds-checkbox__input {
+  appearance: none; margin: 0; width: 100%; height: 100%; cursor: pointer;
+  background: var(--checkbox-bg); border: var(--border-width-emphasis) solid var(--checkbox-border); border-radius: var(--checkbox-radius);
+  box-sizing: border-box;
+}
+.ds-checkbox__input:checked, .ds-checkbox__input:indeterminate { background: var(--checkbox-bg-checked); border-color: var(--checkbox-bg-checked); }
+.ds-checkbox__input:focus-visible { outline: var(--focus-ring-width) solid var(--checkbox-focus); outline-offset: var(--focus-ring-offset); }
+.ds-checkbox__mark { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--checkbox-mark); pointer-events: none; }
+.ds-checkbox__check, .ds-checkbox__dash { display: none; }
+.ds-checkbox__input:checked ~ .ds-checkbox__mark .ds-checkbox__check { display: inline-flex; }
+.ds-checkbox__input:indeterminate ~ .ds-checkbox__mark .ds-checkbox__check { display: none; }
+.ds-checkbox__input:indeterminate ~ .ds-checkbox__mark .ds-checkbox__dash { display: block; width: var(--checkbox-dash-width); height: var(--checkbox-dash-height); background: currentColor; }
+.ds-checkbox__text { display: flex; flex-direction: column; gap: var(--space-xs); }
+.ds-checkbox__label { color: var(--checkbox-label); font: var(--type-label-md); cursor: pointer; }
+.ds-checkbox__help { color: var(--checkbox-help); font: var(--type-caption); }
+.ds-checkbox__error { display: flex; gap: var(--space-xs); align-items: flex-start; color: var(--checkbox-error); font: var(--type-label-sm); }
+.ds-checkbox[data-error] .ds-checkbox__input:not(:checked):not(:indeterminate) { border-color: var(--checkbox-error); }
+.ds-checkbox[data-disabled] .ds-checkbox__input { background: var(--color-bg-disabled); border-color: var(--color-border-subtle); cursor: not-allowed; }
+.ds-checkbox[data-disabled] .ds-checkbox__label { color: var(--color-text-disabled); cursor: not-allowed; }

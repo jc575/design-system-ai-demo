@@ -1,0 +1,56 @@
+import { Meta } from '@storybook/blocks';
+import { Doc, Callout, Steps, PageNav } from './blocks';
+
+<Meta title="Method/Onboarding by role" />
+
+# Onboarding by role
+
+This page answers one question: **I am new. What do I do first?**
+
+Everyone starts in the same place and then splits by role. Each path is short on purpose. The full version lives in `docs/ai/onboarding.md`, so an AI tool can walk you through it.
+
+## First 15 minutes, everyone
+
+<Steps items={[
+  ['Read two pages', 'Introduction and Method / Start here. That is the whole idea in about five minutes.'],
+  ['Open the map of outside sources', 'docs/ai/external-sources.md says where requirements, research, Figma files and tickets live. The repo does not copy them.'],
+  ['Find your product', 'Look in docs/products/. If your product is missing, adding it is your first contribution.'],
+  ['Prove your tools work', 'Ask your AI tool which token to use for a danger button hover state. A real token with light and dark values means it works. A guess means it is not connected.']
+]} />
+
+## By role
+
+<Doc>
+
+| Role | Your door | First task | You are done when |
+| --- | --- | --- | --- |
+| Designer | Claude chat with the plugin and connectors, plus Figma | Ask for your product's file, then ask which tokens and components to reuse | You can answer "which token, which decision, who owns it" without asking a person |
+| Product owner | Your product file, or the issue form if you do not use git | Fix anything false in your product file. Mark each success measure as measured or proposed | A decision made in a meeting is one line in the file with a link |
+| Architect | The decision records in docs/adr/ | Read them newest first. Propose a change by copying the template | Your change says the constraint, the options and when to revisit |
+| Engineer | AGENTS.md, loaded by Claude Code, Cursor and Copilot on their own | Run npm install, npm run doctor, npm run check:fast | A pull request passes the checks and a code owner approves |
+
+</Doc>
+
+## How the tools reach you
+
+Chat cannot start a program on your laptop, so each tool has its own door. All doors open onto the same repo.
+
+<Doc>
+
+| Tool | How it gets the knowledge | Who sets it up | Works today |
+| --- | --- | --- | --- |
+| Claude Code | Reads AGENTS.md on its own. Add the plugin for the skills and the server | You, with two commands | Yes, tested |
+| Cursor and Copilot | Read AGENTS.md and the scoped instruction files on their own | Nobody | Yes for the files. The server needs a tool that supports it |
+| Claude chat | Skills and the plugin the organization provides, plus connectors to Confluence or Notion | An organization admin | Not tested. It needs an admin, and the server does not reach chat on its own |
+
+</Doc>
+
+<Callout title="Honest limit">
+The plugin install and the server are tested in Claude Code. Putting this in front of designers who only use Claude chat needs an organization admin to provide the skills and connectors, and a hosted version of the server if live answers are wanted in chat. Neither is built.
+</Callout>
+
+## If something does not work
+
+Run `npm run doctor`. It checks the Node version, the install, the server, the knowledge files and the plugin, and prints the exact fix for anything wrong. Run it again after each fix.
+
+<PageNav title="Method/Onboarding by role" />

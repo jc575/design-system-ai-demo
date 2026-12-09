@@ -1,0 +1,126 @@
+{
+  "_about": "Hand-kept map from code components to their Figma component sets. Everything else (props, tokens) is generated. Change this file when a Figma node moves or a deliberate difference is agreed. Each deviation needs a reason and a review date.",
+  "figmaFile": "https://www.figma.com/design/4UcgqVFRIiiG0IpUym8T8Y",
+  "figmaOnlyProps": [
+    "state"
+  ],
+  "components": {
+    "Button": {
+      "figmaName": "Button",
+      "nodeId": "1:411",
+      "page": "\u21aa Button",
+      "stateCovers": {
+        "disabled": "disabled",
+        "loading": "loading"
+      },
+      "deviations": {}
+    },
+    "Checkbox": {
+      "figmaName": "Checkbox",
+      "nodeId": "3:60",
+      "page": "\u21aa Checkbox",
+      "stateCovers": {
+        "indeterminate": "indeterminate",
+        "error": "error",
+        "disabled": "disabled"
+      },
+      "deviations": {
+        "labelHidden": {
+          "reason": "Accessibility prop with no visual difference. Hidden labels are shown in design and noted in an annotation.",
+          "review": "2027-06"
+        }
+      }
+    },
+    "Combobox": {
+      "figmaName": "Combobox",
+      "nodeId": "4:46",
+      "page": "\u21aa Combobox",
+      "stateCovers": {
+        "error": "error",
+        "disabled": "disabled"
+      },
+      "deviations": {
+        "required": {
+          "reason": "Adds the words (required) to the label. Shown by editing the label text.",
+          "review": "2027-06"
+        }
+      }
+    },
+    "DataTable": {
+      "figmaName": "DataTable",
+      "nodeId": "19:847",
+      "page": "\u21aa DataTable",
+      "stateCovers": {},
+      "deviations": {}
+    },
+    "Dialog": {
+      "figmaName": "Dialog",
+      "nodeId": "4:82",
+      "page": "\u21aa Dialog",
+      "stateCovers": {},
+      "deviations": {
+        "open": {
+          "reason": "Open or closed is behavior. Figma always shows the open dialog.",
+          "review": "2027-06"
+        }
+      }
+    },
+    "FormErrorSummary": {
+      "figmaName": "FormErrorSummary",
+      "nodeId": "3:98",
+      "page": "\u21aa FormErrorSummary",
+      "stateCovers": {},
+      "deviations": {}
+    },
+    "Icon": {
+      "figmaName": "Icon",
+      "nodeId": "2:67",
+      "page": "\u21aa Icon",
+      "stateCovers": {},
+      "deviations": {
+        "size": {
+          "reason": "Size is set by resizing the instance to an icon/size variable. Variants would multiply 19 icons by 4 sizes by 5 tones.",
+          "review": "2027-06"
+        },
+        "tone": {
+          "reason": "Tone is set by binding the icon fill to a color/icon variable. Variants would multiply 19 icons by 5 tones.",
+          "review": "2027-06"
+        }
+      }
+    },
+    "Pagination": {
+      "figmaName": "Pagination",
+      "nodeId": "3:89",
+      "page": "\u21aa Pagination",
+      "stateCovers": {},
+      "deviations": {}
+    },
+    "Select": {
+      "figmaName": "Select",
+      "nodeId": "3:86",
+      "page": "\u21aa Select",
+      "stateCovers": {
+        "error": "error",
+        "disabled": "disabled"
+      },
+      "deviations": {}
+    },
+    "StatusBadge": {
+      "figmaName": "StatusBadge",
+      "nodeId": "2:105",
+      "page": "\u21aa StatusBadge",
+      "stateCovers": {},
+      "deviations": {}
+    },
+    "TextField": {
+      "figmaName": "TextField",
+      "nodeId": "3:29",
+      "page": "\u21aa TextField",
+      "stateCovers": {
+        "error": "error",
+        "disabled": "disabled"
+      },
+      "deviations": {}
+    }
+  }
+}

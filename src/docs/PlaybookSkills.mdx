@@ -1,0 +1,65 @@
+import { Meta } from '@storybook/blocks';
+import { Doc, Callout, Steps, PageNav } from './blocks';
+
+<Meta title="Playbook/Skills library" />
+
+# Skills library
+
+A prompt library holds good questions. A skills library holds good ways of working. The second scales better, and this page says why, and where prompts still belong.
+
+## Prompts versus skills
+
+<Doc>
+
+| | Prompt | Skill |
+| --- | --- | --- |
+| What it is | Text a person pastes | A folder with instructions, and optionally scripts and templates |
+| Who runs it | A person, each time | The AI tool, when the situation matches |
+| Consistency | Depends on who pastes it and what they change | The same steps each time |
+| Updating | Copies drift apart | Change it once, everyone gets it |
+| Good for | One time questions, exploring, drafting | Jobs done the same way again and again |
+
+</Doc>
+
+## What the research and practice say
+
+- Prompts capture intent. Skills govern repeatable execution. Most teams end up using both.
+- Skills can be shared across a whole organization on team and enterprise plans, so one person's good process becomes everyone's.
+- The known risk is skill sprawl: many overlapping skills that nobody maintains. A skill needs an owner and a review date like any other file.
+
+This is a synthesis from vendor documentation and practitioner write ups, so treat it as the current direction, not settled fact.
+
+## The skills here
+
+The five skills in this repo, in the Catalog, are one per repeatable job: onboard, new component, audit tokens, write knowledge, ship design. Ask Claude to call `list_skills`, or read `docs/ai/catalog.md`.
+
+## Rules for the library
+
+<Steps items={[
+  ['One job per skill', 'If you cannot say the job in one sentence, split it.'],
+  ['The description says when', 'The description is how the AI chooses the skill. "Use when a designer says ship this design" works. "Helps with design" does not.'],
+  ['An owner and a review date', 'Same as any knowledge file. Skills that nobody reviews go stale quietly.'],
+  ['Skills point to docs', 'The steps live in the skill. The reasons live in the docs, and the skill links to them.'],
+  ['Test with a cold start', 'A new person asks for the job. Does the skill run the right steps? The evals file lists the tasks. They have not been run.']
+]} />
+
+## Where prompts still belong
+
+- **Examples inside a skill.** "Try asking" lines teach people what the skill can do.
+- **Exploration.** When you do not know the question yet, a prompt is the right tool.
+- **Personal shortcuts.** One person's habit does not need to become a team skill.
+
+Promote a prompt to a skill when three different people have pasted it, or when a mistake in the steps would cost real time.
+
+## How to add a skill
+
+1. Open an issue with the job and who needs it.
+2. Write `.claude/skills/<name>/SKILL.md` with a name and a description that says when to use it.
+3. Run `npm run catalog` so it appears in the catalog.
+4. Open a pull request. A code owner reviews.
+
+<Callout title="Not done yet">
+There is no usage tracking, so nobody knows which skills get used. In a company, the platform admin sets that up, and unused skills are retired after a review. The research above is from documentation and write ups, not from a controlled study.
+</Callout>
+
+<PageNav title="Playbook/Skills library" />

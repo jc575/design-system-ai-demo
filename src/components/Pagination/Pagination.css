@@ -1,0 +1,10 @@
+.ds-pagination {
+  --pagination-fg: var(--color-text-primary);
+  --pagination-muted: var(--color-text-secondary);
+  --pagination-gap: var(--space-md);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--pagination-gap); font: var(--type-body-md);
+}
+.ds-pagination__summary, .ds-pagination__page { margin: 0; }
+.ds-pagination__summary { color: var(--pagination-muted); font: var(--type-body-sm); }
+.ds-pagination__page { color: var(--pagination-fg); font: var(--type-label-md); }
+.ds-pagination__controls { display: flex; align-items: center; gap: var(--pagination-gap); }

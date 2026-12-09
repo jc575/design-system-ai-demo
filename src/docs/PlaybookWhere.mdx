@@ -1,0 +1,69 @@
+import { Meta } from '@storybook/blocks';
+import { Doc, Callout, Steps, PageNav } from './blocks';
+
+<Meta title="Playbook/Where everything lives" />
+
+# Where everything lives
+
+You can have great documents and still have no system. A system means a new person can ask "where do I find this?" and get one answer. This page is that answer.
+
+## Start with the question, not the tool
+
+<Doc>
+
+| I want to... | Go here | Who it is for |
+| --- | --- | --- |
+| Use a component, token or pattern | This Storybook, the Components, Foundations and Patterns sections | Everyone |
+| Know why we decided something | Method, then Decision log. In the repo: `docs/adr/` | Everyone |
+| Start my first week | Playbook, then the page for your role | New people |
+| Know who decides what, and how to ask | Playbook, Working agreements, then Intake and requests | Everyone |
+| Ask for a new component or a change | The "System request" form in the GitHub repo | Designers, product owners, engineers |
+| Turn a finished design into code | The `ship-design` skill, and Method, From design to production | Designers, engineers |
+| Find a skill or tool an AI can use | `docs/ai/catalog.md` (generated), or ask Claude to call `list_skills` | Everyone, and AI tools |
+| Read what one product is for | `docs/products/<name>.md` | Product owners, designers |
+| Find the Figma library | The Figma page of this Playbook, then the file link in `docs/ai/external-sources.md` | Designers |
+| Read requirements, research or meeting notes | Wherever the company keeps them (Confluence or Notion). `docs/ai/external-sources.md` says where | Product owners |
+
+</Doc>
+
+## Which tool holds which truth
+
+One truth lives in one place. Everything else links to it. When two places say different things, one of them is wrong and nobody knows which.
+
+<Doc>
+
+| Kind of truth | Home | Why there |
+| --- | --- | --- |
+| How the system looks, behaves and is used | Storybook | It renders the real code, so it cannot describe something that does not exist |
+| The rules, decisions and product scopes that AI tools read | The repo, in `AGENTS.md` and `docs/` | AI tools find files by name and location. Pull requests give history and review |
+| Requirements, research, meeting notes, roadmaps | Confluence or Notion | Non engineers can write there with comments and history, and the company already has it |
+| Work in flight: tickets, owners, dates | Jira, Microsoft Lists or GitHub Issues | Statuses and due dates need a tracker, not a page |
+| Design source and variables | Figma | Designers work there. Variables match the tokens in code |
+| Who to ask | `docs/ai/maintainers.md` | One list, reviewed monthly |
+
+</Doc>
+
+## Why not put everything in one tool
+
+Each option fails a different test. See Method, Where documentation lives, for the full reasoning and sources. The short version:
+
+- **Storybook alone** cannot hold meeting notes or comment threads, and product owners will not write in a code repo.
+- **Confluence or Notion alone** drifts from the code, and AI tools cannot find its files by location.
+- **A separate docs website** adds a fourth place to keep current. Storybook already is the website here.
+
+So this ecosystem uses a hybrid, with one rule: link, never copy.
+
+## How a person finds things in practice
+
+<Steps items={[
+  ['The URL', 'One address for the system: the hosted Storybook. It is the front door for people.'],
+  ['The repo', 'The same repo holds the code and the knowledge files. AI tools read it by file name and through the server.'],
+  ['The catalog', 'docs/ai/catalog.md lists every skill, tool, knowledge file, form and automation. It is generated, so it is always true.'],
+  ['The AI tool', 'Ask Claude. With the plugin installed, it can list skills, read decisions and products, and run the checks.']
+]} />
+
+<Callout title="Honest status">
+Storybook is live and holds the playbook. The repo files, catalog and server work. Confluence, Notion and Jira are not connected to this prototype. In a company, the platform admin connects them and adds each to the sources table.
+</Callout>
+
+<PageNav title="Playbook/Where everything lives" />

@@ -1,0 +1,14 @@
+{
+  "name": "ds-ecosystem-marketplace",
+  "owner": {
+    "name": "Jeremy Candelario"
+  },
+  "plugins": [
+    {
+      "name": "ds-ecosystem",
+      "source": "./",
+      "description": "Design system skills and an MCP server that answers from the live repo."
+    }
+  ],
+  "description": "Design system skills and MCP server for AI tools."
+}

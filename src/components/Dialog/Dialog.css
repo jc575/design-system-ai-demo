@@ -1,0 +1,39 @@
+.ds-dialog {
+  --dialog-bg: var(--color-bg-raised);
+  --dialog-fg: var(--color-text-primary);
+  --dialog-border: var(--color-border-subtle);
+  --dialog-radius: var(--radius-surface);
+  --dialog-shadow: var(--elevation-modal);
+  --dialog-backdrop: var(--color-bg-overlay);
+  --dialog-focus: var(--color-border-focus);
+  --dialog-pad: var(--space-lg);
+  --dialog-gap: var(--space-md);
+  --dialog-width: 32rem;
+  --dialog-max-height: 85vh;
+  --dialog-close-size: 2.5rem;
+
+  padding: 0; border: var(--border-width-default) solid var(--dialog-border); border-radius: var(--dialog-radius);
+  background: var(--dialog-bg); color: var(--dialog-fg); box-shadow: var(--dialog-shadow);
+  width: var(--dialog-width); max-width: calc(100vw - var(--space-xl)); max-height: var(--dialog-max-height);
+  font: var(--type-body-md);
+}
+.ds-dialog[data-size='sm'] { --dialog-width: 24rem; }
+.ds-dialog[data-size='lg'] { --dialog-width: 48rem; }
+.ds-dialog[open] { display: flex; flex-direction: column; }
+.ds-dialog::backdrop { background: var(--dialog-backdrop); }
+html:has(.ds-dialog[open]) { overflow: hidden; }
+.ds-dialog__header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--dialog-gap); padding: var(--dialog-pad) var(--dialog-pad) 0; }
+.ds-dialog__title { margin: 0; font: var(--type-heading-md); }
+.ds-dialog__close {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: var(--dialog-close-size); height: var(--dialog-close-size); margin: calc(var(--space-sm) * -1) calc(var(--space-sm) * -1) 0 0;
+  background: transparent; color: var(--color-icon-primary); border: 0; border-radius: var(--radius-control); cursor: pointer;
+}
+.ds-dialog__close:hover { background: var(--color-bg-inset); }
+.ds-dialog__close:focus-visible { outline: var(--focus-ring-width) solid var(--dialog-focus); outline-offset: var(--focus-ring-offset); }
+.ds-dialog__body { padding: var(--dialog-gap) var(--dialog-pad); overflow: auto; }
+.ds-dialog__footer { display: flex; justify-content: flex-end; gap: var(--space-sm); padding: var(--dialog-gap) var(--dialog-pad) var(--dialog-pad); border-top: var(--border-width-default) solid var(--dialog-border); }
+@media (prefers-reduced-motion: no-preference) {
+  .ds-dialog[open] { animation: ds-dialog-in var(--motion-duration-fast) ease-out; }
+}
+@keyframes ds-dialog-in { from { opacity: 0; } to { opacity: 1; } }

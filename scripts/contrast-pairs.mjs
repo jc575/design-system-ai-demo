@@ -8,6 +8,8 @@ const surfaces = ['page', 'raised', 'inset', 'overlay'];
 
 on('text-primary', surfaces, TEXT, 'Body text');
 on('text-secondary', surfaces, TEXT, 'Secondary text');
+on('text-primary', ['action-subtle-hover'], TEXT, 'Selected table row text');
+on('text-secondary', ['action-subtle-hover'], TEXT, 'Secondary text in a selected row');
 on('text-link', ['page', 'raised', 'overlay', 'action-subtle-hover', 'action-subtle-active'], TEXT, 'Link and secondary button text');
 on('text-on-action', ['action', 'action-hover', 'action-active'], TEXT, 'Primary button text');
 on('text-on-danger', ['danger', 'danger-hover', 'danger-active'], TEXT, 'Destructive button text');
@@ -15,7 +17,7 @@ on('text-danger', ['page', 'raised', 'overlay', 'danger-subtle-hover', 'danger-s
 for (const s of ['critical', 'high', 'medium', 'low', 'info']) on(`text-severity-${s}`, [`severity-${s}`], TEXT, `Badge text (${s})`);
 
 on('border-strong', ['page', 'raised', 'overlay'], UI, 'Input and control border');
-on('border-focus', ['page', 'raised', 'overlay'], UI, 'Focus ring');
+on('border-focus', ['page', 'raised', 'overlay', 'inset'], UI, 'Focus ring');
 on('border-danger', ['raised', 'overlay'], UI, 'Error border');
 on('icon-primary', surfaces, UI, 'Icon');
 on('icon-secondary', ['page', 'raised', 'overlay'], UI, 'Secondary icon');

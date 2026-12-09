@@ -624,7 +624,7 @@ const Chip = ({ hex, text }: { hex: string | null; text: string }) => (
     <code className="dx-code">{text}</code>
   </span>
 );
-export const ComponentTokens = ({ name }: { name: 'Button' | 'TextField' | 'StatusBadge' | 'Icon' }) => {
+export const ComponentTokens = ({ name }: { name: 'Button' | 'TextField' | 'StatusBadge' | 'Icon' | 'Checkbox' | 'Select' | 'Dialog' | 'Combobox' | 'DataTable' | 'Pagination' | 'FormErrorSummary' }) => {
   const data = (compTokens as Record<string, { tokens: TokenRow[]; direct: string[] }>)[name];
   const rows = data.tokens.filter((r) => r.semantic || r.value);
   return (

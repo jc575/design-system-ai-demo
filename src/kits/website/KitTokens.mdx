@@ -1,0 +1,45 @@
+import { Meta } from '@storybook/blocks';
+import { Doc, Callout } from '../../docs/blocks';
+
+<Meta title="Website kit/Kit tokens" />
+
+# Kit tokens
+
+The kit has its own semantic layer. This is how a kit keeps control without copying the system.
+
+## The three layers
+
+<Doc>
+
+| Layer | Where it lives | Who changes it | What it holds |
+| --- | --- | --- | --- |
+| Primitives | `src/tokens/primitives*.css` | System team | Raw ramps and scales. Shared by everything. |
+| Core semantic | `src/tokens/semantic.css` | System team | Roles like action, danger, text, border. Shared by the product and every kit. |
+| Kit semantic | `src/kits/website/tokens.css` | Kit owner | Overrides of core roles for this kit only. Loaded last, so it wins. |
+
+</Doc>
+
+## What this kit changes
+
+<Doc>
+
+| Token | Core | Website kit | Why |
+| --- | --- | --- | --- |
+| `--color-bg-action` and its hover and active | blue | indigo | Brand color for the site. |
+| `--color-text-link` | blue | indigo | Links match the action color. |
+| `--color-border-focus` | blue | indigo | Focus ring matches the action color. |
+| `--radius-control` | 6px | 8px | Friendlier controls on a marketing page. |
+| `--radius-surface` | 12px | 16px | Softer cards. |
+
+</Doc>
+
+## The rules
+
+- A kit may only point at primitives. No hex values.
+- A kit overrides roles that already exist. It does not invent new role names. A missing role goes to the system team as a System request.
+- Components never know which kit they are in. They read roles, so the same Button works in the product and on the site.
+- Every override must still pass contrast in Light and Dark. The accessibility scan runs on this Storybook too.
+
+<Callout title="Why separate Storybooks">
+The base Storybook answers "what is the system". This one answers "what does the system look like for a website". A change to a kit token cannot break the product, and a change to a core token shows up in both places.
+</Callout>

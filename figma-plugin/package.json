@@ -1,0 +1,1 @@
+{ "name": "design-system-parity-plugin", "version": "0.1.0", "private": true, "type": "module", "description": "Figma plugin that audits a Figma file against the design system code and brings tokens in from it." }

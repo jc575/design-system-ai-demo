@@ -1,0 +1,59 @@
+import { Meta } from '@storybook/blocks';
+import { Doc, Callout, Steps, PageNav } from './blocks';
+
+<Meta title="Method/From design to production" />
+
+# From design to production
+
+This page answers one question: **how does a finished design become reviewed code, fast, without being unsafe?**
+
+The rule is the same everywhere: **AI drafts, checks decide, a person approves.** The skill `ship-design` carries a designer, or an AI tool a designer directs, through these steps.
+
+## The path
+
+<Steps items={[
+  ['Ready', 'There is a Figma link, a product file, every state drawn in light and dark, and plain language copy. If not, it goes back.'],
+  ['Reuse first', 'The tool lists existing components and tokens. Most of a screen should already exist. A missing token or component becomes a request. It is never invented.'],
+  ['Branch', 'The change goes on a branch named for the design. Never on main.'],
+  ['Build', 'The tool reads the Figma design as a reference and composes existing components. Every state gets a Storybook story. Prop names match Figma property names.'],
+  ['Check', 'The scripts run: token rules, page order, knowledge files, Figma export, contrast, and the accessibility scan on every story.'],
+  ['Evidence', 'The pull request carries the Storybook preview link, light and dark screenshots and a keyboard walkthrough note.'],
+  ['Review', 'A code owner approves. People check what scripts cannot: keyboard only use, plain language, Figma parity.'],
+  ['Ship', 'Merge publishes Storybook. How the library reaches a product app is the engineering team\'s release path.']
+]} />
+
+## Who or what checks each risk
+
+<Doc>
+
+| Risk | Caught by | Automatic |
+| --- | --- | --- |
+| A made up color or spacing value | Token lint and the find_token tool | Yes |
+| Text too faint to read | Contrast check, 102 checks (51 pairs in two themes) across both themes | Yes |
+| A component with an accessibility violation | axe scan of every story | Yes |
+| Docs and Storybook out of order | Page order check | Yes |
+| Figma and code names drift | Figma variables export check | Yes for variables. Components need Code Connect, not built |
+| A wrong claim in a knowledge file | Path and command check | Yes for paths and commands. Meaning needs a person |
+| Keyboard use, focus, plain language | A person, using the pull request checklist | No |
+| Does the design do its job for people | Research and usability testing | No |
+| A merge nobody approved | Required review on main | Not on yet. Needs an admin |
+
+</Doc>
+
+## Safety rules the skill follows
+
+- Never push to main. Never force push.
+- Never skip, silence or weaken a check to get green.
+- Never hand edit a generated file. Change the source and regenerate.
+- Never invent a token or component. Stop and ask.
+- A person reads every line, and the author does not merge their own change.
+
+<Callout title="What is not built">
+Code Connect, which links Figma components to real code, is not built, so component level parity is checked by a person. The library is not packaged and published for product apps to install. Deploying a product is outside this repo. The skill has been written and its steps are the repo's real checks, but no designer has run it end to end on a real change yet.
+</Callout>
+
+## How we would know it is faster
+
+Proposed, with no baseline yet: time from a finished design to a merged pull request, share of changes that pass checks the first time, and how many reviews send a change back for something a check should have caught.
+
+<PageNav title="Method/From design to production" />

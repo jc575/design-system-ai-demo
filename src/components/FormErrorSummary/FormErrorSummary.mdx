@@ -1,0 +1,51 @@
+import { Meta, Canvas, Controls, Stories } from '@storybook/blocks';
+import { Doc, Callout, DoDont, ComponentTokens, PageNav } from '../../docs/blocks';
+
+import * as S from './FormErrorSummary.stories';
+
+<Meta of={S} />
+
+# FormErrorSummary
+
+After someone submits a form with problems, this box lists every problem at the top, moves focus to it and links each problem to its field. It is the pattern the UK government found works best for finding and fixing errors.
+
+<Canvas of={S.Playground} />
+
+## When to use it
+
+- **Use it** on any form with more than one field, after a failed submit, together with an error message at each field.
+- **Not for** a single field. The field's own message is enough.
+- **Never** replace the message at the field. The summary and the field messages must match.
+
+## How it behaves
+
+<Doc>
+
+| Action | What happens |
+| --- | --- |
+| On a failed submit | Focus moves to the summary, and a screen reader reads the heading and the list. |
+| Enter on a link | Moves focus to the field with the problem. |
+| Fix and submit again | The summary disappears when the list is empty. Change submitCount so focus moves again if problems remain. |
+
+</Doc>
+
+## Tokens used
+
+<ComponentTokens name="FormErrorSummary" />
+
+## Accessibility
+
+- The container has role alert and a name from its heading, and takes focus so the announcement is reliable.
+- Each message is a real link that focuses its field, because a link is the expected control for "go to".
+- Messages say what went wrong and how to fix it, in plain words.
+- Color is not the only signal: there is an icon, a heading and a thick border.
+
+## Props
+
+<Controls of={S.Playground} />
+
+## Every state
+
+<Stories includePrimary={false} title="" />
+
+<PageNav title="Components/FormErrorSummary" />

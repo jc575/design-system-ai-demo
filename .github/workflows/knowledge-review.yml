@@ -1,0 +1,32 @@
+# Once a month: find knowledge files nobody has reviewed in 90 days and open one issue listing them.
+# A stale file is worse than none, so staleness gets a human owner and a date.
+name: knowledge-review
+on:
+  schedule:
+    - cron: '0 14 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Find stale knowledge files
+        id: stale
+        run: |
+          set +e
+          node scripts/check-stale.mjs > stale.txt
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          cat stale.txt
+      - name: Open an issue if any are stale
+        if: steps.stale.outputs.code != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title "Knowledge review $(date +%Y-%m)" --label knowledge --body-file stale.txt

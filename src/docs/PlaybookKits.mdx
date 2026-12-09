@@ -1,0 +1,56 @@
+import { Meta } from '@storybook/blocks';
+import { Doc, Callout, Steps, PageNav } from './blocks';
+
+<Meta title="Playbook/Kits" />
+
+# Kits
+
+The core system gives you parts. A kit gives you a finished starting point for one kind of work, so a team does not rebuild the same screen from the parts every time.
+
+## Three layers
+
+<Doc>
+
+| Layer | What it holds | Who changes it | Example |
+| --- | --- | --- | --- |
+| Core system | Tokens, components, rules | The core owner | Button, Dialog, DataTable |
+| Kit | Patterns that combine parts for one kind of product | The kit owner, with the core owner | The review workflow: filter, list, select, assign, confirm |
+| Product | A real screen with real data | The product team | Triage security findings |
+
+</Doc>
+
+Change flows down. A product can use a kit, but a kit never imports from a product. When three products build the same screen, the screen becomes a kit pattern.
+
+## The kits that exist
+
+- **Enterprise workflow kit:** the Patterns section. Data grids, Date entry and the Review findings workflow. Uses only core parts.
+- **Website kit:** its own Storybook at `/kits/website/` (run `npm run storybook:website` locally), with its own semantic token layer in `src/kits/website/tokens.css`. Navigation, hero, feature grid, pricing, contact form, footer and a full page, for a marketing site. Uses only core parts and primitives. It has its own Figma page. The base Storybook links to it from Kits.
+
+Both are small on purpose.
+
+## Kits that do not exist yet
+
+- **Settings and admin kit:** settings pages, permissions, audit lists. Not built.
+
+A kit is worth building when two or more teams need the same pattern and keep copying it. Build the first one only after you have watched it copied twice.
+
+## What a kit needs
+
+<Steps items={[
+  ['A named owner', 'Someone who answers questions and reviews changes.'],
+  ['A job statement', 'What users do with this kit, and what it is not for.'],
+  ['Patterns built from core parts', 'No custom styles. If the kit needs a new part, it goes through a System request.'],
+  ['A Storybook section', 'Every pattern with states, keyboard behavior and known gaps.'],
+  ['A Figma library page', 'Matching frames that use the same components. See the Figma library page.'],
+  ['A version', 'Kits version with the system, with a changelog entry for each pattern change.']
+]} />
+
+## Starting a new project from this one
+
+`npm run export:kit` writes a clean copy of the ecosystem layer (server, checks, forms, workflows, templates) into a new folder, with your name and owner. It does not copy tokens or components, because those belong to the new company.
+
+<Callout title="Honest status">
+Two kits exist. A kit is a claim that teams will reuse it. Until a second team does, the pages are examples. The website kit has no mobile menu yet.
+</Callout>
+
+<PageNav title="Playbook/Kits" />

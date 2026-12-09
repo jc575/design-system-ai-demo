@@ -1,0 +1,28 @@
+/*
+  Website kit semantic layer.
+  Layers: primitives (shared) -> core semantic (shared, src/tokens/semantic.css) -> THIS FILE (kit semantic).
+  The kit only overrides what makes a marketing site feel different from the product: brand action color,
+  link and focus color, and rounder corners. Every value points at a primitive. No hex. No new component tokens.
+  Anything not listed here is inherited from the core layer, so the product and the site stay one family.
+*/
+:root,
+[data-theme='light'] {
+  --color-bg-action: var(--ref-indigo-700);
+  --color-bg-action-hover: var(--ref-indigo-800);
+  --color-bg-action-active: var(--ref-indigo-900);
+  --color-bg-action-subtle-hover: var(--ref-indigo-100);
+  --color-bg-action-subtle-active: var(--ref-indigo-200);
+  --color-text-link: var(--ref-indigo-700);
+  --color-border-focus: var(--ref-indigo-700);
+  --radius-control: var(--ref-radius-8);
+  --radius-surface: var(--ref-radius-16);
+}
+[data-theme='dark'] {
+  --color-bg-action: var(--ref-indigo-300);
+  --color-bg-action-hover: var(--ref-indigo-200);
+  --color-bg-action-active: var(--ref-indigo-100);
+  --color-bg-action-subtle-hover: var(--ref-indigo-950);
+  --color-bg-action-subtle-active: var(--ref-indigo-900);
+  --color-text-link: var(--ref-indigo-300);
+  --color-border-focus: var(--ref-indigo-300);
+}

@@ -1,0 +1,53 @@
+import { Meta, Canvas, Controls, Stories } from '@storybook/blocks';
+import { Doc, Callout, DoDont, ComponentTokens, PageNav } from '../../docs/blocks';
+
+import * as S from './Dialog.stories';
+
+<Meta of={S} />
+
+# Dialog
+
+A dialog interrupts the page to ask for one decision or one short task. Because it interrupts, use it rarely, keep it short and always give a clear way out.
+
+<Canvas of={S.Playground} />
+
+## When to use it
+
+- **Use a Dialog** for a decision that must be made before the person continues, or a short task that needs full attention, such as assigning a finding.
+- **Use the destructive pattern** when an action cannot be undone. Name what will be lost and put focus on the safe button.
+- **Not for** long forms (use a page), messages that do not need a reply (use an inline message), or anything the person did not just ask for.
+
+## How it behaves
+
+<Doc>
+
+| Action | What happens |
+| --- | --- |
+| Tab and Shift+Tab | Stay inside the dialog. The page behind cannot be reached. |
+| Escape | Closes the dialog and returns focus to the button that opened it. |
+| Close button | Same as Escape. Always present. |
+| On open | Focus moves into the dialog. Add autoFocus to the safest button when the action destroys something. |
+
+</Doc>
+
+## Tokens used
+
+<ComponentTokens name="Dialog" />
+
+## Accessibility
+
+- Built on the native dialog element opened with showModal. The browser makes the rest of the page inert, traps focus and returns focus on close, so there is no custom focus code to get wrong.
+- The heading names the dialog for screen readers through aria-labelledby.
+- Clicking the dark area does not close it, because an accidental click should not lose someone's work.
+- The close button has a visible shape and the name "Close". The page behind does not scroll while the dialog is open.
+- Follows the WAI-ARIA Authoring Practices dialog (modal) pattern.
+
+## Props
+
+<Controls of={S.Playground} />
+
+## Every state
+
+<Stories includePrimary={false} title="" />
+
+<PageNav title="Components/Dialog" />

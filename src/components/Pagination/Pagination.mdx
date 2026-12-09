@@ -1,0 +1,50 @@
+import { Meta, Canvas, Controls, Stories } from '@storybook/blocks';
+import { Doc, Callout, DoDont, ComponentTokens, PageNav } from '../../docs/blocks';
+
+import * as S from './Pagination.stories';
+
+<Meta of={S} />
+
+# Pagination
+
+Pagination splits a long list into pages. It tells people where they are and gives them two clear moves, Previous and Next.
+
+<Canvas of={S.Playground} />
+
+## When to use it
+
+- **Use Pagination** with a table or list that has more rows than fit comfortably, when people look for items by position or want to share a page.
+- **Use a Load more button** for feeds, where position does not matter.
+- **Not for** short lists. Show them all.
+
+## How it behaves
+
+<Doc>
+
+| Action | What happens |
+| --- | --- |
+| Tab | Moves to Previous, then Next. |
+| Enter or Space | Changes the page. Buttons are disabled at the first and last page. |
+
+</Doc>
+
+## Tokens used
+
+<ComponentTokens name="Pagination" />
+
+## Accessibility
+
+- It is a navigation landmark with a name. Change the name when a page has more than one.
+- The current page is written in words, "Page 2 of 9", and announced politely when it changes.
+- Buttons use the system's Button, so they have the same size, focus ring and states.
+- After a page change, move focus to the table caption or the top of the list in your page code. The component cannot know where that is.
+
+## Props
+
+<Controls of={S.Playground} />
+
+## Every state
+
+<Stories includePrimary={false} title="" />
+
+<PageNav title="Components/Pagination" />

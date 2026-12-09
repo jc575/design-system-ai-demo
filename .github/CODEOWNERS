@@ -1,0 +1,29 @@
+# Who must approve a change before it merges.
+# Today one person owns everything. On a team, replace the handle with a team, for example @org/design-system-core.
+# The rule: tokens and the rules for agents have the tightest owners, because everything else depends on them.
+
+# Default owner for anything not listed below
+*                                @jc575
+
+# Tokens and the generated Figma contract (changes here reach every product)
+/src/tokens/                     @jc575
+/scripts/contrast-pairs.mjs      @jc575
+/figma/                          @jc575
+
+# The rules agents read, and the checks that enforce them
+/AGENTS.md                       @jc575
+/CLAUDE.md                       @jc575
+/docs/ai/                        @jc575
+/.claude/skills/                 @jc575
+/.github/                        @jc575
+/scripts/                        @jc575
+
+# Components: a contributing team may build, the core owner approves
+/src/components/                 @jc575
+
+# Product knowledge. Each product file also names its own owner in its frontmatter
+/docs/products/                  @jc575
+
+# The server, the plugin and the checks that deliver knowledge to AI tools
+/mcp/                            @jc575
+/.claude-plugin/                 @jc575

@@ -1,0 +1,31 @@
+name: Add or update product knowledge
+description: A product, effort or decision that agents and new designers should be able to find. No code needed.
+title: "[Product] "
+labels: ["knowledge"]
+body:
+  - type: input
+    id: product
+    attributes:
+      label: Which product or effort?
+    validations: { required: true }
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What are you adding?
+      options:
+        - A new product or effort
+        - A change to scope or success measures
+        - A decision someone might question later
+        - A handoff because the owner is changing
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What should the file say?
+      description: Plain words are fine. The maintainer turns it into the standard shape and links your sources.
+    validations: { required: true }
+  - type: input
+    id: sources
+    attributes:
+      label: Where is the evidence?
+      description: Confluence or Notion page, research, Figma, ticket.

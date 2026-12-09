@@ -2,7 +2,8 @@ import type { StorybookConfig } from '@storybook/react-vite';
 import remarkGfm from 'remark-gfm';
 
 const config: StorybookConfig = {
-  stories: ['../src/**/*.mdx', '../src/**/*.stories.@(ts|tsx)'],
+  // src/kits has its own Storybook (.storybook-website). The base only links to it.
+  stories: ['../src/{components,docs,patterns,tokens}/**/*.mdx', '../src/{components,docs,patterns,tokens}/**/*.stories.@(ts|tsx)'],
   addons: [
     {
       name: '@storybook/addon-essentials',

@@ -1,0 +1,31 @@
+name: Request a change to the design system
+description: A token, a component, a pattern or a rule. No code needed.
+title: "[Request] "
+labels: ["request"]
+body:
+  - type: textarea
+    id: job
+    attributes:
+      label: What job must it do?
+      description: Describe the job for the person using it, not the look you want.
+    validations: { required: true }
+  - type: textarea
+    id: tried
+    attributes:
+      label: What did you try first?
+      description: Which existing token or component almost worked, and why it fell short.
+    validations: { required: true }
+  - type: dropdown
+    id: reach
+    attributes:
+      label: How far does it reach?
+      options:
+        - One product
+        - One component
+        - Every product
+    validations: { required: true }
+  - type: input
+    id: links
+    attributes:
+      label: Links
+      description: Figma frame, ticket, research. Paste what you have.
