@@ -8,7 +8,7 @@
     "Button": {
       "figmaName": "Button",
       "nodeId": "1:411",
-      "page": "\u21aa Button",
+      "page": "↪ Button",
       "stateCovers": {
         "disabled": "disabled",
         "loading": "loading"
@@ -18,7 +18,7 @@
     "Checkbox": {
       "figmaName": "Checkbox",
       "nodeId": "3:60",
-      "page": "\u21aa Checkbox",
+      "page": "↪ Checkbox",
       "stateCovers": {
         "indeterminate": "indeterminate",
         "error": "error",
@@ -34,7 +34,7 @@
     "Combobox": {
       "figmaName": "Combobox",
       "nodeId": "4:46",
-      "page": "\u21aa Combobox",
+      "page": "↪ Combobox",
       "stateCovers": {
         "error": "error",
         "disabled": "disabled"
@@ -49,14 +49,14 @@
     "DataTable": {
       "figmaName": "DataTable",
       "nodeId": "19:847",
-      "page": "\u21aa DataTable",
+      "page": "↪ DataTable",
       "stateCovers": {},
       "deviations": {}
     },
     "Dialog": {
       "figmaName": "Dialog",
       "nodeId": "4:82",
-      "page": "\u21aa Dialog",
+      "page": "↪ Dialog",
       "stateCovers": {},
       "deviations": {
         "open": {
@@ -65,25 +65,37 @@
         }
       }
     },
+    "Drawer": {
+      "figmaName": "Drawer",
+      "nodeId": "48:155",
+      "page": "↪ Drawer",
+      "stateCovers": {},
+      "deviations": {
+        "open": {
+          "reason": "Open or closed is behavior. Figma always shows the open drawer.",
+          "review": "2027-06"
+        }
+      }
+    },
     "FormErrorSummary": {
       "figmaName": "FormErrorSummary",
       "nodeId": "3:98",
-      "page": "\u21aa FormErrorSummary",
+      "page": "↪ FormErrorSummary",
       "stateCovers": {},
       "deviations": {}
     },
     "Icon": {
       "figmaName": "Icon",
       "nodeId": "2:67",
-      "page": "\u21aa Icon",
+      "page": "↪ Icon",
       "stateCovers": {},
       "deviations": {
         "size": {
-          "reason": "Size is set by resizing the instance to an icon/size variable. Variants would multiply 19 icons by 4 sizes by 5 tones.",
+          "reason": "Size is set by resizing the instance to an icon/size variable. Variants would multiply 27 icons by 4 sizes by 5 tones.",
           "review": "2027-06"
         },
         "tone": {
-          "reason": "Tone is set by binding the icon fill to a color/icon variable. Variants would multiply 19 icons by 5 tones.",
+          "reason": "Tone is set by binding the icon fill to a color/icon variable. Variants would multiply 27 icons by 5 tones.",
           "review": "2027-06"
         }
       }
@@ -91,14 +103,14 @@
     "Pagination": {
       "figmaName": "Pagination",
       "nodeId": "3:89",
-      "page": "\u21aa Pagination",
+      "page": "↪ Pagination",
       "stateCovers": {},
       "deviations": {}
     },
     "Select": {
       "figmaName": "Select",
       "nodeId": "3:86",
-      "page": "\u21aa Select",
+      "page": "↪ Select",
       "stateCovers": {
         "error": "error",
         "disabled": "disabled"
@@ -108,18 +120,65 @@
     "StatusBadge": {
       "figmaName": "StatusBadge",
       "nodeId": "2:105",
-      "page": "\u21aa StatusBadge",
+      "page": "↪ StatusBadge",
       "stateCovers": {},
       "deviations": {}
     },
     "TextField": {
       "figmaName": "TextField",
       "nodeId": "3:29",
-      "page": "\u21aa TextField",
+      "page": "↪ TextField",
       "stateCovers": {
         "error": "error",
         "disabled": "disabled"
       },
+      "deviations": {}
+    },
+    "Alert": {
+      "figmaName": "Alert",
+      "nodeId": "55:161",
+      "page": "↪ Alert",
+      "stateCovers": {},
+      "deviations": {}
+    },
+    "Toast": {
+      "figmaName": "Toast",
+      "nodeId": "55:183",
+      "page": "↪ Toast",
+      "stateCovers": {},
+      "deviations": {
+        "open": {
+          "reason": "Open or closed is behavior. Figma always shows the open toast.",
+          "review": "2027-06"
+        }
+      }
+    },
+    "Tabs": {
+      "figmaName": "Tabs",
+      "nodeId": "59:107",
+      "page": "↪ Tabs",
+      "stateCovers": {},
+      "deviations": {}
+    },
+    "Skeleton": {
+      "figmaName": "Skeleton",
+      "nodeId": "59:126",
+      "page": "↪ Skeleton",
+      "stateCovers": {},
+      "deviations": {}
+    },
+    "Tooltip": {
+      "figmaName": "Tooltip",
+      "nodeId": "60:107",
+      "page": "↪ Tooltip",
+      "stateCovers": {},
+      "deviations": {}
+    },
+    "FormField": {
+      "figmaName": "FormField",
+      "nodeId": "60:223",
+      "page": "↪ FormField",
+      "stateCovers": {},
       "deviations": {}
     }
   }

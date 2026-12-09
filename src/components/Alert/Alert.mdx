@@ -1,0 +1,51 @@
+import { Meta, Canvas, Controls, Stories } from '@storybook/blocks';
+import { Doc, Callout, ComponentTokens, PageNav } from '../../docs/blocks';
+
+import * as S from './Alert.stories';
+
+<Meta of={S} />
+
+# Alert
+
+An alert is a message that sits in the page, next to the thing it is about. It stays until the problem is gone or the person dismisses it. Use it when the person needs to read, and maybe act, before moving on.
+
+<Canvas of={S.Playground} />
+
+## When to use it
+
+- **Use an Alert** for something that stays true: a failed save, a warning about due dates, a note about how data refreshes.
+- **Use danger** when the person is blocked or lost something. Say what went wrong and how to fix it.
+- **Not for** "that worked" confirmations. Those pass quickly, so use a Toast. Not for field errors either. Those belong next to the field.
+
+## How it behaves
+
+<Doc>
+
+| Tone | Announced as | Icon shape |
+| --- | --- | --- |
+| Info | Polite status. Does not interrupt. | Circle with i |
+| Warning | Polite status. Does not interrupt. | Triangle |
+| Danger | Alert. Interrupts right away. | Octagon |
+
+</Doc>
+
+## Tokens used
+
+<ComponentTokens name="Alert" />
+
+## Accessibility
+
+- Meaning is never color alone. Each tone has its own icon shape and a hidden word (Information, Warning, Error) read before the title.
+- Danger uses role alert so a screen reader announces it at once. The other tones use role status.
+- The close button, when shown, is a real button named "Dismiss" with a visible focus ring.
+- Text and background pairs for each tone come from the severity tokens and are checked at 4.5 to 1.
+
+## Props
+
+<Controls of={S.Playground} />
+
+## Every state
+
+<Stories includePrimary={false} title="" />
+
+<PageNav title="Components/Alert" />

@@ -1196,6 +1196,24 @@
           "scopes": []
         },
         {
+          "name": "scrim/50",
+          "cssName": "--ref-scrim-50",
+          "type": "COLOR",
+          "value": "#080a0d80",
+          "figmaType": "COLOR",
+          "figmaValue": "#080a0d80",
+          "scopes": []
+        },
+        {
+          "name": "scrim/70",
+          "cssName": "--ref-scrim-70",
+          "type": "COLOR",
+          "value": "#080a0db3",
+          "figmaType": "COLOR",
+          "figmaValue": "#080a0db3",
+          "scopes": []
+        },
+        {
           "name": "shadow/deep/1",
           "cssName": "--ref-shadow-deep-1",
           "type": "STRING",
@@ -2086,6 +2104,26 @@
           }
         },
         {
+          "name": "color/bg/neutral",
+          "cssName": "--color-bg-neutral",
+          "type": "COLOR",
+          "figmaType": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "light": {
+            "value": "#404347",
+            "aliasOf": "slate/800",
+            "figmaValue": "#404347"
+          },
+          "dark": {
+            "value": "#56595e",
+            "aliasOf": "slate/700",
+            "figmaValue": "#56595e"
+          }
+        },
+        {
           "name": "color/bg/overlay",
           "cssName": "--color-bg-overlay",
           "type": "COLOR",
@@ -2143,6 +2181,26 @@
             "value": "#292c30",
             "aliasOf": "slate/900",
             "figmaValue": "#292c30"
+          }
+        },
+        {
+          "name": "color/bg/scrim",
+          "cssName": "--color-bg-scrim",
+          "type": "COLOR",
+          "figmaType": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "light": {
+            "value": "#080a0d80",
+            "aliasOf": "scrim/50",
+            "figmaValue": "#080a0d80"
+          },
+          "dark": {
+            "value": "#080a0db3",
+            "aliasOf": "scrim/70",
+            "figmaValue": "#080a0db3"
           }
         },
         {
@@ -2623,6 +2681,25 @@
             "value": "#080a0d",
             "aliasOf": "slate/1000",
             "figmaValue": "#080a0d"
+          }
+        },
+        {
+          "name": "color/text/on/neutral",
+          "cssName": "--color-text-on-neutral",
+          "type": "COLOR",
+          "figmaType": "COLOR",
+          "scopes": [
+            "TEXT_FILL"
+          ],
+          "light": {
+            "value": "#ffffff",
+            "aliasOf": "slate/0",
+            "figmaValue": "#ffffff"
+          },
+          "dark": {
+            "value": "#ffffff",
+            "aliasOf": "slate/0",
+            "figmaValue": "#ffffff"
           }
         },
         {

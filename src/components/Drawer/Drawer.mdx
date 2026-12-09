@@ -1,0 +1,60 @@
+import { Meta, Canvas, Controls, Stories } from '@storybook/blocks';
+import { Doc, Callout, DoDont, ComponentTokens, PageNav } from '../../docs/blocks';
+
+import * as S from './Drawer.stories';
+
+<Meta of={S} />
+
+# Drawer
+
+A drawer slides in from the right edge to show the detail of one item, such as a finding, while the person stays in the same place in the product. Use it when someone needs to read more about a row and act on it without leaving the list.
+
+<Canvas of={S.Playground} />
+
+## When to use it
+
+- **Use a Drawer** to show the detail of one item and let the person change it, such as assigning an owner or changing the status of a finding.
+- **Use a Dialog instead** for a short decision that must be made before moving on, or anything that cannot be undone.
+- **Use a page instead** when the content is long, has many sections or needs its own link.
+- **Not for** messages that need no reply (use an inline alert or a toast).
+
+<Callout title="Open decision: should the list stay usable?">
+This drawer is modal. The page behind it is inert, so an analyst cannot click another row until they close it. That is the safe default, because focus and screen reader behavior are handled by the browser. If the pilot shows analysts flip between findings often, a non-modal variant is the next step. It needs its own focus rules, so it is held until there is evidence.
+</Callout>
+
+## How it behaves
+
+<Doc>
+
+| Action | What happens |
+| --- | --- |
+| On open | Focus moves into the drawer. The page behind cannot be reached. |
+| Tab and Shift+Tab | Stay inside the drawer. |
+| Escape | Closes the drawer and returns focus to the button that opened it. |
+| Close button | Same as Escape. Always present. |
+| Long content | The body scrolls. The heading and the buttons stay in view. |
+| Phone width | The drawer fills the screen. |
+
+</Doc>
+
+## Tokens used
+
+<ComponentTokens name="Drawer" />
+
+## Accessibility
+
+- Built on the native dialog element opened with showModal, the same as Dialog. The browser makes the rest of the page inert, traps focus and returns focus on close, so there is no custom focus code to get wrong.
+- The heading names the drawer for screen readers through aria-labelledby.
+- Clicking the dark area does not close it, because an accidental click should not lose someone's work.
+- The slide in is skipped when the person has asked for reduced motion.
+- Follows the WAI-ARIA Authoring Practices dialog (modal) pattern.
+
+## Props
+
+<Controls of={S.Playground} />
+
+## Every state
+
+<Stories includePrimary={false} title="" />
+
+<PageNav title="Components/Drawer" />

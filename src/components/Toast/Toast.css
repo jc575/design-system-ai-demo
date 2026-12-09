@@ -1,0 +1,40 @@
+.ds-toast-region {
+  --toast-offset: var(--space-md);
+  position: fixed; z-index: 1;
+  inset-inline-start: var(--toast-offset); inset-block-end: var(--toast-offset);
+  max-width: calc(100vw - var(--toast-offset) * 2);
+}
+.ds-toast {
+  --toast-bg: var(--color-bg-raised);
+  --toast-fg: var(--color-text-primary);
+  --toast-border: var(--color-border-strong);
+  --toast-icon: var(--color-text-severity-info);
+  --toast-shadow: var(--elevation-overlay);
+  --toast-radius: var(--radius-surface);
+  --toast-pad: var(--space-md);
+  --toast-gap: var(--space-sm);
+  --toast-width: 26rem;
+  --toast-focus: var(--color-border-focus);
+  --toast-close-size: 2.5rem;
+
+  display: flex; align-items: center; gap: var(--toast-gap);
+  box-sizing: border-box; width: var(--toast-width); max-width: calc(100vw - var(--toast-offset) * 2);
+  padding: var(--toast-pad); background: var(--toast-bg); color: var(--toast-fg);
+  border: var(--border-width-default) solid var(--toast-border); border-radius: var(--toast-radius); box-shadow: var(--toast-shadow);
+  font: var(--type-body-md);
+}
+.ds-toast[data-tone='warning'] { --toast-icon: var(--color-text-severity-medium); }
+.ds-toast__icon { display: inline-flex; flex: none; color: var(--toast-icon); }
+.ds-toast__message { flex: 1; min-width: 0; margin: 0; }
+.ds-toast__action { flex: none; }
+.ds-toast__close {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: var(--toast-close-size); height: var(--toast-close-size); margin: calc(var(--space-sm) * -1) calc(var(--space-sm) * -1) calc(var(--space-sm) * -1) 0;
+  background: transparent; color: var(--color-icon-primary); border: 0; border-radius: var(--radius-control); cursor: pointer;
+}
+.ds-toast__close:hover { background: var(--color-bg-inset); }
+.ds-toast__close:focus-visible { outline: var(--focus-ring-width) solid var(--toast-focus); outline-offset: var(--focus-ring-offset); }
+@media (prefers-reduced-motion: no-preference) {
+  .ds-toast { animation: ds-toast-in var(--motion-duration-fast) ease-out; }
+}
+@keyframes ds-toast-in { from { opacity: 0; transform: translateY(0.5rem); } to { opacity: 1; transform: none; } }

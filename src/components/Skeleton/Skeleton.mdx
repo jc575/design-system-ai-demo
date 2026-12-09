@@ -1,0 +1,49 @@
+import { Meta, Canvas, Controls, Stories } from '@storybook/blocks';
+import { Doc, Callout, ComponentTokens, PageNav } from '../../docs/blocks';
+
+import * as S from './Skeleton.stories';
+
+<Meta of={S} />
+
+# Skeleton
+
+A skeleton is a grey placeholder shaped like the content that is coming. It tells people something is loading and keeps the page from jumping.
+
+<Canvas of={S.Playground} />
+
+## When to use it
+
+- **Use a Skeleton** when loading takes longer than about a second and you know the shape of the result.
+- **Not for** quick loads (show nothing), or when you do not know the shape (use the loading state on a button or a short message).
+
+## How it behaves
+
+<Doc>
+
+| Action | What happens |
+| --- | --- |
+| Loading | A soft shimmer moves across the bars. |
+| Reduced motion | The shimmer stops. The bars stay still. |
+| Done | Replace the Skeleton with the real content. |
+
+</Doc>
+
+## Tokens used
+
+<ComponentTokens name="Skeleton" />
+
+## Accessibility
+
+- A polite status region holds a hidden label such as Loading findings, so screen readers hear what is loading.
+- The grey shapes are hidden from screen readers.
+- Motion respects reduced motion settings.
+
+## Props
+
+<Controls of={S.Playground} />
+
+## Every state
+
+<Stories includePrimary={false} title="" />
+
+<PageNav title="Components/Skeleton" />

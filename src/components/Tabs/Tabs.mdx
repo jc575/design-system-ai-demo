@@ -1,0 +1,50 @@
+import { Meta, Canvas, Controls, Stories } from '@storybook/blocks';
+import { Doc, Callout, ComponentTokens, PageNav } from '../../docs/blocks';
+
+import * as S from './Tabs.stories';
+
+<Meta of={S} />
+
+# Tabs
+
+Tabs switch between views of the same item, such as a finding's overview and history. Only one view shows at a time.
+
+<Canvas of={S.Playground} />
+
+## When to use it
+
+- **Use Tabs** for two to five views of one thing that people compare or move between.
+- **Not for** steps in a process (use a page flow) or for navigating to other pages (use links).
+
+## How it behaves
+
+<Doc>
+
+| Action | What happens |
+| --- | --- |
+| Left and Right arrows | Move to the previous or next tab and select it. Wraps at the ends. |
+| Home and End | Jump to the first or last tab. |
+| Tab | Moves into the panel, not to the next tab. |
+
+</Doc>
+
+## Tokens used
+
+<ComponentTokens name="Tabs" />
+
+## Accessibility
+
+- Follows the WAI-ARIA tabs pattern with automatic activation: tablist, tab and tabpanel roles, aria-selected, and one tab stop for the whole list.
+- The tab list names itself with the label prop.
+- Selected state uses an underline and darker text, never color alone.
+- The list scrolls sideways on narrow screens instead of wrapping.
+
+## Props
+
+<Controls of={S.Playground} />
+
+## Every state
+
+<Stories includePrimary={false} title="" />
+
+<PageNav title="Components/Tabs" />

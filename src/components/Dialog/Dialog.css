@@ -4,7 +4,7 @@
   --dialog-border: var(--color-border-subtle);
   --dialog-radius: var(--radius-surface);
   --dialog-shadow: var(--elevation-modal);
-  --dialog-backdrop: var(--color-bg-overlay);
+  --dialog-backdrop: var(--color-bg-scrim);
   --dialog-focus: var(--color-border-focus);
   --dialog-pad: var(--space-lg);
   --dialog-gap: var(--space-md);

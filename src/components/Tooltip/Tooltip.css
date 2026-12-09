@@ -1,0 +1,19 @@
+.ds-tooltip {
+  --tooltip-bg: var(--color-bg-neutral);
+  --tooltip-fg: var(--color-text-on-neutral);
+  --tooltip-radius: var(--radius-control);
+  --tooltip-pad-x: var(--space-sm);
+  --tooltip-pad-y: var(--space-xs);
+  --tooltip-gap: var(--space-xs);
+  --tooltip-max-width: 20rem;
+  --tooltip-shadow: var(--elevation-overlay);
+
+  position: relative; display: inline-flex;
+}
+.ds-tooltip__bubble {
+  position: absolute; z-index: 1; inset-block-start: 100%; inset-inline-start: 50%; transform: translateX(-50%);
+  margin-block-start: var(--tooltip-gap); width: max-content; max-width: var(--tooltip-max-width);
+  padding: var(--tooltip-pad-y) var(--tooltip-pad-x); background: var(--tooltip-bg); color: var(--tooltip-fg);
+  border-radius: var(--tooltip-radius); box-shadow: var(--tooltip-shadow); font: var(--type-body-sm);
+}
+.ds-tooltip__bubble[hidden] { display: none; }

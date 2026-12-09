@@ -12,15 +12,15 @@
      "tool": "list_skills",
      "ok": true,
      "missing": [],
-     "ms": 9,
-     "chars": 1656
+     "ms": 10,
+     "chars": 2236
     },
     {
      "ask": "What is the day one guide?",
      "tool": "read_knowledge",
      "ok": true,
      "missing": [],
-     "ms": 2,
+     "ms": 3,
      "chars": 5237
     },
     {
@@ -28,7 +28,7 @@
      "tool": "read_knowledge",
      "ok": true,
      "missing": [],
-     "ms": 1,
+     "ms": 3,
      "chars": 5062
     }
    ]
@@ -52,7 +52,7 @@
      "tool": "get_product",
      "ok": true,
      "missing": [],
-     "ms": 1,
+     "ms": 2,
      "chars": 1733
     }
    ]
@@ -84,16 +84,16 @@
      "tool": "list_sources",
      "ok": true,
      "missing": [],
-     "ms": 1,
-     "chars": 1828
+     "ms": 2,
+     "chars": 1912
     },
     {
      "ask": "Which components will I use?",
      "tool": "list_components",
      "ok": true,
      "missing": [],
-     "ms": 1,
-     "chars": 3517
+     "ms": 2,
+     "chars": 3904
     }
    ]
   },
@@ -140,7 +140,7 @@
      "tool": "get_component",
      "ok": true,
      "missing": [],
-     "ms": 1,
+     "ms": 2,
      "chars": 936
     },
     {
@@ -148,7 +148,7 @@
      "tool": "get_decision",
      "ok": true,
      "missing": [],
-     "ms": 2,
+     "ms": 4,
      "chars": 3590
     },
     {
@@ -157,7 +157,7 @@
      "ok": true,
      "missing": [],
      "ms": 1,
-     "chars": 1656
+     "chars": 2236
     }
    ]
   },
@@ -188,7 +188,7 @@
      "tool": "get_decision",
      "ok": true,
      "missing": [],
-     "ms": 0,
+     "ms": 1,
      "chars": 1414
     }
    ]
@@ -212,8 +212,8 @@
      "tool": "list_sources",
      "ok": true,
      "missing": [],
-     "ms": 1,
-     "chars": 1828
+     "ms": 0,
+     "chars": 1912
     }
    ]
   },
@@ -228,7 +228,7 @@
      "tool": "get_component",
      "ok": true,
      "missing": [],
-     "ms": 1,
+     "ms": 2,
      "chars": 1172
     },
     {
@@ -237,7 +237,7 @@
      "ok": true,
      "missing": [],
      "ms": 1,
-     "chars": 4866
+     "chars": 5084
     }
    ]
   },
@@ -253,7 +253,7 @@
      "ok": true,
      "missing": [],
      "ms": 0,
-     "chars": 1656
+     "chars": 2236
     },
     {
      "ask": "What shape must it have?",
@@ -276,15 +276,15 @@
      "tool": "list_skills",
      "ok": true,
      "missing": [],
-     "ms": 1,
-     "chars": 1656
+     "ms": 0,
+     "chars": 2236
     },
     {
      "ask": "Does the component exist already?",
      "tool": "get_component",
      "ok": true,
      "missing": [],
-     "ms": 1,
+     "ms": 2,
      "chars": 963
     }
    ]
@@ -317,7 +317,7 @@
      "ok": true,
      "missing": [],
      "ms": 1,
-     "chars": 4866
+     "chars": 5084
     },
     {
      "ask": "Read a skill by name",
@@ -332,7 +332,7 @@
      "tool": "read_knowledge",
      "ok": true,
      "missing": [],
-     "ms": 0,
+     "ms": 1,
      "chars": 14378
     }
    ]
@@ -381,7 +381,7 @@
      "ok": true,
      "missing": [],
      "ms": 1,
-     "chars": 6885
+     "chars": 8343
     },
     {
      "ask": "Does every role guide exist?",
@@ -389,7 +389,7 @@
      "ok": true,
      "missing": [],
      "ms": 1,
-     "chars": 6885
+     "chars": 8343
     },
     {
      "ask": "Step 7 exactly as a new person types it",
@@ -412,7 +412,7 @@
      "tool": "read_knowledge",
      "ok": true,
      "missing": [],
-     "ms": 0,
+     "ms": 1,
      "chars": 5237
     }
    ]
@@ -436,15 +436,15 @@
      "tool": "list_components",
      "ok": true,
      "missing": [],
-     "ms": 1,
-     "chars": 3517
+     "ms": 2,
+     "chars": 3904
     },
     {
      "ask": "Step 3: which pattern?",
      "tool": "list_patterns",
      "ok": true,
      "missing": [],
-     "ms": 0,
+     "ms": 1,
      "chars": 1512
     },
     {
@@ -461,7 +461,7 @@
      "ok": true,
      "missing": [],
      "ms": 1,
-     "chars": 1656
+     "chars": 2236
     }
    ]
   },
@@ -476,7 +476,7 @@
      "tool": "read_knowledge",
      "ok": true,
      "missing": [],
-     "ms": 0,
+     "ms": 1,
      "chars": 2943
     },
     {
@@ -516,7 +516,7 @@
      "tool": "get_component",
      "ok": true,
      "missing": [],
-     "ms": 1,
+     "ms": 3,
      "chars": 807
     },
     {
@@ -524,7 +524,7 @@
      "tool": "get_decision",
      "ok": true,
      "missing": [],
-     "ms": 1,
+     "ms": 2,
      "chars": 4040
     },
     {
@@ -540,8 +540,8 @@
      "tool": "read_knowledge",
      "ok": true,
      "missing": [],
-     "ms": 2,
-     "chars": 4866
+     "ms": 1,
+     "chars": 5084
     }
    ]
   },
@@ -604,8 +604,8 @@
      "tool": "list_sources",
      "ok": true,
      "missing": [],
-     "ms": 0,
-     "chars": 1828
+     "ms": 1,
+     "chars": 1912
     },
     {
      "ask": "Step 2: success measures",
@@ -620,7 +620,7 @@
      "tool": "get_component",
      "ok": true,
      "missing": [],
-     "ms": 0,
+     "ms": 1,
      "chars": 1105
     }
    ]
@@ -644,7 +644,7 @@
      "tool": "get_decision",
      "ok": true,
      "missing": [],
-     "ms": 1,
+     "ms": 2,
      "chars": 2792
     },
     {
@@ -653,7 +653,7 @@
      "ok": true,
      "missing": [],
      "ms": 0,
-     "chars": 1828
+     "chars": 1912
     },
     {
      "ask": "Step 3: is the writing skill there?",
@@ -661,7 +661,7 @@
      "ok": true,
      "missing": [],
      "ms": 1,
-     "chars": 1656
+     "chars": 2236
     }
    ]
   },
@@ -676,7 +676,7 @@
      "tool": "read_knowledge",
      "ok": true,
      "missing": [],
-     "ms": 0,
+     "ms": 1,
      "chars": 1712
     },
     {
@@ -692,8 +692,8 @@
      "tool": "list_sources",
      "ok": true,
      "missing": [],
-     "ms": 0,
-     "chars": 1828
+     "ms": 1,
+     "chars": 1912
     },
     {
      "ask": "Step 4: which components?",
@@ -701,7 +701,7 @@
      "ok": true,
      "missing": [],
      "ms": 1,
-     "chars": 3517
+     "chars": 3904
     }
    ]
   },
@@ -716,7 +716,7 @@
      "tool": "find_token",
      "ok": true,
      "missing": [],
-     "ms": 0,
+     "ms": 1,
      "chars": 426
     },
     {
@@ -724,7 +724,7 @@
      "tool": "find_token",
      "ok": true,
      "missing": [],
-     "ms": 1,
+     "ms": 0,
      "chars": 135
     },
     {
@@ -732,7 +732,7 @@
      "tool": "find_token",
      "ok": true,
      "missing": [],
-     "ms": 0,
+     "ms": 1,
      "chars": 106
     }
    ]

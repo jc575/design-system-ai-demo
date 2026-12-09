@@ -17,6 +17,7 @@ const REF_NAME = new RegExp(
       'space-(0|1|2|3|4|5|6|8|10|12|16)',
       'radius-(\\d+|full)',
       'stroke-\\d+',
+      'scrim-\\d+',
       'font-family-(sans|mono)',
       'font-size-\\d+',
       'font-weight-(regular|medium|semibold|bold)',
@@ -75,7 +76,7 @@ for (const k of Object.keys(EXEMPT)) if (!colorTokens.includes(k)) fail(k, 'Exem
 for (const [fg, bg] of PAIRS) for (const t of [fg, bg]) if (!colorTokens.includes(t)) fail(t, 'Contrast pair uses a token that is not defined', 'Fix the pair or define the token.');
 
 /* ---------- 5. Components: layer rules ---------- */
-const COMPONENTS = { Button: '--button-', TextField: '--field-', StatusBadge: '--badge-', Icon: '--icon-', Checkbox: '--checkbox-', Select: '--select-', Dialog: '--dialog-', Combobox: '--combobox-', DataTable: '--datatable-', Pagination: '--pagination-', FormErrorSummary: '--errorsummary-' };
+const COMPONENTS = { Button: '--button-', TextField: '--field-', StatusBadge: '--badge-', Icon: '--icon-', Checkbox: '--checkbox-', Select: '--select-', Dialog: '--dialog-', Drawer: '--drawer-', Alert: '--alert-', Toast: '--toast-', Tabs: '--tabs-', Skeleton: '--skeleton-', Tooltip: '--tooltip-', FormField: '--formfield-', Combobox: '--combobox-', DataTable: '--datatable-', Pagination: '--pagination-', FormErrorSummary: '--errorsummary-' };
 const defined = new Set([...Object.keys(refs), ...Object.keys(allSemantic)]);
 for (const [comp, prefix] of Object.entries(COMPONENTS)) {
   const file = `src/components/${comp}/${comp}.css`;

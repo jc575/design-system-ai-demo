@@ -22,7 +22,7 @@ This is the map. Read it before you build. It answers three questions: what do w
       └──────────────── MCP server (local and /api/mcp) ◀───────────────────────── requests, hub)
 ```
 
-Dependency direction is one way: Library, then Asset Library, then Project Template. A file may use things above it. It may never reach down. So the Library cover and brief are plain frames, the Asset Library uses its own components, and the Template uses Asset Library instances.
+Two things flow, in two directions, and neither is circular. Variables and text styles flow down: the Library owns them, and the Asset Library and the Template use the published Library's. Documentation components flow up: the Library's own cover, brief, section headers and changelog are instances of Asset Library components. Components never depend on each other in a loop. The cost is that a change in either library needs both republished, Library first for variables, Asset Library for documentation parts.
 
 ## Resources and when to use each
 
@@ -48,7 +48,7 @@ Dependency direction is one way: Library, then Asset Library, then Project Templ
 4. In the Project Template, open the Assets panel and turn both libraries on. Only then can the Template use real instances.
 5. A designer duplicates the Template, fills the File brief page, and works.
 
-Until steps 2 to 4 are done, the Template holds plain variable-bound frames and `docs/ai/figma-file-framework.md` lists the swap as open work. Say so. Do not call it done.
+Any change to a token or an asset needs a republish of that file, then the files below it accept the update. Say which step is waiting on a person. Do not call it done before it is.
 
 ## How to work in it
 
@@ -60,6 +60,13 @@ Until steps 2 to 4 are done, the Template holds plain variable-bound frames and 
 
 ## Known gaps
 
-- The Template does not yet use Asset Library instances (needs publishing, step 2 to 4 above).
+- The Asset Library needs its `_Link icon` set swapped to the new Library icons, which waits on a Library republish. Then it is republished and the Template and the pilot copy accept the update.
+- The Notion hub still links to an older Storybook preview. It should point at the Vercel preview of the branch that is current (pull request 2), then main after merge.
+- The triage screens are not assembled yet. Journey J17 in Notion is Not run. It is the real test of the system.
+- Dark mode and the full duplicate-the-template journey are not tested yet. The pilot does that.
 - Parity covers only the Library file, not the Asset Library or Template.
 - Storybook Playbook pages overlap Notion and could be slimmed. Not started.
+
+## Pilot
+
+The ecosystem is pressure tested by one real project, the findings triage console. Plan, scorecard and risks are in `docs/ai/pilot-plan.md`.

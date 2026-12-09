@@ -1,0 +1,12 @@
+.ds-formfield {
+  --formfield-fg: var(--color-text-primary);
+  --formfield-help: var(--color-text-secondary);
+  --formfield-error: var(--color-text-danger);
+  --formfield-gap: var(--space-sm);
+
+  margin: 0; padding: 0; border: 0; min-width: 0; color: var(--formfield-fg); font: var(--type-body-md);
+}
+.ds-formfield__legend { padding: 0; font: var(--type-label-lg); }
+.ds-formfield__help { margin: var(--space-xs) 0 0; color: var(--formfield-help); font: var(--type-body-sm); }
+.ds-formfield__controls { display: flex; flex-direction: column; gap: var(--formfield-gap); margin-top: var(--formfield-gap); }
+.ds-formfield__error { display: flex; align-items: flex-start; gap: var(--space-xs); margin: var(--formfield-gap) 0 0; color: var(--formfield-error); font: var(--type-body-sm); }
