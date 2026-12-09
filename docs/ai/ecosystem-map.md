@@ -60,7 +60,8 @@ Any change to a token or an asset needs a republish of that file, then the files
 
 ## Known gaps
 
-- The Asset Library still has its own copy of the two charcoal variables until the Library is republished (see `docs/ai/figma-file-framework.md`).
+- The Asset Library needs one more republish (charcoal rebind and the changelog height fix), then the Template accepts the update.
+- Dark mode and the full duplicate-the-template journey are not tested yet. The pilot does that.
 - Parity covers only the Library file, not the Asset Library or Template.
 - Storybook Playbook pages overlap Notion and could be slimmed. Not started.
 
