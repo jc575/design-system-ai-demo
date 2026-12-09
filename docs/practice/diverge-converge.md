@@ -71,3 +71,7 @@ Sort into Ship (the few things that go in now), Hold (kept in a Proof Bank, link
 The variable source of truth stays one place: `figma/design-system.json`. The parity plugin syncs the same Semantic variables into each file, and the consuming files are connected to the published library in the Assets panel.
 
 **Step 5. Run it.** Open a blank team space, duplicate the template, rename it, fill the brief, add a badge and a checklist, ship. Time it. Anything you had to ask someone is fixed before we call it done.
+
+## Related
+
+`docs/practice/brief-and-qc-gate.md` is the gate that runs before and after this loop: the file brief, the framework diff and the self check.
