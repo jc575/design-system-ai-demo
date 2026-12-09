@@ -1,0 +1,48 @@
+import { Meta, Canvas, Controls, Stories } from '@storybook/blocks';
+import { Doc, Callout, ComponentTokens, PageNav } from '../../docs/blocks';
+
+import * as S from './FormField.stories';
+
+<Meta of={S} />
+
+# FormField
+
+A form field groups several controls under one visible question, with help text and an error. It is for groups such as sets of checkboxes.
+
+<Canvas of={S.Playground} />
+
+## When to use it
+
+- **Use FormField** around a group of Checkboxes or radio buttons that answer one question.
+- **Not for** a single input. TextField and Select already carry their own label, help and error.
+
+## How it behaves
+
+<Doc>
+
+| Action | What happens |
+| --- | --- |
+| Error | Message appears under the group in words, with an icon. |
+| Required | The words (required) appear after the question. |
+
+</Doc>
+
+## Tokens used
+
+<ComponentTokens name="FormField" />
+
+## Accessibility
+
+- A native fieldset and legend, so screen readers read the question before each control.
+- Help and error text are linked to the group with aria-describedby.
+- Errors say what went wrong and how to fix it, in plain language.
+
+## Props
+
+<Controls of={S.Playground} />
+
+## Every state
+
+<Stories includePrimary={false} title="" />
+
+<PageNav title="Components/FormField" />

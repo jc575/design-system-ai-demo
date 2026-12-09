@@ -1,0 +1,49 @@
+import { Meta, Canvas, Controls, Stories } from '@storybook/blocks';
+import { Doc, Callout, ComponentTokens, PageNav } from '../../docs/blocks';
+
+import * as S from './Tooltip.stories';
+
+<Meta of={S} />
+
+# Tooltip
+
+A tooltip names or explains a control, like an icon button. It is a hint, never the only place important information lives.
+
+<Canvas of={S.Playground} />
+
+## When to use it
+
+- **Use a Tooltip** to name an icon-only button or to add a short reason to a control.
+- **Not for** instructions, errors or anything a person must act on. Touch screens cannot hover, so they would never see it.
+
+## How it behaves
+
+<Doc>
+
+| Action | What happens |
+| --- | --- |
+| Hover | Shows below the control. Stays while the pointer is over it. |
+| Keyboard focus | Shows when the control is focused. |
+| Escape | Hides it without moving focus. |
+
+</Doc>
+
+## Tokens used
+
+<ComponentTokens name="Tooltip" />
+
+## Accessibility
+
+- The control is linked to the tooltip with aria-describedby, and the tooltip has role tooltip.
+- Meets WCAG 1.4.13: it can be dismissed with Escape, the pointer can move onto it, and it stays until the person moves away.
+- It is placed below the control. It does not move away from screen edges, so keep it away from the edge of the page.
+
+## Props
+
+<Controls of={S.Playground} />
+
+## Every state
+
+<Stories includePrimary={false} title="" />
+
+<PageNav title="Components/Tooltip" />

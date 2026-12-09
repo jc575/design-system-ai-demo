@@ -1,6 +1,6 @@
 {
   "pluginVersion": "0.1.0",
-  "syncedHash": "da0507fe6849",
+  "syncedHash": "a552f8b57809",
   "collections": {
     "Primitives": {
       "modes": [
@@ -532,6 +532,44 @@
         "tone": [
           "info",
           "warning"
+        ]
+      },
+      "bools": []
+    },
+    "Tabs": {
+      "id": "59:107",
+      "page": "↪ Tabs",
+      "variants": {},
+      "bools": []
+    },
+    "Skeleton": {
+      "id": "59:126",
+      "page": "↪ Skeleton",
+      "variants": {
+        "block": [
+          "false",
+          "true"
+        ]
+      },
+      "bools": []
+    },
+    "Tooltip": {
+      "id": "60:107",
+      "page": "↪ Tooltip",
+      "variants": {},
+      "bools": []
+    },
+    "FormField": {
+      "id": "60:223",
+      "page": "↪ FormField",
+      "variants": {
+        "required": [
+          "false",
+          "true"
+        ],
+        "error": [
+          "false",
+          "true"
         ]
       },
       "bools": []

@@ -1,0 +1,19 @@
+.ds-skeleton {
+  --skeleton-bg: var(--color-border-subtle);
+  --skeleton-shine: var(--color-bg-inset);
+  --skeleton-line-height: var(--space-md);
+  --skeleton-block-height: calc(var(--space-3xl) * 3);
+  --skeleton-last-width: 60%;
+  --skeleton-radius: var(--radius-control);
+  --skeleton-gap: var(--space-sm);
+}
+.ds-skeleton__shapes { display: flex; flex-direction: column; gap: var(--skeleton-gap); }
+.ds-skeleton__bar {
+  display: block; height: var(--skeleton-line-height); border-radius: var(--skeleton-radius); background: var(--skeleton-bg);
+}
+.ds-skeleton__bar--block { height: var(--skeleton-block-height); }
+.ds-skeleton__bar[data-last] { width: var(--skeleton-last-width); }
+@media (prefers-reduced-motion: no-preference) {
+  .ds-skeleton__bar { background: linear-gradient(90deg, var(--skeleton-bg) 0%, var(--skeleton-shine) 50%, var(--skeleton-bg) 100%); background-size: 200% 100%; animation: ds-skeleton-shine 1.6s ease-in-out infinite; }
+}
+@keyframes ds-skeleton-shine { from { background-position: 200% 0; } to { background-position: -200% 0; } }

@@ -152,6 +152,34 @@
           "review": "2027-06"
         }
       }
+    },
+    "Tabs": {
+      "figmaName": "Tabs",
+      "nodeId": "59:107",
+      "page": "↪ Tabs",
+      "stateCovers": {},
+      "deviations": {}
+    },
+    "Skeleton": {
+      "figmaName": "Skeleton",
+      "nodeId": "59:126",
+      "page": "↪ Skeleton",
+      "stateCovers": {},
+      "deviations": {}
+    },
+    "Tooltip": {
+      "figmaName": "Tooltip",
+      "nodeId": "60:107",
+      "page": "↪ Tooltip",
+      "stateCovers": {},
+      "deviations": {}
+    },
+    "FormField": {
+      "figmaName": "FormField",
+      "nodeId": "60:223",
+      "page": "↪ FormField",
+      "stateCovers": {},
+      "deviations": {}
     }
   }
 }

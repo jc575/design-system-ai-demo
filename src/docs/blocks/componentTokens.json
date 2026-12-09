@@ -1760,6 +1760,381 @@
       "--type-body-md"
     ]
   },
+  "Tabs": {
+    "tokens": [
+      {
+        "name": "--tabs-border",
+        "where": "default",
+        "value": "var(--color-border-subtle)",
+        "semantic": "--color-border-subtle",
+        "refLight": "--ref-slate-200",
+        "refDark": "--ref-slate-800",
+        "hexLight": "#e0e4e9",
+        "hexDark": "#404347"
+      },
+      {
+        "name": "--tabs-fg",
+        "where": "default",
+        "value": "var(--color-text-secondary)",
+        "semantic": "--color-text-secondary",
+        "refLight": "--ref-slate-700",
+        "refDark": "--ref-slate-300",
+        "hexLight": "#56595e",
+        "hexDark": "#c3c7cc"
+      },
+      {
+        "name": "--tabs-fg-selected",
+        "where": "default",
+        "value": "var(--color-text-primary)",
+        "semantic": "--color-text-primary",
+        "refLight": "--ref-slate-950",
+        "refDark": "--ref-slate-50",
+        "hexLight": "#171a1d",
+        "hexDark": "#f5f9fe"
+      },
+      {
+        "name": "--tabs-indicator",
+        "where": "default",
+        "value": "var(--color-text-link)",
+        "semantic": "--color-text-link",
+        "refLight": "--ref-blue-700",
+        "refDark": "--ref-blue-300",
+        "hexLight": "#0058ad",
+        "hexDark": "#a0caff"
+      },
+      {
+        "name": "--tabs-hover-bg",
+        "where": "default",
+        "value": "var(--color-bg-inset)",
+        "semantic": "--color-bg-inset",
+        "refLight": "--ref-slate-100",
+        "refDark": "--ref-slate-1000",
+        "hexLight": "#f2f5fb",
+        "hexDark": "#080a0d"
+      },
+      {
+        "name": "--tabs-focus",
+        "where": "default",
+        "value": "var(--color-border-focus)",
+        "semantic": "--color-border-focus",
+        "refLight": "--ref-blue-700",
+        "refDark": "--ref-blue-300",
+        "hexLight": "#0058ad",
+        "hexDark": "#a0caff"
+      },
+      {
+        "name": "--tabs-indicator-width",
+        "where": "default",
+        "value": "var(--border-width-emphasis)",
+        "semantic": "--border-width-emphasis",
+        "refLight": "--ref-stroke-2",
+        "refDark": "--ref-stroke-2",
+        "hexLight": "2px",
+        "hexDark": "2px"
+      },
+      {
+        "name": "--tabs-pad-x",
+        "where": "default",
+        "value": "var(--space-md)",
+        "semantic": "--space-md",
+        "refLight": "--ref-space-4",
+        "refDark": "--ref-space-4",
+        "hexLight": "1rem",
+        "hexDark": "1rem"
+      },
+      {
+        "name": "--tabs-pad-y",
+        "where": "default",
+        "value": "var(--space-sm)",
+        "semantic": "--space-sm",
+        "refLight": "--ref-space-2",
+        "refDark": "--ref-space-2",
+        "hexLight": "0.5rem",
+        "hexDark": "0.5rem"
+      },
+      {
+        "name": "--tabs-panel-pad",
+        "where": "default",
+        "value": "var(--space-md)",
+        "semantic": "--space-md",
+        "refLight": "--ref-space-4",
+        "refDark": "--ref-space-4",
+        "hexLight": "1rem",
+        "hexDark": "1rem"
+      },
+      {
+        "name": "--tabs-radius",
+        "where": "default",
+        "value": "var(--radius-control)",
+        "semantic": "--radius-control",
+        "refLight": "--ref-radius-6",
+        "refDark": "--ref-radius-6",
+        "hexLight": "6px",
+        "hexDark": "6px"
+      },
+      {
+        "name": "--tabs-min-height",
+        "where": "default",
+        "value": "2.75rem",
+        "semantic": null,
+        "refLight": null,
+        "refDark": null,
+        "hexLight": null,
+        "hexDark": null
+      }
+    ],
+    "direct": [
+      "--border-width-default",
+      "--color-text-primary",
+      "--focus-ring-offset",
+      "--focus-ring-width",
+      "--space-xs",
+      "--tabs-border",
+      "--tabs-fg",
+      "--tabs-fg-selected",
+      "--tabs-focus",
+      "--tabs-hover-bg",
+      "--tabs-indicator",
+      "--tabs-indicator-width",
+      "--tabs-min-height",
+      "--tabs-pad-x",
+      "--tabs-pad-y",
+      "--tabs-panel-pad",
+      "--tabs-radius",
+      "--type-body-md",
+      "--type-label-lg"
+    ]
+  },
+  "Skeleton": {
+    "tokens": [
+      {
+        "name": "--skeleton-bg",
+        "where": "default",
+        "value": "var(--color-border-subtle)",
+        "semantic": "--color-border-subtle",
+        "refLight": "--ref-slate-200",
+        "refDark": "--ref-slate-800",
+        "hexLight": "#e0e4e9",
+        "hexDark": "#404347"
+      },
+      {
+        "name": "--skeleton-shine",
+        "where": "default",
+        "value": "var(--color-bg-inset)",
+        "semantic": "--color-bg-inset",
+        "refLight": "--ref-slate-100",
+        "refDark": "--ref-slate-1000",
+        "hexLight": "#f2f5fb",
+        "hexDark": "#080a0d"
+      },
+      {
+        "name": "--skeleton-line-height",
+        "where": "default",
+        "value": "var(--space-md)",
+        "semantic": "--space-md",
+        "refLight": "--ref-space-4",
+        "refDark": "--ref-space-4",
+        "hexLight": "1rem",
+        "hexDark": "1rem"
+      },
+      {
+        "name": "--skeleton-block-height",
+        "where": "default",
+        "value": "calc(var(--space-3xl) * 3)",
+        "semantic": null,
+        "refLight": null,
+        "refDark": null,
+        "hexLight": null,
+        "hexDark": null
+      },
+      {
+        "name": "--skeleton-last-width",
+        "where": "default",
+        "value": "60%",
+        "semantic": null,
+        "refLight": null,
+        "refDark": null,
+        "hexLight": null,
+        "hexDark": null
+      },
+      {
+        "name": "--skeleton-radius",
+        "where": "default",
+        "value": "var(--radius-control)",
+        "semantic": "--radius-control",
+        "refLight": "--ref-radius-6",
+        "refDark": "--ref-radius-6",
+        "hexLight": "6px",
+        "hexDark": "6px"
+      },
+      {
+        "name": "--skeleton-gap",
+        "where": "default",
+        "value": "var(--space-sm)",
+        "semantic": "--space-sm",
+        "refLight": "--ref-space-2",
+        "refDark": "--ref-space-2",
+        "hexLight": "0.5rem",
+        "hexDark": "0.5rem"
+      }
+    ],
+    "direct": [
+      "--skeleton-bg",
+      "--skeleton-block-height",
+      "--skeleton-gap",
+      "--skeleton-last-width",
+      "--skeleton-line-height",
+      "--skeleton-radius"
+    ]
+  },
+  "Tooltip": {
+    "tokens": [
+      {
+        "name": "--tooltip-bg",
+        "where": "default",
+        "value": "var(--color-bg-neutral)",
+        "semantic": "--color-bg-neutral",
+        "refLight": "--ref-slate-800",
+        "refDark": "--ref-slate-700",
+        "hexLight": "#404347",
+        "hexDark": "#56595e"
+      },
+      {
+        "name": "--tooltip-fg",
+        "where": "default",
+        "value": "var(--color-text-on-neutral)",
+        "semantic": "--color-text-on-neutral",
+        "refLight": "--ref-slate-0",
+        "refDark": "--ref-slate-0",
+        "hexLight": "#ffffff",
+        "hexDark": "#ffffff"
+      },
+      {
+        "name": "--tooltip-radius",
+        "where": "default",
+        "value": "var(--radius-control)",
+        "semantic": "--radius-control",
+        "refLight": "--ref-radius-6",
+        "refDark": "--ref-radius-6",
+        "hexLight": "6px",
+        "hexDark": "6px"
+      },
+      {
+        "name": "--tooltip-pad-x",
+        "where": "default",
+        "value": "var(--space-sm)",
+        "semantic": "--space-sm",
+        "refLight": "--ref-space-2",
+        "refDark": "--ref-space-2",
+        "hexLight": "0.5rem",
+        "hexDark": "0.5rem"
+      },
+      {
+        "name": "--tooltip-pad-y",
+        "where": "default",
+        "value": "var(--space-xs)",
+        "semantic": "--space-xs",
+        "refLight": "--ref-space-1",
+        "refDark": "--ref-space-1",
+        "hexLight": "0.25rem",
+        "hexDark": "0.25rem"
+      },
+      {
+        "name": "--tooltip-gap",
+        "where": "default",
+        "value": "var(--space-xs)",
+        "semantic": "--space-xs",
+        "refLight": "--ref-space-1",
+        "refDark": "--ref-space-1",
+        "hexLight": "0.25rem",
+        "hexDark": "0.25rem"
+      },
+      {
+        "name": "--tooltip-max-width",
+        "where": "default",
+        "value": "20rem",
+        "semantic": null,
+        "refLight": null,
+        "refDark": null,
+        "hexLight": null,
+        "hexDark": null
+      },
+      {
+        "name": "--tooltip-shadow",
+        "where": "default",
+        "value": "var(--elevation-overlay)",
+        "semantic": "--elevation-overlay",
+        "refLight": "--ref-shadow-soft-3",
+        "refDark": "--ref-shadow-deep-3",
+        "hexLight": "0 8px 16px -4px rgb(7 10 15 / 0.14), 0 4px 6px -2px rgb(7 10 15 / 0.06)",
+        "hexDark": "0 8px 16px -4px rgb(0 0 0 / 0.55), 0 4px 6px -2px rgb(0 0 0 / 0.35)"
+      }
+    ],
+    "direct": [
+      "--tooltip-bg",
+      "--tooltip-fg",
+      "--tooltip-gap",
+      "--tooltip-max-width",
+      "--tooltip-pad-x",
+      "--tooltip-pad-y",
+      "--tooltip-radius",
+      "--tooltip-shadow",
+      "--type-body-sm"
+    ]
+  },
+  "FormField": {
+    "tokens": [
+      {
+        "name": "--formfield-fg",
+        "where": "default",
+        "value": "var(--color-text-primary)",
+        "semantic": "--color-text-primary",
+        "refLight": "--ref-slate-950",
+        "refDark": "--ref-slate-50",
+        "hexLight": "#171a1d",
+        "hexDark": "#f5f9fe"
+      },
+      {
+        "name": "--formfield-help",
+        "where": "default",
+        "value": "var(--color-text-secondary)",
+        "semantic": "--color-text-secondary",
+        "refLight": "--ref-slate-700",
+        "refDark": "--ref-slate-300",
+        "hexLight": "#56595e",
+        "hexDark": "#c3c7cc"
+      },
+      {
+        "name": "--formfield-error",
+        "where": "default",
+        "value": "var(--color-text-danger)",
+        "semantic": "--color-text-danger",
+        "refLight": "--ref-red-700",
+        "refDark": "--ref-red-300",
+        "hexLight": "#aa2428",
+        "hexDark": "#ffb4ad"
+      },
+      {
+        "name": "--formfield-gap",
+        "where": "default",
+        "value": "var(--space-sm)",
+        "semantic": "--space-sm",
+        "refLight": "--ref-space-2",
+        "refDark": "--ref-space-2",
+        "hexLight": "0.5rem",
+        "hexDark": "0.5rem"
+      }
+    ],
+    "direct": [
+      "--formfield-error",
+      "--formfield-gap",
+      "--formfield-help",
+      "--space-xs",
+      "--type-body-md",
+      "--type-body-sm",
+      "--type-label-lg"
+    ]
+  },
   "Combobox": {
     "tokens": [
       {
