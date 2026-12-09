@@ -4,7 +4,7 @@
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-const ROOTS = ['AGENTS.md', 'CLAUDE.md', 'README.md', 'docs/ai', 'docs/adr', 'docs/products', 'docs/demo', 'docs/playbook', '.github', '.claude/skills'];
+const ROOTS = ['AGENTS.md', 'CLAUDE.md', 'README.md', 'docs/ai', 'docs/adr', 'docs/products', 'docs/onboarding', 'docs/demo', 'docs/playbook', '.github', '.claude/skills'];
 const PATH_START = /^(AGENTS\.md|CLAUDE\.md|README\.md|src\/|scripts\/|docs\/|\.github\/|\.claude\/|\.storybook\/|mcp\/|\.claude-plugin\/)/;
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
 const errors = [];
@@ -32,7 +32,7 @@ for (const f of files) {
     }
   });
   // knowledge files must carry the standard frontmatter: type, read_when, owner, last_reviewed
-  if (f.startsWith('docs/ai/') || f.startsWith('docs/adr/') || f.startsWith('docs/products/')) {
+  if (f.startsWith('docs/ai/') || f.startsWith('docs/adr/') || f.startsWith('docs/products/') || f.startsWith('docs/onboarding/')) {
     const fm = text.match(/^---\n([\s\S]*?)\n---/);
     const get = (k) => fm?.[1].match(new RegExp(`^${k}:\\s*(.+)$`, 'm'))?.[1].trim();
     if (!fm) errors.push(`${f} is missing frontmatter (type, read_when, owner, last_reviewed)`);

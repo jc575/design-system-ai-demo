@@ -17,13 +17,16 @@
      ]
     },
     {
-     "ask": "What is the onboarding guide?",
+     "ask": "What is the day one guide?",
      "tool": "read_knowledge",
      "args": {
-      "path": "docs/ai/onboarding.md"
+      "path": "day-one"
      },
      "expect": [
-      "role"
+      "Step 1",
+      "Step 7",
+      "You will know it worked when",
+      "--color-bg-danger-hover"
      ]
     },
     {
@@ -435,6 +438,473 @@
      },
      "expect": [
       "ADR-013"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "J14",
+   "role": "Designer",
+   "title": "Day one: laptop to first real answer",
+   "trigger": "Opened the laptop for the first time",
+   "goal": "Finish seven steps and get a real token back",
+   "steps": [
+    {
+     "ask": "Can I find the day one guide in the list?",
+     "tool": "list_knowledge",
+     "args": {},
+     "expect": [
+      "onboarding/day-one"
+     ]
+    },
+    {
+     "ask": "Does every role guide exist?",
+     "tool": "list_knowledge",
+     "args": {},
+     "expect": [
+      "onboarding/designer",
+      "onboarding/product-owner",
+      "onboarding/engineer",
+      "onboarding/architect",
+      "onboarding/business-analyst",
+      "onboarding/researcher",
+      "onboarding/moved-to-new-product"
+     ]
+    },
+    {
+     "ask": "Step 7 exactly as a new person types it",
+     "tool": "find_token",
+     "args": {
+      "query": "danger button hover state"
+     },
+     "expect": [
+      "--color-bg-danger-hover",
+      "readable_text",
+      "--color-text-on-danger",
+      "passes_text\": true"
+     ]
+    },
+    {
+     "ask": "Is every word explained?",
+     "tool": "read_knowledge",
+     "args": {
+      "path": "glossary"
+     },
+     "expect": [
+      "Token",
+      "Parity",
+      "Pull request",
+      "Node"
+     ]
+    },
+    {
+     "ask": "Does day one give real links?",
+     "tool": "read_knowledge",
+     "args": {
+      "path": "day-one"
+     },
+     "expect": [
+      "notion.com",
+      "vercel.app",
+      "figma.com/design",
+      "github.com/jc575"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "J15",
+   "role": "Designer",
+   "title": "First week as a designer",
+   "trigger": "Finished day one",
+   "goal": "Use the system while designing and ship a design",
+   "steps": [
+    {
+     "ask": "What is my guide?",
+     "tool": "read_knowledge",
+     "args": {
+      "path": "designer"
+     },
+     "expect": [
+      "Step 6",
+      "Audit",
+      "DestructiveConfirmation"
+     ]
+    },
+    {
+     "ask": "Step 1: what components exist and what are they for?",
+     "tool": "list_components",
+     "args": {},
+     "expect": [
+      "Button",
+      "StatusBadge",
+      "DataTable",
+      "what_it_is_for"
+     ]
+    },
+    {
+     "ask": "Step 3: which pattern?",
+     "tool": "list_patterns",
+     "args": {},
+     "expect": [
+      "DestructiveConfirmation"
+     ]
+    },
+    {
+     "ask": "Step 3: why is the main action last?",
+     "tool": "get_decision",
+     "args": {
+      "query": "action groups right aligned"
+     },
+     "expect": [
+      "ADR-013"
+     ]
+    },
+    {
+     "ask": "Step 5: is there a ship skill?",
+     "tool": "list_skills",
+     "args": {},
+     "expect": [
+      "ship-design"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "J16",
+   "role": "Product owner",
+   "title": "First week as a product owner",
+   "trigger": "Handed a product",
+   "goal": "Know it, fix it, record a decision",
+   "steps": [
+    {
+     "ask": "What is my guide?",
+     "tool": "read_knowledge",
+     "args": {
+      "path": "product-owner"
+     },
+     "expect": [
+      "Step 6",
+      "Proposed",
+      "pull request"
+     ]
+    },
+    {
+     "ask": "Step 1: read my product",
+     "tool": "get_product",
+     "args": {
+      "name": "triage-security-findings"
+     },
+     "expect": [
+      "## Problem",
+      "## Success measures",
+      "## Decisions",
+      "## Handoff notes"
+     ]
+    },
+    {
+     "ask": "Step 5: is the template there?",
+     "tool": "read_knowledge",
+     "args": {
+      "path": "docs/products/_template.md"
+     },
+     "expect": [
+      "Handoff notes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "J17",
+   "role": "Engineer",
+   "title": "First week as an engineer",
+   "trigger": "Joined the team",
+   "goal": "Install, build one thing, keep Figma matching",
+   "steps": [
+    {
+     "ask": "What is my guide?",
+     "tool": "read_knowledge",
+     "args": {
+      "path": "engineer"
+     },
+     "expect": [
+      "npm run doctor",
+      "npm run parity",
+      "new-component"
+     ]
+    },
+    {
+     "ask": "Step 3: what does Pagination look like now, and where is it in Figma?",
+     "tool": "get_component",
+     "args": {
+      "name": "Pagination"
+     },
+     "expect": [
+      "figma_url",
+      "figma.com/design"
+     ]
+    },
+    {
+     "ask": "Step 3: which decision applies?",
+     "tool": "get_decision",
+     "args": {
+      "query": "components start local then promoted"
+     },
+     "expect": [
+      "ADR-007"
+     ]
+    },
+    {
+     "ask": "Step 4: is the build skill there?",
+     "tool": "read_knowledge",
+     "args": {
+      "path": "new-component"
+     },
+     "expect": [
+      "Figma"
+     ]
+    },
+    {
+     "ask": "Step 2: AGENTS.md names the gate",
+     "tool": "read_knowledge",
+     "args": {
+      "path": "AGENTS"
+     },
+     "expect": [
+      "parity"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "J18",
+   "role": "Architect",
+   "title": "First week as an architect",
+   "trigger": "Joined the review group",
+   "goal": "Ask why, then confirm or write a decision",
+   "steps": [
+    {
+     "ask": "What is my guide?",
+     "tool": "read_knowledge",
+     "args": {
+      "path": "architect"
+     },
+     "expect": [
+      "Step 5",
+      "decision record",
+      "portability"
+     ]
+    },
+    {
+     "ask": "Step 1: why three layers?",
+     "tool": "get_decision",
+     "args": {
+      "query": "why three token layers"
+     },
+     "expect": [
+      "ADR-001"
+     ]
+    },
+    {
+     "ask": "Step 2: why kits cannot change primitives",
+     "tool": "get_decision",
+     "args": {
+      "query": "kit semantic tokens but not primitives"
+     },
+     "expect": [
+      "0005"
+     ]
+    },
+    {
+     "ask": "Step 3: does the template ask for the cost?",
+     "tool": "read_knowledge",
+     "args": {
+      "path": "docs/adr/0000-template.md"
+     },
+     "expect": [
+      "What it costs",
+      "Revisit when"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "J19",
+   "role": "Business analyst",
+   "title": "First week as a business analyst",
+   "trigger": "Asked to trace requirements",
+   "goal": "Find where requirements live, trace one, file a gap",
+   "steps": [
+    {
+     "ask": "What is my guide?",
+     "tool": "read_knowledge",
+     "args": {
+      "path": "business-analyst"
+     },
+     "expect": [
+      "Step 4",
+      "Confluence"
+     ]
+    },
+    {
+     "ask": "Step 1: where are requirements?",
+     "tool": "list_sources",
+     "args": {},
+     "expect": [
+      "Confluence"
+     ]
+    },
+    {
+     "ask": "Step 2: success measures",
+     "tool": "get_product",
+     "args": {
+      "name": "triage-security-findings"
+     },
+     "expect": [
+      "Success measures"
+     ]
+    },
+    {
+     "ask": "Step 3: which pieces meet a requirement?",
+     "tool": "get_component",
+     "args": {
+      "name": "Dialog"
+     },
+     "expect": [
+      "DestructiveConfirmation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "J20",
+   "role": "Researcher",
+   "title": "First week as a researcher",
+   "trigger": "Finished a study",
+   "goal": "Check what is known, write a finding, link it to a decision",
+   "steps": [
+    {
+     "ask": "What is my guide?",
+     "tool": "read_knowledge",
+     "args": {
+      "path": "researcher"
+     },
+     "expect": [
+      "Step 4",
+      "write-knowledge"
+     ]
+    },
+    {
+     "ask": "Step 1: what evidence is required?",
+     "tool": "get_decision",
+     "args": {
+      "query": "evidence before adding a color token"
+     },
+     "expect": [
+      "ADR-010"
+     ]
+    },
+    {
+     "ask": "Step 2: where is research kept?",
+     "tool": "list_sources",
+     "args": {},
+     "expect": [
+      "Confluence"
+     ]
+    },
+    {
+     "ask": "Step 3: is the writing skill there?",
+     "tool": "list_skills",
+     "args": {},
+     "expect": [
+      "write-knowledge"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "J21",
+   "role": "Any role",
+   "title": "Moved to a new product",
+   "trigger": "Reassigned on Monday",
+   "goal": "Useful by Wednesday",
+   "steps": [
+    {
+     "ask": "What is my guide?",
+     "tool": "read_knowledge",
+     "args": {
+      "path": "moved-to-new-product"
+     },
+     "expect": [
+      "Step 4",
+      "handoff"
+     ]
+    },
+    {
+     "ask": "Step 1: read the product",
+     "tool": "get_product",
+     "args": {
+      "name": "triage-security-findings"
+     },
+     "expect": [
+      "## Problem",
+      "## Handoff notes"
+     ]
+    },
+    {
+     "ask": "Step 3: where is the rest?",
+     "tool": "list_sources",
+     "args": {},
+     "expect": [
+      "Confluence"
+     ]
+    },
+    {
+     "ask": "Step 4: which components?",
+     "tool": "list_components",
+     "args": {},
+     "expect": [
+      "Button"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "J22",
+   "role": "Designer",
+   "title": "I ask a plain question about a color",
+   "trigger": "Typing like a person, not like a token name",
+   "goal": "Still get the right token and whether it is readable",
+   "steps": [
+    {
+     "ask": "background for a delete button when someone hovers it",
+     "tool": "find_token",
+     "args": {
+      "query": "background for a delete button when someone hovers it"
+     },
+     "expect": [
+      "--color-bg-danger-hover",
+      "readable_text"
+     ]
+    },
+    {
+     "ask": "secondary text",
+     "tool": "find_token",
+     "args": {
+      "query": "Which token for secondary text"
+     },
+     "expect": [
+      "--color-text-secondary"
+     ]
+    },
+    {
+     "ask": "nonsense still says do not invent",
+     "tool": "find_token",
+     "args": {
+      "query": "zzz nothing"
+     },
+     "expect": [
+      "Do not invent"
      ]
     }
    ]

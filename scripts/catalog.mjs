@@ -20,7 +20,7 @@ const skills = ls('.claude/skills', (d) => has(`.claude/skills/${d}/SKILL.md`)).
 const tools = has('mcp/server.mjs')
   ? [...read('mcp/server.mjs').matchAll(/registerTool\('([\w]+)',\s*\{\s*description:\s*'((?:[^'\\]|\\.)*)'/g)].map((m) => ({ name: m[1], description: m[2].replace(/\\'/g, "'") }))
   : [];
-const knowledge = ['docs/ai', 'docs/adr', 'docs/products'].flatMap((d) => ls(d, (f) => f.endsWith('.md') && !f.startsWith('_') && !f.includes('0000-template')).map((f) => ({ path: `${d}/${f}`, ...fm(read(`${d}/${f}`)) })));
+const knowledge = ['docs/ai', 'docs/adr', 'docs/products', 'docs/onboarding'].flatMap((d) => ls(d, (f) => f.endsWith('.md') && !f.startsWith('_') && !f.includes('0000-template')).map((f) => ({ path: `${d}/${f}`, ...fm(read(`${d}/${f}`)) })));
 const forms = ls('.github/ISSUE_TEMPLATE', (f) => f.endsWith('.yml') && f !== 'config.yml').map((f) => ({ file: f, name: (read(`.github/ISSUE_TEMPLATE/${f}`).match(/^name:\s*(.*)$/m) || [])[1] ?? f, desc: (read(`.github/ISSUE_TEMPLATE/${f}`).match(/^description:\s*(.*)$/m) || [])[1] ?? '' }));
 const workflows = ls('.github/workflows', (f) => f.endsWith('.yml')).map((f) => ({ file: f, name: (read(`.github/workflows/${f}`).match(/^name:\s*(.*)$/m) || [])[1] ?? f }));
 const pages = has('src/docs/pageOrder.ts') ? [...read('src/docs/pageOrder.ts').matchAll(/'(Playbook)'/g)].length : 0;

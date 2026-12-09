@@ -36823,7 +36823,7 @@ var fail = (s) => ({ isError: true, content: [{ type: "text", text: s }] });
 var has = (p) => existsSync2(join3(ROOT, p));
 var pkg = has("package.json") ? JSON.parse(readFileSync2(join3(ROOT, "package.json"), "utf8")) : {};
 var NAME = process.env.DS_NAME || pkg.name || "design-system";
-var KNOWLEDGE_DIRS = ["docs/ai", "docs/adr", "docs/products"];
+var KNOWLEDGE_DIRS = ["docs/ai", "docs/adr", "docs/products", "docs/onboarding"];
 var parseFrontmatter = (src) => {
   const m = src.match(/^---\n([\s\S]*?)\n---\n?/);
   if (!m) return { meta: {}, body: src };
@@ -36859,7 +36859,7 @@ async function createServer({ hosted = false } = {}) {
   })));
   const readable = () => [
     ...knowledgeFiles(),
-    ...["AGENTS.md", "CLAUDE.md", "CHANGELOG.md"].filter(has),
+    ...["AGENTS.md", "CLAUDE.md", "CHANGELOG.md", "docs/products/_template.md"].filter(has),
     ...has(".claude/skills") ? readdirSync2(join3(ROOT, ".claude/skills")).filter((d) => has(`.claude/skills/${d}/SKILL.md`)).map((d) => `.claude/skills/${d}/SKILL.md`) : [],
     ...has("src/docs") ? readdirSync2(join3(ROOT, "src/docs")).filter((f) => f.endsWith(".mdx")).map((f) => `src/docs/${f}`) : [],
     ...has("docs/journeys") ? readdirSync2(join3(ROOT, "docs/journeys")).filter((f) => f.endsWith(".json")).map((f) => `docs/journeys/${f}`) : []
@@ -36959,9 +36959,31 @@ ${out}` }] };
       description: "Find design tokens by name or meaning. Use this BEFORE inventing or hard coding any color, spacing or type value. Returns each match with its light and dark values and which primitive it points at.",
       inputSchema: { query: external_exports.string().describe('Words to look for, such as "danger hover" or "text secondary"'), limit: external_exports.number().int().min(1).max(40).optional() }
     }, async ({ query, limit = 15 }) => {
-      const words = query.toLowerCase().split(/[\s,_-]+/).filter(Boolean);
+      const FILLER = /* @__PURE__ */ new Set(["a", "an", "the", "for", "when", "what", "which", "is", "it", "to", "of", "on", "in", "use", "token", "tokens", "color", "colour", "button", "state", "should", "i", "need", "and", "with", "readable", "someone", "anyone", "this", "that", "my", "me", "we", "do", "does", "are", "be", "tell", "give", "make", "how", "can", "there", "any", "one"]);
+      const SYNONYMS = { delete: "danger", destructive: "danger", remove: "danger", hovered: "hover", hovering: "hover", background: "bg", backgrounds: "bg", pressed: "active", focused: "focus", disabled: "disabled" };
+      const raw = query.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+      const stem = (w) => w.length > 4 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w;
+      let words = raw.filter((w) => !FILLER.has(w)).map((w) => SYNONYMS[stem(w)] ?? SYNONYMS[w] ?? stem(w));
+      if (!words.length) words = raw;
       const names = Object.keys({ ...sharedDecls2, ...lightDecls2 });
-      const hits = names.filter((n) => words.every((w) => n.toLowerCase().includes(w))).slice(0, limit).map((n) => ({ token: n, light: resolveToken(light2, n), dark: resolveToken(dark2, n), aliasOf: darkDecls2[n] ?? lightDecls2[n] ?? sharedDecls2[n] }));
+      const score = (n) => words.filter((w) => n.toLowerCase().includes(w)).length;
+      let hits = names.filter((n) => score(n) === words.length);
+      if (!hits.length && words.length > 1) {
+        const best = Math.max(0, ...names.map(score));
+        if (best >= Math.ceil(words.length / 2) && best > 0) hits = names.filter((n) => score(n) === best);
+      }
+      hits = hits.slice(0, limit).map((n) => {
+        const row = { token: n, light: resolveToken(light2, n), dark: resolveToken(dark2, n), aliasOf: darkDecls2[n] ?? lightDecls2[n] ?? sharedDecls2[n] };
+        const m = n.match(/^--color-bg-(.+?)(?:-(?:hover|active|disabled|subtle))*$/);
+        const cand = m && !n.includes("subtle") ? [`--color-text-on-${m[1]}`] : [];
+        for (const t of cand) {
+          if (!names.includes(t)) continue;
+          const r = (map2) => Math.round(contrast2(resolveToken(map2, t), resolveToken(map2, n)) * 100) / 100;
+          const lr = r(light2), dr = r(dark2);
+          if (Number.isFinite(lr) && Number.isFinite(dr)) row.readable_text = { use: t, contrast_light: lr, contrast_dark: dr, passes_text: lr >= 4.5 && dr >= 4.5 };
+        }
+        return row;
+      });
       if (!hits.length) return text(`No token matches "${query}". Do not invent one. Ask the person, or see the "Which token do I use" page.`);
       return text(hits);
     });
@@ -36988,7 +37010,11 @@ ${out}` }] };
       const base = join3(ROOT, "src/components");
       return text(readdirSync2(base).filter((d) => statSync(join3(base, d)).isDirectory()).map((d) => {
         const files = readdirSync2(join3(base, d));
-        return { component: d, folder: `src/components/${d}/`, hasStories: files.some((f) => f.endsWith(".stories.tsx")), hasDocsPage: files.some((f) => f.endsWith(".mdx")) };
+        const mdx = files.find((f) => f.endsWith(".mdx"));
+        const para = mdx ? readFileSync2(join3(base, d, mdx), "utf8").split(/\n/).map((l) => l.trim()).filter(Boolean) : [];
+        const h = para.findIndex((l) => l === `# ${d}`);
+        const summary = h >= 0 ? (para.slice(h + 1).find((l) => !l.startsWith("<") && !l.startsWith("import ") && !l.startsWith("#")) ?? "").replace(/\*\*/g, "") : "";
+        return { component: d, what_it_is_for: summary, folder: `src/components/${d}/`, hasStories: files.some((f) => f.endsWith(".stories.tsx")), hasDocsPage: files.some((f) => f.endsWith(".mdx")) };
       }));
     });
   }
@@ -37009,7 +37035,7 @@ ${out}` }] };
       const dir = `src/components/${c.name}`;
       const files = has(dir) ? readdirSync2(join3(ROOT, dir)) : [];
       const patterns = has("src/patterns") ? readdirSync2(join3(ROOT, "src/patterns")).filter((f) => /\.(mdx|tsx)$/.test(f) && read2(`src/patterns/${f}`).includes(c.name)).map((f) => `src/patterns/${f}`) : [];
-      return text({ ...c, code_folder: dir + "/", has_stories: files.some((f) => f.endsWith(".stories.tsx")), has_docs_page: files.some((f) => f.endsWith(".mdx")), used_in_patterns: patterns, spec_version: spec.hash, storybook_site: spec.storybook, note: "Figma node ids are in figma.nodeId. Differences listed under figma.deviations are accepted and written down." });
+      return text({ ...c, figma_url: c.figma?.nodeId ? `${JSON.parse(read2("figma/components.map.json")).figmaFile}?node-id=${String(c.figma.nodeId).replace(":", "-")}` : void 0, code_folder: dir + "/", has_stories: files.some((f) => f.endsWith(".stories.tsx")), has_docs_page: files.some((f) => f.endsWith(".mdx")), used_in_patterns: patterns, spec_version: spec.hash, storybook_site: spec.storybook, note: "Figma node ids are in figma.nodeId. Differences listed under figma.deviations are accepted and written down." });
     });
   }
   return server;
