@@ -30,6 +30,8 @@
   --color-bg-action-subtle-hover: var(--ref-blue-100);
   --color-bg-action-subtle-active: var(--ref-blue-200);
 
+  --color-bg-neutral: var(--ref-slate-800);
+
   --color-bg-danger: var(--ref-red-700);
   --color-bg-danger-hover: var(--ref-red-800);
   --color-bg-danger-active: var(--ref-red-900);
@@ -48,6 +50,7 @@
   --color-text-disabled: var(--ref-slate-500);
   --color-text-link: var(--ref-blue-700);
   --color-text-on-action: var(--ref-slate-0);
+  --color-text-on-neutral: var(--ref-slate-0);
   --color-text-on-danger: var(--ref-slate-0);
   --color-text-danger: var(--ref-red-700);
   --color-text-severity-critical: var(--ref-red-800);
@@ -96,6 +99,8 @@
   --color-bg-action-subtle-hover: var(--ref-blue-950);
   --color-bg-action-subtle-active: var(--ref-blue-900);
 
+  --color-bg-neutral: var(--ref-slate-700);
+
   --color-bg-danger: var(--ref-red-400);
   --color-bg-danger-hover: var(--ref-red-300);
   --color-bg-danger-active: var(--ref-red-200);
@@ -113,6 +118,7 @@
   --color-text-disabled: var(--ref-slate-500);
   --color-text-link: var(--ref-blue-300);
   --color-text-on-action: var(--ref-slate-1000);
+  --color-text-on-neutral: var(--ref-slate-0);
   --color-text-on-danger: var(--ref-slate-1000);
   --color-text-danger: var(--ref-red-300);
   --color-text-severity-critical: var(--ref-red-300);

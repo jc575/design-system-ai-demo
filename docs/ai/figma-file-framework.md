@@ -23,14 +23,24 @@ Each file has the same Primitives and Semantic variables and the same text style
 3. In the Assets panel turn on Library and Asset Library.
 4. Design with components and assets. Log decisions. Move reviewed work to Ready for review, then Completed.
 
-## Open item
+## Project or documentation: how to tell at a glance
 
-The template pages use plain frames bound to the variables, because a file cannot use a library until that library is published and turned on. After the Asset Library is published, swap the template's checklist, banner and placeholders for instances.
+- **Project files** (the Template and every copy of it) use the blue cover and the Project mode of the File brief.
+- **Documentation files** (Library, Asset Library) use the charcoal cover and the Document mode. Charcoal is the `color/bg/neutral` role with `color/text/on/neutral` text. Status chips keep their meaning colors on purpose.
+
+## How the files consume each other
+
+The Library owns the variables and text styles. The Asset Library and the Template hold no variables or text styles of their own. They use the published Library's, so one Dark mode switch works everywhere and a token change reaches every file after publish. The Template uses Asset Library instances for its banners, checklists, tasks and placeholders. Plain frames remain only for things no asset covers yet (the Strategy boxes, the how-to steps, the Goals and Sign off callouts).
+
+## Open items
+
+- The Asset Library's charcoal bindings point at its own copy of the two new neutral variables until the Library is republished with them. Then rebind and delete the Asset Library's local collections.
+- The parity plugin has not yet synced the two neutral variables to the Library (`npm run parity` fails until it does, by design).
 
 ## Page rules inside each file
 
 - Same structure in all three files. A section page is ALL CAPS with an emoji in front (`🎨 FOUNDATIONS`) and holds one Section header frame that lists its pages. Child pages start with an arrow (`↪ Color`). Sections are divided by `---` pages.
-- Every file starts with one page, `📖 FILE BRIEF`. The cover frame and the brief card sit side by side on it. There is no separate Cover page. Right click the cover frame and choose Set as thumbnail. The Library file uses plain frames there because it sits above the Asset Library and cannot depend on it. The Asset Library uses its own File brief component. The Template uses plain frames until the libraries are published, then swaps to instances.
+- Every file starts with one page, `🗂️ FILE BRIEF`. The cover frame and the brief card sit side by side on it. There is no separate Cover page. Right click the cover frame and choose Set as thumbnail. The Library file uses plain frames there because it sits above the Asset Library and cannot depend on it. The Asset Library uses its own File brief component. The Template uses plain frames until the libraries are published, then swaps to instances.
 - Template section order is the original one: File brief, Brief, Completed, Ready for review, Discovery, Ideation, Designs, Research, Local components, Archived.
 
 ## Page order and naming

@@ -12,6 +12,7 @@ on('text-primary', ['action-subtle-hover'], TEXT, 'Selected table row text');
 on('text-secondary', ['action-subtle-hover'], TEXT, 'Secondary text in a selected row');
 on('text-link', ['page', 'raised', 'overlay', 'action-subtle-hover', 'action-subtle-active'], TEXT, 'Link and secondary button text');
 on('text-on-action', ['action', 'action-hover', 'action-active'], TEXT, 'Primary button text');
+on('text-on-neutral', ['neutral'], TEXT, 'Text on the charcoal surface (documentation covers and briefs)');
 on('text-on-danger', ['danger', 'danger-hover', 'danger-active'], TEXT, 'Destructive button text');
 on('text-danger', ['page', 'raised', 'overlay', 'danger-subtle-hover', 'danger-subtle-active'], TEXT, 'Error and destructive text');
 for (const s of ['critical', 'high', 'medium', 'low', 'info']) on(`text-severity-${s}`, [`severity-${s}`], TEXT, `Badge text (${s})`);

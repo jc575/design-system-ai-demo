@@ -22,7 +22,7 @@ This is the map. Read it before you build. It answers three questions: what do w
       └──────────────── MCP server (local and /api/mcp) ◀───────────────────────── requests, hub)
 ```
 
-Dependency direction is one way: Library, then Asset Library, then Project Template. A file may use things above it. It may never reach down. So the Library cover and brief are plain frames, the Asset Library uses its own components, and the Template uses Asset Library instances.
+Dependency direction is one way: Library, then Asset Library, then Project Template. A file may use things above it. It may never reach down. The Library owns the variables and text styles. The Asset Library and the Template hold none of their own and use the published Library's. The Library cover and brief are plain frames, the Asset Library uses its own components, and the Template uses Asset Library instances.
 
 ## Resources and when to use each
 
@@ -48,7 +48,7 @@ Dependency direction is one way: Library, then Asset Library, then Project Templ
 4. In the Project Template, open the Assets panel and turn both libraries on. Only then can the Template use real instances.
 5. A designer duplicates the Template, fills the File brief page, and works.
 
-Until steps 2 to 4 are done, the Template holds plain variable-bound frames and `docs/ai/figma-file-framework.md` lists the swap as open work. Say so. Do not call it done.
+Any change to a token or an asset needs a republish of that file, then the files below it accept the update. Say which step is waiting on a person. Do not call it done before it is.
 
 ## How to work in it
 
@@ -60,6 +60,6 @@ Until steps 2 to 4 are done, the Template holds plain variable-bound frames and 
 
 ## Known gaps
 
-- The Template does not yet use Asset Library instances (needs publishing, step 2 to 4 above).
+- The Asset Library still has its own copy of the two charcoal variables until the Library is republished (see `docs/ai/figma-file-framework.md`).
 - Parity covers only the Library file, not the Asset Library or Template.
 - Storybook Playbook pages overlap Notion and could be slimmed. Not started.

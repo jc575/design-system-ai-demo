@@ -2086,6 +2086,26 @@
           }
         },
         {
+          "name": "color/bg/neutral",
+          "cssName": "--color-bg-neutral",
+          "type": "COLOR",
+          "figmaType": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "light": {
+            "value": "#404347",
+            "aliasOf": "slate/800",
+            "figmaValue": "#404347"
+          },
+          "dark": {
+            "value": "#56595e",
+            "aliasOf": "slate/700",
+            "figmaValue": "#56595e"
+          }
+        },
+        {
           "name": "color/bg/overlay",
           "cssName": "--color-bg-overlay",
           "type": "COLOR",
@@ -2623,6 +2643,25 @@
             "value": "#080a0d",
             "aliasOf": "slate/1000",
             "figmaValue": "#080a0d"
+          }
+        },
+        {
+          "name": "color/text/on/neutral",
+          "cssName": "--color-text-on-neutral",
+          "type": "COLOR",
+          "figmaType": "COLOR",
+          "scopes": [
+            "TEXT_FILL"
+          ],
+          "light": {
+            "value": "#ffffff",
+            "aliasOf": "slate/0",
+            "figmaValue": "#ffffff"
+          },
+          "dark": {
+            "value": "#ffffff",
+            "aliasOf": "slate/0",
+            "figmaValue": "#ffffff"
           }
         },
         {
