@@ -7,7 +7,7 @@
   "ui": "dist/ui.html",
   "documentAccess": "dynamic-page",
   "networkAccess": {
-    "allowedDomains": ["https://design-system-ai-demo-git-e-3f9d13-jeremy-candelario-s-projects.vercel.app"],
+    "allowedDomains": ["https://design-system-ai-demo.vercel.app"],
     "reasoning": "Loads figma/design-system.json from the published Storybook."
   }
 }

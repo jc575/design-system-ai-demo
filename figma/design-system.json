@@ -3,7 +3,7 @@
  "name": "design-system-ai-demo",
  "version": "0.2.0",
  "hash": "a552f8b57809",
- "storybook": "https://design-system-ai-demo-git-e-3f9d13-jeremy-candelario-s-projects.vercel.app",
+ "storybook": "https://design-system-ai-demo.vercel.app",
  "collections": [
   {
    "name": "Primitives",
@@ -3927,92 +3927,92 @@
  "links": {
   "Alert": {
    "code": "src/components/Alert/Alert.tsx",
-   "storybook": "https://design-system-ai-demo-git-e-3f9d13-jeremy-candelario-s-projects.vercel.app/?path=/docs/components-alert--docs",
+   "storybook": "https://design-system-ai-demo.vercel.app/?path=/docs/components-alert--docs",
    "figma": "https://www.figma.com/design/4UcgqVFRIiiG0IpUym8T8Y?node-id=55-161"
   },
   "Button": {
    "code": "src/components/Button/Button.tsx",
-   "storybook": "https://design-system-ai-demo-git-e-3f9d13-jeremy-candelario-s-projects.vercel.app/?path=/docs/components-button--docs",
+   "storybook": "https://design-system-ai-demo.vercel.app/?path=/docs/components-button--docs",
    "figma": "https://www.figma.com/design/4UcgqVFRIiiG0IpUym8T8Y?node-id=1-411"
   },
   "Checkbox": {
    "code": "src/components/Checkbox/Checkbox.tsx",
-   "storybook": "https://design-system-ai-demo-git-e-3f9d13-jeremy-candelario-s-projects.vercel.app/?path=/docs/components-checkbox--docs",
+   "storybook": "https://design-system-ai-demo.vercel.app/?path=/docs/components-checkbox--docs",
    "figma": "https://www.figma.com/design/4UcgqVFRIiiG0IpUym8T8Y?node-id=3-60"
   },
   "Combobox": {
    "code": "src/components/Combobox/Combobox.tsx",
-   "storybook": "https://design-system-ai-demo-git-e-3f9d13-jeremy-candelario-s-projects.vercel.app/?path=/docs/components-combobox--docs",
+   "storybook": "https://design-system-ai-demo.vercel.app/?path=/docs/components-combobox--docs",
    "figma": "https://www.figma.com/design/4UcgqVFRIiiG0IpUym8T8Y?node-id=4-46"
   },
   "DataTable": {
    "code": "src/components/DataTable/DataTable.tsx",
-   "storybook": "https://design-system-ai-demo-git-e-3f9d13-jeremy-candelario-s-projects.vercel.app/?path=/docs/components-datatable--docs",
+   "storybook": "https://design-system-ai-demo.vercel.app/?path=/docs/components-datatable--docs",
    "figma": "https://www.figma.com/design/4UcgqVFRIiiG0IpUym8T8Y?node-id=19-847"
   },
   "Dialog": {
    "code": "src/components/Dialog/Dialog.tsx",
-   "storybook": "https://design-system-ai-demo-git-e-3f9d13-jeremy-candelario-s-projects.vercel.app/?path=/docs/components-dialog--docs",
+   "storybook": "https://design-system-ai-demo.vercel.app/?path=/docs/components-dialog--docs",
    "figma": "https://www.figma.com/design/4UcgqVFRIiiG0IpUym8T8Y?node-id=4-82"
   },
   "Drawer": {
    "code": "src/components/Drawer/Drawer.tsx",
-   "storybook": "https://design-system-ai-demo-git-e-3f9d13-jeremy-candelario-s-projects.vercel.app/?path=/docs/components-drawer--docs",
+   "storybook": "https://design-system-ai-demo.vercel.app/?path=/docs/components-drawer--docs",
    "figma": "https://www.figma.com/design/4UcgqVFRIiiG0IpUym8T8Y?node-id=48-155"
   },
   "FormErrorSummary": {
    "code": "src/components/FormErrorSummary/FormErrorSummary.tsx",
-   "storybook": "https://design-system-ai-demo-git-e-3f9d13-jeremy-candelario-s-projects.vercel.app/?path=/docs/components-formerrorsummary--docs",
+   "storybook": "https://design-system-ai-demo.vercel.app/?path=/docs/components-formerrorsummary--docs",
    "figma": "https://www.figma.com/design/4UcgqVFRIiiG0IpUym8T8Y?node-id=3-98"
   },
   "FormField": {
    "code": "src/components/FormField/FormField.tsx",
-   "storybook": "https://design-system-ai-demo-git-e-3f9d13-jeremy-candelario-s-projects.vercel.app/?path=/docs/components-formfield--docs",
+   "storybook": "https://design-system-ai-demo.vercel.app/?path=/docs/components-formfield--docs",
    "figma": "https://www.figma.com/design/4UcgqVFRIiiG0IpUym8T8Y?node-id=60-223"
   },
   "Icon": {
    "code": "src/components/Icon/Icon.tsx",
-   "storybook": "https://design-system-ai-demo-git-e-3f9d13-jeremy-candelario-s-projects.vercel.app/?path=/docs/components-icon--docs",
+   "storybook": "https://design-system-ai-demo.vercel.app/?path=/docs/components-icon--docs",
    "figma": "https://www.figma.com/design/4UcgqVFRIiiG0IpUym8T8Y?node-id=2-67"
   },
   "Pagination": {
    "code": "src/components/Pagination/Pagination.tsx",
-   "storybook": "https://design-system-ai-demo-git-e-3f9d13-jeremy-candelario-s-projects.vercel.app/?path=/docs/components-pagination--docs",
+   "storybook": "https://design-system-ai-demo.vercel.app/?path=/docs/components-pagination--docs",
    "figma": "https://www.figma.com/design/4UcgqVFRIiiG0IpUym8T8Y?node-id=3-89"
   },
   "Select": {
    "code": "src/components/Select/Select.tsx",
-   "storybook": "https://design-system-ai-demo-git-e-3f9d13-jeremy-candelario-s-projects.vercel.app/?path=/docs/components-select--docs",
+   "storybook": "https://design-system-ai-demo.vercel.app/?path=/docs/components-select--docs",
    "figma": "https://www.figma.com/design/4UcgqVFRIiiG0IpUym8T8Y?node-id=3-86"
   },
   "Skeleton": {
    "code": "src/components/Skeleton/Skeleton.tsx",
-   "storybook": "https://design-system-ai-demo-git-e-3f9d13-jeremy-candelario-s-projects.vercel.app/?path=/docs/components-skeleton--docs",
+   "storybook": "https://design-system-ai-demo.vercel.app/?path=/docs/components-skeleton--docs",
    "figma": "https://www.figma.com/design/4UcgqVFRIiiG0IpUym8T8Y?node-id=59-126"
   },
   "StatusBadge": {
    "code": "src/components/StatusBadge/StatusBadge.tsx",
-   "storybook": "https://design-system-ai-demo-git-e-3f9d13-jeremy-candelario-s-projects.vercel.app/?path=/docs/components-statusbadge--docs",
+   "storybook": "https://design-system-ai-demo.vercel.app/?path=/docs/components-statusbadge--docs",
    "figma": "https://www.figma.com/design/4UcgqVFRIiiG0IpUym8T8Y?node-id=2-105"
   },
   "Tabs": {
    "code": "src/components/Tabs/Tabs.tsx",
-   "storybook": "https://design-system-ai-demo-git-e-3f9d13-jeremy-candelario-s-projects.vercel.app/?path=/docs/components-tabs--docs",
+   "storybook": "https://design-system-ai-demo.vercel.app/?path=/docs/components-tabs--docs",
    "figma": "https://www.figma.com/design/4UcgqVFRIiiG0IpUym8T8Y?node-id=59-107"
   },
   "TextField": {
    "code": "src/components/TextField/TextField.tsx",
-   "storybook": "https://design-system-ai-demo-git-e-3f9d13-jeremy-candelario-s-projects.vercel.app/?path=/docs/components-textfield--docs",
+   "storybook": "https://design-system-ai-demo.vercel.app/?path=/docs/components-textfield--docs",
    "figma": "https://www.figma.com/design/4UcgqVFRIiiG0IpUym8T8Y?node-id=3-29"
   },
   "Toast": {
    "code": "src/components/Toast/Toast.tsx",
-   "storybook": "https://design-system-ai-demo-git-e-3f9d13-jeremy-candelario-s-projects.vercel.app/?path=/docs/components-toast--docs",
+   "storybook": "https://design-system-ai-demo.vercel.app/?path=/docs/components-toast--docs",
    "figma": "https://www.figma.com/design/4UcgqVFRIiiG0IpUym8T8Y?node-id=55-183"
   },
   "Tooltip": {
    "code": "src/components/Tooltip/Tooltip.tsx",
-   "storybook": "https://design-system-ai-demo-git-e-3f9d13-jeremy-candelario-s-projects.vercel.app/?path=/docs/components-tooltip--docs",
+   "storybook": "https://design-system-ai-demo.vercel.app/?path=/docs/components-tooltip--docs",
    "figma": "https://www.figma.com/design/4UcgqVFRIiiG0IpUym8T8Y?node-id=60-107"
   }
  }

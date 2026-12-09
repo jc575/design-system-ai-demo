@@ -17,7 +17,7 @@ Everyone starts here, whatever your job. It takes about 30 minutes. Each step sa
 | What | Link |
 | --- | --- |
 | The hub (home page in Notion) | https://app.notion.com/p/430bf93f5d7181cc981ac0d9284ef10d |
-| Storybook (the real components) | https://design-system-ai-demo-git-e-3f9d13-jeremy-candelario-s-projects.vercel.app |
+| Storybook (the real components) | https://design-system-ai-demo.vercel.app |
 | Figma library | https://www.figma.com/design/4UcgqVFRIiiG0IpUym8T8Y |
 | The project (repo) | https://github.com/jc575/design-system-ai-demo |
 | Ask the system for something | System requests, a list on the hub page |
