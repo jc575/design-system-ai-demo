@@ -10,12 +10,19 @@ import { refs, light, dark, lightDecls, darkDecls, sharedDecls, resolve } from '
 const OUT = 'figma/variables.json';
 const toFigma = (token, prefix) => token.replace(/^--/, '').replace(prefix, '').replace(/-/g, '/');
 const typeOf = (v) => (/^#[0-9a-f]{3,8}$/i.test(v) ? 'COLOR' : 'STRING');
+// What Figma stores. px, rem and plain numbers become FLOAT (rem x 16). Anything else stays a STRING and is compared by name only.
+const toFloat = (v) => { const m = String(v).trim().match(/^(-?\d*\.?\d+)(px|rem|ms)?$/); return m ? (m[2] === 'rem' ? +(parseFloat(m[1]) * 16).toFixed(3) : parseFloat(m[1])) : null; };
+const figmaKind = (v) => (/^#[0-9a-f]{3,8}$/i.test(v) ? { figmaType: 'COLOR', figmaValue: v.toLowerCase() } : toFloat(v) !== null ? { figmaType: 'FLOAT', figmaValue: toFloat(v) } : { figmaType: 'STRING', figmaValue: null });
+// Which pickers a semantic variable shows up in. Primitives show in none (hidden on purpose).
+const scopesFor = (name) => /^color\/bg\//.test(name) ? ['FRAME_FILL', 'SHAPE_FILL'] : /^color\/text\//.test(name) ? ['TEXT_FILL'] : /^color\/border\//.test(name) ? ['STROKE_COLOR'] : /^color\/icon\//.test(name) ? ['SHAPE_FILL'] : /^(border\/width|focus\/ring)/.test(name) ? ['STROKE_FLOAT'] : /^icon\/size/.test(name) ? ['WIDTH_HEIGHT'] : /^radius\//.test(name) ? ['CORNER_RADIUS'] : /^space\//.test(name) ? ['WIDTH_HEIGHT', 'GAP'] : [];
 
 const primitives = Object.keys(refs).sort().map((t) => ({
   name: toFigma(t, /^ref-/),
   cssName: t,
   type: typeOf(resolve(refs, t)),
   value: resolve(refs, t),
+  ...figmaKind(resolve(refs, t)),
+  scopes: [],
 }));
 
 const semNames = [...new Set([...Object.keys(sharedDecls), ...Object.keys(lightDecls), ...Object.keys(darkDecls)])].sort();
@@ -27,7 +34,8 @@ const semantic = semNames.map((t) => {
     return { value, ...(alias ? { aliasOf: toFigma(alias[1], /^ref-/) } : {}) };
   };
   const l = mode(light), d = mode(dark);
-  return { name: toFigma(t, /^$/), cssName: t, type: typeOf(l.value ?? ''), light: l, dark: d };
+  const name = toFigma(t, /^$/);
+  return { name, cssName: t, type: typeOf(l.value ?? ''), ...(figmaKind(l.value ?? '').figmaType === 'FLOAT' ? { figmaType: 'FLOAT' } : { figmaType: figmaKind(l.value ?? '').figmaType }), scopes: scopesFor(name), light: { ...l, ...(figmaKind(l.value ?? '').figmaType === 'FLOAT' ? { figmaValue: figmaKind(l.value).figmaValue } : figmaKind(l.value ?? '').figmaType === 'COLOR' ? { figmaValue: l.value.toLowerCase() } : {}) }, dark: { ...d, ...(figmaKind(d.value ?? '').figmaType === 'FLOAT' ? { figmaValue: figmaKind(d.value).figmaValue } : figmaKind(d.value ?? '').figmaType === 'COLOR' ? { figmaValue: d.value.toLowerCase() } : {}) } };
 });
 
 const out = {

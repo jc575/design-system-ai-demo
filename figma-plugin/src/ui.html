@@ -1,0 +1,35 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  body { font: 12px/1.5 Inter, system-ui, sans-serif; margin: 0; padding: 12px; color: var(--figma-color-text); background: var(--figma-color-bg); }
+  h1 { font-size: 14px; margin: 0 0 4px; } p { margin: 0 0 8px; color: var(--figma-color-text-secondary); }
+  input, textarea { width: 100%; box-sizing: border-box; font: inherit; margin-bottom: 8px; }
+  button { font: inherit; padding: 6px 10px; margin: 0 6px 6px 0; cursor: pointer; }
+  #out { max-height: 300px; overflow: auto; border-top: 1px solid var(--figma-color-border); padding-top: 8px; }
+  .error { color: var(--figma-color-text-danger); } .warn { color: var(--figma-color-text-warning); } .info { color: var(--figma-color-text-secondary); }
+  .row { margin-bottom: 4px; }
+</style></head><body>
+<h1>Design system parity</h1>
+<p>Checks this file against the code, and brings tokens in from the code. It never deletes anything.</p>
+<label for="url">Spec address (the published Storybook serves it)</label>
+<input id="url" value="https://design-system-ai-demo-git-e-3f9d13-jeremy-candelario-s-projects.vercel.app/design-system.json">
+<label for="paste">Or paste the spec (figma/design-system.json)</label>
+<textarea id="paste" rows="2"></textarea>
+<button id="audit">Audit</button><button id="preview">Preview sync</button><button id="apply">Apply sync</button><button id="snap">Export snapshot</button>
+<div id="out" aria-live="polite"></div>
+<script>
+  const out = document.getElementById('out');
+  const getSpec = async () => { const p = document.getElementById('paste').value.trim(); if (p) return JSON.parse(p); const r = await fetch(document.getElementById('url').value); if (!r.ok) throw new Error('Could not load the spec: ' + r.status); return r.json(); };
+  const send = async (type, extra = {}) => { out.textContent = 'Working…'; try { const spec = type === 'snapshot' ? null : await getSpec(); parent.postMessage({ pluginMessage: { type, spec, ...extra } }, '*'); } catch (e) { out.innerHTML = '<div class="error">' + e.message + '</div>'; } };
+  document.getElementById('audit').onclick = () => send('audit');
+  document.getElementById('preview').onclick = () => send('sync', { apply: false });
+  document.getElementById('apply').onclick = () => { if (confirm('Create and update variables to match the code? Nothing is deleted.')) send('sync', { apply: true }); };
+  document.getElementById('snap').onclick = () => send('snapshot');
+  const row = (cls, text) => '<div class="row ' + cls + '">' + text.replace(/</g, '&lt;') + '</div>';
+  onmessage = (e) => {
+    const m = e.data.pluginMessage; if (!m) return;
+    if (m.type === 'error') out.innerHTML = row('error', m.message);
+    if (m.type === 'audit') out.innerHTML = row('', m.summary.error + ' errors, ' + m.summary.warn + ' warnings, ' + m.summary.info + ' accepted differences. Code ' + m.specHash + ', Figma synced to ' + (m.snapshotHash || 'nothing') + '.') + m.findings.map((f) => row(f.level, f.area + ': ' + f.name + '. ' + f.message)).join('');
+    if (m.type === 'sync') out.innerHTML = row('', (m.applied ? 'Applied. ' : 'Preview only. ') + m.result.created + ' to create, ' + m.result.updated + ' to update.') + m.result.changes.map((c) => row(c.action === 'skip' ? 'warn' : '', c.action + ' ' + c.name + ': ' + c.detail)).join('');
+    if (m.type === 'snapshot') { const blob = new Blob([JSON.stringify(m.snapshot, null, 1)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'snapshot.json'; a.click(); out.innerHTML = row('', 'Snapshot downloaded. Save it as figma/snapshot.json in the repo.'); }
+  };
+</script></body></html>
