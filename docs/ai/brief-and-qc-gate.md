@@ -40,7 +40,7 @@ Ask the user only for facts that live in their head and nowhere else.
 1. **Framework diff.** Put the output next to every framework in the brief. List each difference. Each one is either fixed or justified in one line.
 2. **Journey run.** Do the user's journey from a clean start. Note every guess, dead end and unwritten rule.
 3. **Persona sweep.** New hire, designer, maintainer, engineer, reviewer. Where does each stall?
-4. **Look at it.** Screenshot or open every output. Read the words.
+4. **Look at it.** Screenshot or open every output. Read the words. For a Figma file, also look at its thumbnail (the cover sits in a `Cover` frame, see `docs/ai/figma-file-framework.md`).
 5. **Structure audit.** Names, order, counts, bindings, parity, contrast, links. Run the scripts that exist.
 6. **Did I change anything I was not asked to change?** Undo it or say so.
 

@@ -27,7 +27,7 @@ export const STORY_ORDER: Order = [
     'Figma to code parity',
   ],
   'Components',
-  ['Button', 'TextField', 'Checkbox', 'Select', 'Combobox', 'Dialog', 'Drawer', 'DataTable', 'Pagination', 'FormErrorSummary', 'StatusBadge', 'Icon'],
+  ['Button', 'TextField', 'Checkbox', 'Select', 'Combobox', 'Dialog', 'Drawer', 'Alert', 'Toast', 'DataTable', 'Pagination', 'FormErrorSummary', 'StatusBadge', 'Icon'],
   'Patterns',
   ['Form footer', 'Destructive confirmation', 'Empty state', 'Data grids', 'Date entry', 'Review findings workflow'],
   'Kits',

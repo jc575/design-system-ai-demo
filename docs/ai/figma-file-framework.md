@@ -40,7 +40,7 @@ The Library owns the variables and text styles. The Asset Library and the Templa
 ## Page rules inside each file
 
 - Same structure in all three files. A section page is ALL CAPS with an emoji in front (`🎨 FOUNDATIONS`) and holds one Section header frame that lists its pages. Child pages start with an arrow (`↪ Color`). Sections are divided by `---` pages.
-- Every file starts with one page, `🗂️ FILE BRIEF`. The cover frame and the brief card sit side by side on it. There is no separate Cover page. Right click the cover frame and choose Set as thumbnail. Every file uses the Asset Library File brief component: Document mode (charcoal) in the Library and Asset Library, Project mode (blue) in the Template.
+- Every file starts with one page, `🗂️ FILE BRIEF`. The cover frame and the brief card sit side by side on it. There is no separate Cover page. The thumbnail only looks right if the cover component sits inside a frame named `Cover`, 980 by 500, with the instance set to fill it. A bare component gives a poor crop. Then right click that frame and choose Set as thumbnail (a script can do it with `figma.setFileThumbnailNodeAsync(frame)`). Do this in every file you create, and check the thumbnail before calling a file done. A duplicate keeps the frame, so check it after duplicating too. Every file uses the Asset Library File brief component: Document mode (charcoal) in the Library and Asset Library, Project mode (blue) in the Template.
 - Template section order is the original one: File brief, Brief, Completed, Ready for review, Discovery, Ideation, Designs, Research, Local components, Archived.
 
 ## Page order and naming

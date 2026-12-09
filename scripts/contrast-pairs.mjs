@@ -17,6 +17,9 @@ on('text-on-danger', ['danger', 'danger-hover', 'danger-active'], TEXT, 'Destruc
 on('text-danger', ['page', 'raised', 'overlay', 'danger-subtle-hover', 'danger-subtle-active'], TEXT, 'Error and destructive text');
 for (const s of ['critical', 'high', 'medium', 'low', 'info']) on(`text-severity-${s}`, [`severity-${s}`], TEXT, `Badge text (${s})`);
 
+on('text-severity-info', ['raised'], UI, 'Toast icon (info)');
+on('text-severity-medium', ['raised'], UI, 'Toast icon (warning)');
+
 on('border-strong', ['page', 'raised', 'overlay'], UI, 'Input and control border');
 on('border-focus', ['page', 'raised', 'overlay', 'inset'], UI, 'Focus ring');
 on('border-danger', ['raised', 'overlay'], UI, 'Error border');

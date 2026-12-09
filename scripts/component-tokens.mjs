@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { light, dark, resolve, rules, decls } from './lib/tokens.mjs';
 
-const COMPONENTS = ['Button', 'TextField', 'StatusBadge', 'Icon', 'Checkbox', 'Select', 'Dialog', 'Drawer', 'Combobox', 'DataTable', 'Pagination', 'FormErrorSummary'];
+const COMPONENTS = ['Button', 'TextField', 'StatusBadge', 'Icon', 'Checkbox', 'Select', 'Dialog', 'Drawer', 'Alert', 'Toast', 'Combobox', 'DataTable', 'Pagination', 'FormErrorSummary'];
 const refOf = (map, name) => {
   // follow var() chain until we hit a --ref-* token
   let v = map[name], depth = 0, last = name;
