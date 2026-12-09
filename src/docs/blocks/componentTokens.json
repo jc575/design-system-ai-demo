@@ -1756,6 +1756,7 @@
       "--toast-close-size",
       "--toast-focus",
       "--toast-icon",
+      "--toast-offset",
       "--type-body-md"
     ]
   },

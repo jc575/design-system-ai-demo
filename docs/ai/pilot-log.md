@@ -28,7 +28,7 @@ Guesses or unwritten rules needed: 2 (step 2, step 3). Both belong on the How to
 | --- | --- |
 | Drawer (modal) | Built, in Figma, axe 0. ADR-015 |
 | `color/bg/scrim` token | Built. Dialog and Drawer use it |
-| Toast and inline alert | Next |
+| Toast and inline alert | Built Dec 9. Alert has info, warning and danger. Toast has info and warning only. No success tone yet, because there are no success color tokens. Needs a decision. |
 | Tabs, loading skeleton, tooltip, form field wrapper | Queued |
 | Link, doc and design file icons | Found in run 1 |
 

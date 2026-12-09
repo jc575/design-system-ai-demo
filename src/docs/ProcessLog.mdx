@@ -135,6 +135,17 @@ What the assistant got wrong, and what caught it:
 
 The scrim token was added the same day after Jeremy approved it. Not verified: a screen reader pass, and a real device.
 
+## Pilot: Alert and Toast
+
+Built the same way as the Drawer, with a Figma page for each.
+
+- **Alert.** Info, warning and danger, built on the severity tokens. Danger is announced right away, the other two politely.
+- **Toast.** Info and warning. It closes after 8 seconds, pauses on hover and focus, and has a close button. Errors are Alerts, because a toast disappears.
+- **A hidden word showed on screen.** The "Error:" prefix was visible in the Alert story, because the class that hides it lived in Button.css, which that story did not load. Found with a screenshot, not the scan. Both components now import it.
+- **A toast test failed on a fade-in.** The test looked before the animation finished. It now waits.
+- **A toast icon needed a contrast pair.** Two pairs were registered for the icon colors on the raised surface.
+- **Not built.** A success tone. It needs new color tokens, so it waits for a decision.
+
 ## Honest limits
 
 - Eleven components, not forty. No navigation component, tabs, toasts or data visualization.
