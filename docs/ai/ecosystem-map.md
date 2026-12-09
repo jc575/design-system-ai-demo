@@ -33,7 +33,7 @@ Two things flow, in two directions, and neither is circular. Variables and text 
 | Figma Library | Foundations, components, patterns, kits | File `4UcgqVFRIiiG0IpUym8T8Y` | Figma MCP, Assets panel |
 | Figma Asset Library | Badges, link button, checklist, file brief, annotation, changelog, decisions table, section header, placeholders, review summary | File `ZsxUNPGmmQ2qBVu13wVZT4` | Figma MCP, Assets panel |
 | Figma Project Template | A new project file | File `ZuirTfREwKJ7RAVEJzmTEv` | Duplicate it. Never edit in place |
-| Storybook and axe | How components behave and whether they pass accessibility | Live Storybook, `npm run axe` | Vercel link |
+| Storybook and axe | How components behave and whether they pass accessibility | Live Storybook, `npm run axe` | https://design-system-ai-demo.vercel.app (main, deployed on merge) |
 | MCP server | Lookups that must not be guessed | `mcp/server.mjs`, hosted `api/mcp.mjs` | `.mcp.json`, bearer `MCP_TOKEN` |
 | Notion | Journeys, system requests, the ecosystem hub | Notion hub (ADR 0006) | Notion connector |
 | Claude Project and its docs | Interview prep, case studies, outreach, the plan behind these files | The Project "Porfolio & Resume" | Project tools |
@@ -61,8 +61,9 @@ Any change to a token or an asset needs a republish of that file, then the files
 ## Known gaps
 
 - The Asset Library needs its `_Link icon` set swapped to the new Library icons, which waits on a Library republish. Then it is republished and the Template and the pilot copy accept the update.
-- The Notion hub still links to an older Storybook preview. It should point at the Vercel preview of the branch that is current (pull request 2), then main after merge.
-- The triage screens are not assembled yet. Journey J17 in Notion is Not run. It is the real test of the system.
+- The triage screens are assembled (journey J17, run Dec 9): 0 detaches, but the drawer detail failed because Drawer and Dialog bodies are not slots. Findings 8 to 12 in `docs/ai/pilot-log.md`. Slots need a person in Figma.
+- The Library needs another republish (Icon, Tabs, Skeleton, Tooltip, FormField, and the DataTable footer text). Then the Asset Library `_Link icon` swap.
+- Success tone is held until success color tokens are decided.
 - Dark mode and the full duplicate-the-template journey are not tested yet. The pilot does that.
 - Parity covers only the Library file, not the Asset Library or Template.
 - Storybook Playbook pages overlap Notion and could be slimmed. Not started.
