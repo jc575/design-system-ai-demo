@@ -1,10 +1,30 @@
 # Project file framework (Figma)
 
-One library file now holds three jobs. Each job has its own section, so the file reads top to bottom like a book.
+Three files, three jobs. This came out of the diverge and converge pass in `docs/practice/diverge-converge.md`. One file doing all three jobs meant a designer duplicating the template dragged the whole design system along, and a checklist tweak blocked a core release.
 
-1. **Library**: Foundations, Components, Patterns, Kits. This is what the code matches.
-2. **Asset Library**: the small pieces every project file is made of (badges, link buttons, checklists, file brief, annotations, changelog, decisions table, section headers, placeholders, review summary).
-3. **Project Template**: the pages a designer duplicates for real work (Brief, Discovery, Ideation, Designs, Research, Review, Completed, Local components), plus an Archive.
+| File | Job | Published as a library? | Who opens it |
+|---|---|---|---|
+| **Library** (`4UcgqVFRIiiG0IpUym8T8Y`) | Foundations, Components, Patterns, Kits. Matches the code. | Yes, versioned | Everyone, through the Assets panel |
+| **Asset Library** (`ZsxUNPGmmQ2qBVu13wVZT4`) | Badges, link button, checklist, file brief, annotation, changelog widget, decisions table, section header, placeholders, review summary | Yes, on its own | Everyone, through the Assets panel. Maintainers edit it |
+| **Project Template** (`ZuirTfREwKJ7RAVEJzmTEv`) | Cover, How to use, Strategy, Discovery, Ideation, Designs, Research, Local components, Review, Completed, Archived | No. Designers duplicate it | A designer starting a project |
+
+Each file has the same Primitives and Semantic variables and the same text styles, created from `figma/design-system.json`. Only the Library is checked by the parity plugin today.
+
+## Designer journey
+
+1. Duplicate Project Template and rename it `Project name and release`.
+2. Fill the Cover (it is the file thumbnail), then Strategy.
+3. In the Assets panel turn on Library and Asset Library.
+4. Design with components and assets. Log decisions. Move reviewed work to Ready for review, then Completed.
+
+## Open item
+
+The template pages use plain frames bound to the variables, because a file cannot use a library until that library is published and turned on. After the Asset Library is published, swap the template's checklist, banner and placeholders for instances.
+
+## Page rules inside each file
+
+- Sections are divided by `---` pages. Sub pages start with an arrow.
+- One Cover page per file. It is the thumbnail. There is no separate Welcome page.
 
 ## Page order and naming
 
