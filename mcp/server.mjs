@@ -173,6 +173,18 @@ if (has('src/components')) {
   });
 }
 
+if (has('figma/design-system.json')) {
+  server.registerTool('get_component', {
+    description: 'Everything about one component in one answer: its props and variants, where the code is, its Storybook page, its Figma node, and any written-down differences between code and Figma. Use this before changing, using or documenting a component.',
+    inputSchema: { name: z.string().describe('A component name from list_components, such as Button') },
+  }, async ({ name }) => {
+    const spec = JSON.parse(read('figma/design-system.json'));
+    const c = spec.components.find((x) => x.name.toLowerCase() === name.toLowerCase());
+    if (!c) return fail(`No component called "${name}". Call list_components. Known: ${spec.components.map((x) => x.name).join(', ')}.`);
+    return text({ ...c, spec_version: spec.hash, storybook_site: spec.storybook, note: 'Figma node ids are in figma.nodeId. Differences listed under figma.deviations are accepted and written down.' });
+  });
+}
+
 return server;
 }
 

@@ -1,0 +1,293 @@
+{
+ "ran": "2026-12-09",
+ "results": [
+  {
+   "id": "J01",
+   "role": "Designer",
+   "title": "I am new. Where do I start?",
+   "pass": true,
+   "steps": [
+    {
+     "ask": "Which skills exist for getting set up?",
+     "tool": "list_skills",
+     "ok": true,
+     "missing": [],
+     "ms": 7,
+     "chars": 1656
+    },
+    {
+     "ask": "What is the onboarding guide?",
+     "tool": "read_knowledge",
+     "ok": true,
+     "missing": [],
+     "ms": 4,
+     "chars": 3161
+    },
+    {
+     "ask": "Who owns what?",
+     "tool": "read_knowledge",
+     "ok": true,
+     "missing": [],
+     "ms": 0,
+     "chars": 3994
+    }
+   ]
+  },
+  {
+   "id": "J02",
+   "role": "Product owner",
+   "title": "What is this product and what has been decided?",
+   "pass": true,
+   "steps": [
+    {
+     "ask": "What products exist?",
+     "tool": "list_products",
+     "ok": true,
+     "missing": [],
+     "ms": 1,
+     "chars": 321
+    },
+    {
+     "ask": "Read the product file",
+     "tool": "get_product",
+     "ok": true,
+     "missing": [],
+     "ms": 1,
+     "chars": 1539
+    }
+   ]
+  },
+  {
+   "id": "J03",
+   "role": "Any",
+   "title": "I was moved to a new product",
+   "pass": true,
+   "steps": [
+    {
+     "ask": "What products exist?",
+     "tool": "list_products",
+     "ok": true,
+     "missing": [],
+     "ms": 2,
+     "chars": 321
+    },
+    {
+     "ask": "Read the product file",
+     "tool": "get_product",
+     "ok": true,
+     "missing": [],
+     "ms": 0,
+     "chars": 1539
+    },
+    {
+     "ask": "Where is the info that is not in the repo?",
+     "tool": "list_sources",
+     "ok": true,
+     "missing": [],
+     "ms": 2,
+     "chars": 1828
+    },
+    {
+     "ask": "Which components will I use?",
+     "tool": "list_components",
+     "ok": true,
+     "missing": [],
+     "ms": 1,
+     "chars": 1420
+    }
+   ]
+  },
+  {
+   "id": "J04",
+   "role": "Designer",
+   "title": "Which token do I use, and is it readable?",
+   "pass": true,
+   "steps": [
+    {
+     "ask": "Find the token",
+     "tool": "find_token",
+     "ok": true,
+     "missing": [],
+     "ms": 1,
+     "chars": 273
+    },
+    {
+     "ask": "Is the text readable on it?",
+     "tool": "check_contrast",
+     "ok": true,
+     "missing": [],
+     "ms": 1,
+     "chars": 280
+    },
+    {
+     "ask": "What if the token does not exist?",
+     "tool": "find_token",
+     "ok": true,
+     "missing": [],
+     "ms": 0,
+     "chars": 106
+    }
+   ]
+  },
+  {
+   "id": "J05",
+   "role": "Engineer",
+   "title": "Before I touch a component",
+   "pass": true,
+   "steps": [
+    {
+     "ask": "What is DataTable today?",
+     "tool": "get_component",
+     "ok": true,
+     "missing": [],
+     "ms": 1,
+     "chars": 572
+    },
+    {
+     "ask": "Is there a rule about how components start?",
+     "tool": "get_decision",
+     "ok": true,
+     "missing": [],
+     "ms": 1,
+     "chars": 732
+    },
+    {
+     "ask": "Which skill do I follow?",
+     "tool": "list_skills",
+     "ok": true,
+     "missing": [],
+     "ms": 1,
+     "chars": 1656
+    }
+   ]
+  },
+  {
+   "id": "J06",
+   "role": "Architect",
+   "title": "Why is it built this way?",
+   "pass": true,
+   "steps": [
+    {
+     "ask": "Find the decision",
+     "tool": "get_decision",
+     "ok": true,
+     "missing": [],
+     "ms": 1,
+     "chars": 731
+    },
+    {
+     "ask": "Find the delivery decision",
+     "tool": "get_decision",
+     "ok": true,
+     "missing": [],
+     "ms": 0,
+     "chars": 1815
+    },
+    {
+     "ask": "What about a topic nobody decided?",
+     "tool": "get_decision",
+     "ok": true,
+     "missing": [],
+     "ms": 1,
+     "chars": 1239
+    }
+   ]
+  },
+  {
+   "id": "J07",
+   "role": "Business analyst",
+   "title": "Where are the requirements?",
+   "pass": true,
+   "steps": [
+    {
+     "ask": "What does the product file say?",
+     "tool": "get_product",
+     "ok": true,
+     "missing": [],
+     "ms": 0,
+     "chars": 1539
+    },
+    {
+     "ask": "Where do requirements live?",
+     "tool": "list_sources",
+     "ok": true,
+     "missing": [],
+     "ms": 1,
+     "chars": 1828
+    }
+   ]
+  },
+  {
+   "id": "J08",
+   "role": "Designer",
+   "title": "I changed Figma. Does it still match the code?",
+   "pass": true,
+   "steps": [
+    {
+     "ask": "What does Button look like in code?",
+     "tool": "get_component",
+     "ok": true,
+     "missing": [],
+     "ms": 3,
+     "chars": 808
+    },
+    {
+     "ask": "Is the parity gate part of the checks?",
+     "tool": "read_knowledge",
+     "ok": true,
+     "missing": [],
+     "ms": 1,
+     "chars": 4866
+    }
+   ]
+  },
+  {
+   "id": "J09",
+   "role": "Researcher",
+   "title": "Add what I learned",
+   "pass": true,
+   "steps": [
+    {
+     "ask": "Which skill writes knowledge?",
+     "tool": "list_skills",
+     "ok": true,
+     "missing": [],
+     "ms": 0,
+     "chars": 1656
+    },
+    {
+     "ask": "What shape must it have?",
+     "tool": "read_knowledge",
+     "ok": true,
+     "missing": [],
+     "ms": 1,
+     "chars": 3994
+    }
+   ]
+  },
+  {
+   "id": "J10",
+   "role": "Designer",
+   "title": "Ship a finished design to code",
+   "pass": true,
+   "steps": [
+    {
+     "ask": "Which skill?",
+     "tool": "list_skills",
+     "ok": true,
+     "missing": [],
+     "ms": 2,
+     "chars": 1656
+    },
+    {
+     "ask": "Does the component exist already?",
+     "tool": "get_component",
+     "ok": true,
+     "missing": [],
+     "ms": 1,
+     "chars": 604
+    }
+   ]
+  }
+ ]
+}

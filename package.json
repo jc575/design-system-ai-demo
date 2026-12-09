@@ -20,7 +20,7 @@
     "export:figma": "node scripts/export-figma-variables.mjs",
     "check:figma-export": "node scripts/export-figma-variables.mjs --check",
     "check:fast": "npm run lint:tokens && npm run check:pages && npm run check:ai-docs && npm run check:catalog && npm run check:figma-export && npm run check:spec && npm run parity && npm run contrast",
-    "check:mcp": "node scripts/build-mcp.mjs --check && node scripts/check-mcp.mjs && node scripts/check-mcp.mjs mcp/dist/server.bundle.mjs",
+    "check:mcp": "node scripts/build-mcp.mjs --check && node scripts/check-mcp.mjs && node scripts/check-mcp.mjs mcp/dist/server.bundle.mjs && npm run eval:journeys",
     "mcp": "node mcp/server.mjs",
     "build:mcp": "node scripts/build-mcp.mjs",
     "catalog": "node scripts/catalog.mjs",
@@ -33,7 +33,8 @@
     "build:plugin": "node scripts/build-plugin.mjs",
     "parity": "node scripts/parity.mjs",
     "build-storybook:website": "storybook build -c .storybook-website -o storybook-static/kits/website",
-    "storybook:website": "storybook dev -c .storybook-website -p 6007"
+    "storybook:website": "storybook dev -c .storybook-website -p 6007",
+    "eval:journeys": "node scripts/eval-journeys.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",

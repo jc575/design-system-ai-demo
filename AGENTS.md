@@ -16,7 +16,7 @@ This file is short on purpose. It holds only what you cannot learn by reading th
 - Two options means a boolean prop (`destructive`, `loading`, `error`, `showIcon`). More than two means a named union variant (`emphasis`, `size`, `severity`).
 - Every piece of visible text is a prop, never hard coded.
 - Anything decorative a team may swap is a slot (`iconStart`, `iconEnd`). Never one variant per icon.
-- Prop names in code must match Figma property names. If one changes, the other changes in the same pull request.
+- Prop names in code must match Figma property names. If one changes, the other changes in the same pull request. `npm run parity` is the gate: it fails when Figma and code differ, or when code changed and Figma was not re-synced with the plugin in `figma-plugin/`. Run `npm run spec` after changing tokens or props.
 - Prefer fewer props. Solve about 99 percent of cases and leave the rest to composition.
 
 ## Tokens
@@ -55,6 +55,6 @@ A person checks: prop names match Figma, `npm run check` passes, keyboard walkth
 - Taking a finished design to reviewed code: `.claude/skills/ship-design/SKILL.md`. Helping someone who is new: `.claude/skills/onboard/SKILL.md`.
 - Do not know what exists: `docs/ai/catalog.md`, or call `list_skills`. Where documentation lives and why: ADR 0004.
 - Product context before designing for a product: `docs/products/`. Information that lives in Confluence, Notion or Figma: `docs/ai/external-sources.md`.
-- If the `design-system` MCP server is connected, use its tools instead of guessing: `find_token`, `check_contrast`, `get_decision`, `list_knowledge`, `list_components`, `list_products`, `get_product`, `list_sources`, `run_checks`.
+- If the `design-system` MCP server is connected, use its tools instead of guessing: `find_token`, `check_contrast`, `get_decision`, `list_knowledge`, `list_components`, `get_component`, `list_products`, `get_product`, `list_sources`, `run_checks`.
 
 If you learn something that changes a rule, propose the edit and add it to the Decision log. A person approves it.

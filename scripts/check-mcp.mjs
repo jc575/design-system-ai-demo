@@ -61,6 +61,10 @@ if (isDS) {
   expect(JSON.parse(r.text).light.passesText === false, 'grey on grey must fail');
   r = await call('get_decision', { query: 'ADR-004' });
   expect(r.text.includes('Property first'), 'get_decision ADR-004 did not return the naming decision');
+  r = await call('get_component', { name: 'Button' });
+  expect(!r.error && r.text.includes('"nodeId"') && r.text.includes('destructive'), 'get_component should return Button with its Figma node and props');
+  r = await call('get_component', { name: 'zzz' });
+  expect(r.error, 'get_component must refuse an unknown component');
   r = await call('list_components');
   expect(JSON.parse(r.text).some((x) => x.component === 'Button' && x.hasStories), 'list_components missed Button');
 }
