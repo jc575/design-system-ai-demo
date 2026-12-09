@@ -91,11 +91,11 @@
       "stateCovers": {},
       "deviations": {
         "size": {
-          "reason": "Size is set by resizing the instance to an icon/size variable. Variants would multiply 27 icons by 4 sizes by 5 tones.",
+          "reason": "Size is set by resizing the instance to an icon/size variable. Variants would multiply 28 icons by 4 sizes by 5 tones.",
           "review": "2027-06"
         },
         "tone": {
-          "reason": "Tone is set by binding the icon fill to a color/icon variable. Variants would multiply 27 icons by 5 tones.",
+          "reason": "Tone is set by binding the icon fill to a color/icon variable. Variants would multiply 28 icons by 5 tones.",
           "review": "2027-06"
         }
       }

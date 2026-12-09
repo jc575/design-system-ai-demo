@@ -4,10 +4,10 @@ import '../Button/Button.css'; // defines .ds-visually-hidden, shared by every c
 import { Icon } from '../Icon/Icon';
 import type { IconName } from '../Icon/paths';
 
-export type AlertTone = 'info' | 'warning' | 'danger';
+export type AlertTone = 'info' | 'success' | 'warning' | 'danger';
 
 export interface AlertProps {
-  /** Three tones, so this is a variant. Each has its own icon shape and its own word, so colour is never the only signal. Use danger only for something that stopped the person or lost their work. */
+  /** Four tones, so this is a variant. Each has its own icon shape and its own word, so colour is never the only signal. Use danger only for something that stopped the person or lost their work. */
   tone?: AlertTone;
   /** Short heading in plain words. Required. Say what happened, not who did it. */
   title: string;
@@ -21,8 +21,8 @@ export interface AlertProps {
   onDismiss?: () => void;
 }
 
-const ICONS: Record<AlertTone, IconName> = { info: 'info', warning: 'triangle-alert', danger: 'octagon-alert' };
-const WORDS: Record<AlertTone, string> = { info: 'Information', warning: 'Warning', danger: 'Error' };
+const ICONS: Record<AlertTone, IconName> = { info: 'info', success: 'circle-check', warning: 'triangle-alert', danger: 'octagon-alert' };
+const WORDS: Record<AlertTone, string> = { info: 'Information', success: 'Success', warning: 'Warning', danger: 'Error' };
 
 /** A message that stays on the page, next to the thing it is about. For a message that appears and fades, use Toast. */
 export const Alert = ({ tone = 'info', title, children, action, dismissible = false, onDismiss }: AlertProps) => (

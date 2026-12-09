@@ -14,6 +14,7 @@
   border: var(--border-width-default) solid var(--alert-border); border-radius: var(--alert-radius);
   font: var(--type-body-md);
 }
+.ds-alert[data-tone='success'] { --alert-bg: var(--color-bg-success-subtle); --alert-fg: var(--color-text-success); --alert-border: var(--color-border-success-subtle); }
 .ds-alert[data-tone='warning'] { --alert-bg: var(--color-bg-severity-medium); --alert-fg: var(--color-text-severity-medium); --alert-border: var(--color-border-severity-medium); }
 .ds-alert[data-tone='danger']  { --alert-bg: var(--color-bg-severity-critical); --alert-fg: var(--color-text-severity-critical); --alert-border: var(--color-border-severity-critical); }
 .ds-alert__icon { display: inline-flex; flex: none; padding-top: var(--alert-icon-nudge); }
