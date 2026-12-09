@@ -65,6 +65,18 @@
         }
       }
     },
+    "Drawer": {
+      "figmaName": "Drawer",
+      "nodeId": "48:155",
+      "page": "\u21aa Drawer",
+      "stateCovers": {},
+      "deviations": {
+        "open": {
+          "reason": "Open or closed is behavior. Figma always shows the open drawer.",
+          "review": "2027-06"
+        }
+      }
+    },
     "FormErrorSummary": {
       "figmaName": "FormErrorSummary",
       "nodeId": "3:98",

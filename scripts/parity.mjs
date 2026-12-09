@@ -2,13 +2,18 @@
 // with figma/design-system.json (generated from the code). Same comparison code as the plugin.
 // Run: npm run parity            fails on any error
 //      npm run parity -- --md    also writes docs/ai/parity-report.md
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { compare, summarize } from '../figma-plugin/src/compare.js';
 
 const spec = JSON.parse(readFileSync('figma/design-system.json', 'utf8'));
 if (!existsSync('figma/snapshot.json')) { console.error('No figma/snapshot.json. In Figma run the plugin: Export snapshot, and save the file here.'); process.exit(1); }
 const snap = JSON.parse(readFileSync('figma/snapshot.json', 'utf8'));
 const findings = compare(spec, snap);
+// A component that exists in code but has no entry in figma/components.map.json never reaches the spec, so the comparison cannot see it.
+const mapped = new Set(spec.components.map((c) => c.name));
+for (const d of readdirSync('src/components', { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)) {
+  if (!mapped.has(d)) findings.push({ level: 'error', area: 'components', name: d, message: 'Exists in code but is not in figma/components.map.json, so it has no Figma component yet. Build it in the Library, then add its node id to the map.' });
+}
 const s = summarize(findings);
 const show = (lvl) => findings.filter((f) => f.level === lvl).forEach((f) => console.log(`${lvl.toUpperCase().padEnd(5)} ${f.area}: ${f.name}. ${f.message}`));
 show('error'); show('warn'); show('info');

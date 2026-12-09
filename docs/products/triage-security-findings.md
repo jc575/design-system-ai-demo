@@ -31,4 +31,4 @@ In: the flow and the components it forces, in the order listed in `docs/ai/scope
 - Everything outside the repo: `docs/ai/external-sources.md`.
 
 ## Handoff notes
-Nothing outside this repo is needed to continue. The next components to build are drawer or side panel, then toast and inline alert (see `docs/ai/scope.md`). Use the `new-component` skill.
+Nothing outside this repo is needed to continue. The Drawer is built (modal, see ADR-015). The next components to build are toast and inline alert, then tabs, loading skeleton, tooltip and form field wrapper (see `docs/ai/scope.md`). Use the `new-component` skill.
