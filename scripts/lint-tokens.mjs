@@ -17,6 +17,7 @@ const REF_NAME = new RegExp(
       'space-(0|1|2|3|4|5|6|8|10|12|16)',
       'radius-(\\d+|full)',
       'stroke-\\d+',
+      'scrim-\\d+',
       'font-family-(sans|mono)',
       'font-size-\\d+',
       'font-weight-(regular|medium|semibold|bold)',

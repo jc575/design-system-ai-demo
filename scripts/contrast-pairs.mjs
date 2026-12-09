@@ -32,6 +32,7 @@ export const PAIRS = P;
 export const EXEMPT = {
   '--color-text-disabled': 'WCAG 1.4.3 exempts disabled controls',
   '--color-icon-disabled': 'WCAG 1.4.11 exempts disabled controls',
+  '--color-bg-scrim': 'Dims the page behind a modal. Nothing is read on it',
   '--color-bg-disabled': 'Only appears behind disabled text, which is exempt',
   '--color-border-subtle': 'Decorative divider. Does not identify a control',
   '--color-border-severity-critical': 'Decorative edge on a badge that already has text and an icon',

@@ -1196,6 +1196,24 @@
           "scopes": []
         },
         {
+          "name": "scrim/50",
+          "cssName": "--ref-scrim-50",
+          "type": "COLOR",
+          "value": "#080a0d80",
+          "figmaType": "COLOR",
+          "figmaValue": "#080a0d80",
+          "scopes": []
+        },
+        {
+          "name": "scrim/70",
+          "cssName": "--ref-scrim-70",
+          "type": "COLOR",
+          "value": "#080a0db3",
+          "figmaType": "COLOR",
+          "figmaValue": "#080a0db3",
+          "scopes": []
+        },
+        {
           "name": "shadow/deep/1",
           "cssName": "--ref-shadow-deep-1",
           "type": "STRING",
@@ -2163,6 +2181,26 @@
             "value": "#292c30",
             "aliasOf": "slate/900",
             "figmaValue": "#292c30"
+          }
+        },
+        {
+          "name": "color/bg/scrim",
+          "cssName": "--color-bg-scrim",
+          "type": "COLOR",
+          "figmaType": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "light": {
+            "value": "#080a0d80",
+            "aliasOf": "scrim/50",
+            "figmaValue": "#080a0d80"
+          },
+          "dark": {
+            "value": "#080a0db3",
+            "aliasOf": "scrim/70",
+            "figmaValue": "#080a0db3"
           }
         },
         {

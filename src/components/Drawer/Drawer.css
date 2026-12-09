@@ -4,7 +4,7 @@
   --drawer-border: var(--color-border-subtle);
   --drawer-radius: var(--radius-surface);
   --drawer-shadow: var(--elevation-modal);
-  --drawer-backdrop: var(--color-bg-overlay);
+  --drawer-backdrop: var(--color-bg-scrim);
   --drawer-focus: var(--color-border-focus);
   --drawer-pad: var(--space-lg);
   --drawer-gap: var(--space-md);

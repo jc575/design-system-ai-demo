@@ -1,6 +1,6 @@
 {
  "pluginVersion": "0.1.0",
- "syncedHash": "70dc8614fb41",
+ "syncedHash": "a86d186a09a6",
  "collections": {
   "Primitives": {
    "modes": [
@@ -205,7 +205,9 @@
     "yellow/700": "1cnbqw5",
     "yellow/800": "qu4k7y",
     "yellow/900": "5c9ht0",
-    "yellow/950": "1yt80qk"
+    "yellow/950": "1yt80qk",
+    "scrim/50": "db533w",
+    "scrim/70": "17jvu25"
    }
   },
   "Semantic": {
@@ -301,7 +303,8 @@
     "type/label/md": "1l9dxgq",
     "type/label/sm": "a75hqg",
     "color/bg/neutral": "ednsxm",
-    "color/text/on/neutral": "hhvpg1"
+    "color/text/on/neutral": "hhvpg1",
+    "color/bg/scrim": "17h39rb"
    }
   }
  },
