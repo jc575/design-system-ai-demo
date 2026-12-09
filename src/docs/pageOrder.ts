@@ -31,7 +31,7 @@ export const STORY_ORDER: Order = [
   'Patterns',
   ['Form footer', 'Destructive confirmation', 'Empty state', 'Data grids', 'Date entry', 'Review findings workflow'],
   'Kits',
-  ['Website kit'],
+  ['Overview'],
   'Process',
   ['Process log'],
 ];

@@ -1,12 +1,12 @@
 import { Meta, Canvas } from '@storybook/blocks';
-import { Doc, Callout, Steps, PageNav } from '../../docs/blocks';
+import { Doc, Callout, Steps } from '../../docs/blocks';
 import * as Stories from './WebsiteKit.stories';
 
 <Meta of={Stories} />
 
 # Website kit
 
-Marketing pages for one kind of product: a company site with a home page, pricing and a contact form. It uses the same tokens and components as the product system, so a site and the app feel like one company.
+Marketing pages for one kind of product: a company site with a home page, pricing and a contact form. It reads the same primitives and core tokens as the product system, then adds its own small semantic layer (see Kit tokens). The site and the app look related, not identical.
 
 **Job it does:** let a team assemble a credible, accessible marketing page in an afternoon.
 **Not for:** logged in product screens (use Patterns) or long editorial content.
@@ -49,10 +49,9 @@ Marketing pages for one kind of product: a company site with a home page, pricin
 
 - No mobile menu yet. Below about 600px the links wrap under the brand. A disclosure menu is the next pattern.
 - No image, logo wall, testimonial or blog list parts.
-- Sample copy is invented. Real copy needs content design review.
+- The copy belongs to Northwind, the fictional company used across the whole demo. Real copy needs content design review.
 
 <Callout title="Honest status">
 First version, built for the demo. It has been checked in Light and Dark with automated accessibility tests, not by a screen reader user and not on real devices.
 </Callout>
 
-<PageNav title="Kits/Website kit" />

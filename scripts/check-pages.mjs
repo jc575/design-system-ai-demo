@@ -19,7 +19,7 @@ if (JSON.stringify(inline) !== JSON.stringify(STORY_ORDER)) { console.error('Pag
 const errors = [];
 const found = new Map();
 const storyTitle = (dir) => { const f = readdirSync(dir).find((x) => x.endsWith('.stories.tsx')); return f ? readFileSync(join(dir, f), 'utf8').match(/title:\s*'([^']+)'/)?.[1] : null; };
-for (const f of walk('src').filter((x) => x.endsWith('.mdx'))) {
+for (const f of walk('src').filter((x) => x.endsWith('.mdx') && !x.startsWith('src/kits'))) { // kits have their own Storybook and order
   const s = readFileSync(f, 'utf8');
   const title = s.match(/<Meta title="([^"]+)"/)?.[1] ?? storyTitle(dirname(f));
   if (!title) { errors.push(`${f}: cannot find its title`); continue; }

@@ -66,7 +66,7 @@ const preview: Preview = {
           'Patterns',
           ['Form footer', 'Destructive confirmation', 'Empty state', 'Data grids', 'Date entry', 'Review findings workflow'],
           'Kits',
-          ['Website kit'],
+          ['Overview'],
           'Process',
           ['Process log'],
         ],

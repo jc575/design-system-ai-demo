@@ -4,7 +4,7 @@ import { within, expect, userEvent } from '@storybook/test';
 import { SiteNav, Hero, FeatureGrid, PricingTable, ContactForm, SiteFooter, WebsitePage, KIT_NAV, KIT_FEATURES, KIT_PLANS, KIT_FOOTER } from './WebsiteKit';
 
 const meta: Meta = {
-  title: 'Kits/Website kit',
+  title: 'Website kit',
   parameters: { layout: 'fullscreen' },
 };
 export default meta;

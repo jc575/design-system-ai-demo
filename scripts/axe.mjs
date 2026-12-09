@@ -6,8 +6,9 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 
-const PORT = 6106;
-const server = spawn('python3', ['-m', 'http.server', String(PORT), '-d', 'storybook-static'], { stdio: 'ignore' });
+const DIR = process.argv[2] || 'storybook-static';
+const PORT = DIR === 'storybook-static' ? 6106 : 6107;
+const server = spawn('python3', ['-m', 'http.server', String(PORT), '-d', DIR], { stdio: 'ignore' });
 await new Promise((r) => setTimeout(r, 1200));
 const base = `http://127.0.0.1:${PORT}`;
 const index = await (await fetch(`${base}/index.json`)).json();
@@ -70,8 +71,8 @@ for (const d of docs) {
 }
 await browser.close();
 server.kill();
-writeFileSync('axe-report.json', JSON.stringify(report, null, 2));
+writeFileSync(DIR === 'storybook-static' ? 'axe-report.json' : 'axe-report-kit.json', JSON.stringify(report, null, 2));
 const bad = report.filter((r) => r.violations.length);
-console.log(`Scanned ${stories.length} stories x 2 themes + ${docRuns} docs pages (whole docs content). Violations: ${violations}`);
+console.log(`[${DIR}] Scanned ${stories.length} stories x 2 themes + ${docRuns} docs pages (whole docs content). Violations: ${violations}`);
 for (const r of bad) console.log(r.theme, r.story, JSON.stringify(r.violations));
 process.exit(violations ? 1 : 0);

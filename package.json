@@ -6,9 +6,9 @@
   "description": "A rules-driven design system prototype: token methodology, foundations, three components, Storybook docs.",
   "scripts": {
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build -o storybook-static",
+    "build-storybook": "storybook build -o storybook-static && npm run build-storybook:website",
     "contrast": "node scripts/contrast.mjs",
-    "axe": "node scripts/axe.mjs",
+    "axe": "node scripts/axe.mjs && node scripts/axe.mjs storybook-static/kits/website",
     "generate:ramps": "node scripts/generate-ramps.mjs",
     "lint:tokens": "node scripts/lint-tokens.mjs",
     "check": "npm run lint:tokens && npm run check:pages && npm run check:ai-docs && npm run check:catalog && npm run check:figma-export && npm run check:spec && npm run parity && npm run check:mcp && npm run contrast && npm run build-storybook && npm run axe",
@@ -31,7 +31,9 @@
     "spec": "node scripts/build-spec.mjs",
     "check:spec": "node scripts/build-spec.mjs --check",
     "build:plugin": "node scripts/build-plugin.mjs",
-    "parity": "node scripts/parity.mjs"
+    "parity": "node scripts/parity.mjs",
+    "build-storybook:website": "storybook build -c .storybook-website -o storybook-static/kits/website",
+    "storybook:website": "storybook dev -c .storybook-website -p 6007"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",

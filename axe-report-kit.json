@@ -1,0 +1,92 @@
+[
+  {
+    "story": "website-kit--navigation",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "story": "website-kit--hero-section",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "story": "website-kit--features",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "story": "website-kit--pricing",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "story": "website-kit--footer",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "story": "website-kit--contact-form-errors",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "story": "website-kit--contact-form-success",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "story": "website-kit--full-page",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "story": "website-kit--navigation",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "story": "website-kit--hero-section",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "story": "website-kit--features",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "story": "website-kit--pricing",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "story": "website-kit--footer",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "story": "website-kit--contact-form-errors",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "story": "website-kit--contact-form-success",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "story": "website-kit--full-page",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "story": "website-kit--docs (docs blocks)",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "story": "website-kit-kit-tokens--docs (docs blocks)",
+    "theme": "light",
+    "violations": []
+  }
+]

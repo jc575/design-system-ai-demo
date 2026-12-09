@@ -24,7 +24,7 @@ Change flows down. A product can use a kit, but a kit never imports from a produ
 ## The kits that exist
 
 - **Enterprise workflow kit:** the Patterns section. Data grids, Date entry and the Review findings workflow. Uses only core parts.
-- **Website kit:** the Kits section. Navigation, hero, feature grid, pricing, contact form, footer and a full page, for a marketing site. Uses only core parts and tokens. It has its own Figma page.
+- **Website kit:** its own Storybook at `/kits/website/` (run `npm run storybook:website` locally), with its own semantic token layer in `src/kits/website/tokens.css`. Navigation, hero, feature grid, pricing, contact form, footer and a full page, for a marketing site. Uses only core parts and primitives. It has its own Figma page. The base Storybook links to it from Kits.
 
 Both are small on purpose.
 
