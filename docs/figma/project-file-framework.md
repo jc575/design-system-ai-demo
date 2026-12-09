@@ -23,8 +23,9 @@ The template pages use plain frames bound to the variables, because a file canno
 
 ## Page rules inside each file
 
-- Sections are divided by `---` pages. Sub pages start with an arrow.
-- One Cover page per file. It is the thumbnail. There is no separate Welcome page.
+- Same structure in all three files. A section page is ALL CAPS with an emoji in front (`🎨 FOUNDATIONS`) and holds one Section header frame that lists its pages. Child pages start with an arrow (`↪ Color`). Sections are divided by `---` pages.
+- Every file starts with `📖 WELCOME` and `↪ Cover`. The Section header on WELCOME introduces the file. The Cover is the thumbnail: right click the cover frame and choose Set as thumbnail.
+- Template section order is the original one: Welcome, Brief, Completed, Ready for review, Discovery, Ideation, Designs, Research, Local components, Archived.
 
 ## Page order and naming
 
