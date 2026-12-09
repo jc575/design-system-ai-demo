@@ -7,7 +7,7 @@ figma.showUI(__html__, { width: 460, height: 560, themeColors: true });
 figma.ui.onmessage = async (msg) => {
   try {
     if (msg.type === 'snapshot') {
-      const snap = await takeSnapshot();
+      const snap = await takeSnapshot({ compact: true });
       figma.ui.postMessage({ type: 'snapshot', snapshot: snap });
     }
     if (msg.type === 'audit') {
@@ -18,7 +18,7 @@ figma.ui.onmessage = async (msg) => {
     if (msg.type === 'sync') {
       const result = await syncFromCode(msg.spec, { dryRun: !msg.apply });
       if (msg.apply) {
-        figma.root.setPluginData('dsSyncedHash', msg.spec.hash);
+        figma.root.setSharedPluginData('ds.parity', 'syncedHash', msg.spec.hash);
         await logSync(msg.spec, result);
       }
       figma.ui.postMessage({ type: 'sync', result, applied: !!msg.apply });

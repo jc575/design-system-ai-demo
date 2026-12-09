@@ -2,6 +2,7 @@
 // Written to also run through the Figma MCP "use_figma" tool, which is how it is tested without a person clicking.
 // Rules: never deletes anything. Sync only creates and updates variables. Styles and components are reported, never rewritten.
 
+import { hash, canon } from './compare.js';
 const hex = ({ r, g, b, a = 1 }) => '#' + [r, g, b].map((x) => Math.round(x * 255).toString(16).padStart(2, '0')).join('') + (a < 1 ? Math.round(a * 255).toString(16).padStart(2, '0') : '');
 const unhex = (h) => { const m = h.replace('#', ''); return { r: parseInt(m.slice(0, 2), 16) / 255, g: parseInt(m.slice(2, 4), 16) / 255, b: parseInt(m.slice(4, 6), 16) / 255, a: m.length === 8 ? parseInt(m.slice(6, 8), 16) / 255 : 1 }; };
 const round = (n) => Math.round(n * 1000) / 1000;
@@ -10,7 +11,7 @@ async function loadPages() {
   try { await figma.loadAllPagesAsync(); } catch (e) { /* the use_figma tool does not support this; pages are visited one by one below */ }
 }
 
-export async function takeSnapshot({ syncedHash } = {}) {
+export async function takeSnapshot({ syncedHash, compact = false } = {}) {
   const cols = await figma.variables.getLocalVariableCollectionsAsync();
   const all = await figma.variables.getLocalVariablesAsync();
   const byId = Object.fromEntries(all.map((v) => [v.id, v]));
@@ -33,7 +34,11 @@ export async function takeSnapshot({ syncedHash } = {}) {
       }
       vars[v.name] = rec;
     }
-    collections[c.name] = { modes: c.modes.map((m) => m.name), vars };
+    if (compact) {
+      const digests = {};
+      for (const [name, r] of Object.entries(vars)) digests[name] = hash(canon({ name, type: r.t, scopes: r.s ?? [], syntax: r.cs ?? '', modes: c.modes.map((m) => (r.a[m.name] ? { alias: r.a[m.name] } : { value: r.v[m.name] })) }));
+      collections[c.name] = { modes: c.modes.map((m) => m.name), digests };
+    } else collections[c.name] = { modes: c.modes.map((m) => m.name), vars };
   }
   const components = {};
   const visit = (page) => {
@@ -53,7 +58,7 @@ export async function takeSnapshot({ syncedHash } = {}) {
   for (const p of figma.root.children) { if (!components) break; try { await figma.setCurrentPageAsync(p); } catch (e) { /* already loaded */ } visit(p); }
   return {
     pluginVersion: '0.1.0',
-    syncedHash: syncedHash ?? figma.root.getPluginData?.('dsSyncedHash') ?? null,
+    syncedHash: syncedHash ?? (figma.root.getSharedPluginData('ds.parity', 'syncedHash') || null),
     collections,
     textStyles: figma.getLocalTextStyles().map((s) => s.name),
     effectStyles: figma.getLocalEffectStyles().map((s) => s.name),

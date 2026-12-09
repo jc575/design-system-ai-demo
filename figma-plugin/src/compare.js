@@ -6,6 +6,15 @@ const norm = (v) => (typeof v === 'string' ? v.toLowerCase() : v);
 const same = (a, b) => (typeof a === 'number' && typeof b === 'number' ? Math.abs(a - b) < 0.01 : norm(a) === norm(b));
 const sameList = (a = [], b = []) => a.length === b.length && [...a].sort().every((x, i) => x === [...b].sort()[i]);
 
+/** A short fingerprint of one variable: name, type, scopes, code syntax and each mode's alias or value.
+ *  Figma side and code side build the same string, so a big file can be checked with a few KB instead of a full dump. */
+export const hash = (str) => { let h = 5381; for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) >>> 0; return h.toString(36); };
+const num = (n) => String(+Number(n).toFixed(3));
+export const canon = ({ name, type, scopes, syntax, modes }) =>
+  [name, type, [...scopes].sort().join('+'), syntax, modes.map((m) => (m.alias ? 'a:' + m.alias : 'v:' + (type === 'STRING' ? '' : type === 'FLOAT' ? num(m.value) : String(m.value).toLowerCase()))).join(',')].join('|');
+export const expectedDigest = (col, v) =>
+  hash(canon({ name: v.name, type: v.figmaType, scopes: v.scopes, syntax: `var(${v.cssName})`, modes: col.modes.map((m) => { const w = col.modes.length === 1 ? v : v[m.toLowerCase()]; return { alias: w.aliasOf ?? null, value: w.figmaValue }; }) }));
+
 export function compare(spec, snap) {
   const out = [];
   const add = (level, area, name, message) => out.push({ level, area, name, message });
@@ -19,6 +28,16 @@ export function compare(spec, snap) {
     const sc = snap.collections?.[col.name];
     if (!sc) { add('error', 'variables', col.name, `The collection "${col.name}" is missing in Figma.`); continue; }
     if (!sameList(sc.modes, col.modes)) add('error', 'variables', col.name, `Modes differ. Code: ${col.modes.join(', ')}. Figma: ${sc.modes.join(', ')}.`);
+    if (sc.digests) {
+      for (const v of col.variables) {
+        const got = sc.digests[v.name];
+        if (!got) add('error', 'variables', v.name, `Missing in Figma (${col.name}).`);
+        else if (got !== expectedDigest(col, v)) add('error', 'variables', v.name, `Differs from code in type, scopes, code syntax, alias or value (${col.name}). Run the plugin audit for the detail.`);
+      }
+      const names = new Set(col.variables.map((v) => v.name));
+      for (const n of Object.keys(sc.digests)) if (!names.has(n)) add('warn', 'variables', n, `In Figma ("${col.name}") but not in code.`);
+      continue;
+    }
     for (const v of col.variables) {
       const f = sc.vars[v.name];
       if (!f) { add('error', 'variables', v.name, `Missing in Figma (${col.name}).`); continue; }

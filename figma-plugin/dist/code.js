@@ -1,5 +1,107 @@
 "use strict";
 (() => {
+  // figma-plugin/src/compare.js
+  var norm = (v) => typeof v === "string" ? v.toLowerCase() : v;
+  var same = (a, b) => typeof a === "number" && typeof b === "number" ? Math.abs(a - b) < 0.01 : norm(a) === norm(b);
+  var sameList = (a = [], b = []) => a.length === b.length && [...a].sort().every((x, i) => x === [...b].sort()[i]);
+  var hash = (str) => {
+    let h = 5381;
+    for (let i = 0; i < str.length; i++) h = (h << 5) + h + str.charCodeAt(i) >>> 0;
+    return h.toString(36);
+  };
+  var num = (n) => String(+Number(n).toFixed(3));
+  var canon = ({ name, type, scopes, syntax, modes }) => [name, type, [...scopes].sort().join("+"), syntax, modes.map((m) => m.alias ? "a:" + m.alias : "v:" + (type === "STRING" ? "" : type === "FLOAT" ? num(m.value) : String(m.value).toLowerCase())).join(",")].join("|");
+  var expectedDigest = (col, v) => hash(canon({ name: v.name, type: v.figmaType, scopes: v.scopes, syntax: `var(${v.cssName})`, modes: col.modes.map((m) => {
+    var _a;
+    const w = col.modes.length === 1 ? v : v[m.toLowerCase()];
+    return { alias: (_a = w.aliasOf) != null ? _a : null, value: w.figmaValue };
+  }) }));
+  function compare(spec, snap) {
+    var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s, _t;
+    const out = [];
+    const add = (level, area, name, message) => out.push({ level, area, name, message });
+    if (!snap.syncedHash) add("error", "version", "snapshot", "The snapshot does not say which code version it was synced to. Run Sync from code, then export a new snapshot.");
+    else if (snap.syncedHash !== spec.hash) add("error", "version", "snapshot", `Figma was last synced to code ${snap.syncedHash}, but the code is now ${spec.hash}. Run the plugin: Sync from code, then Export snapshot.`);
+    for (const col of spec.collections) {
+      const sc = (_a = snap.collections) == null ? void 0 : _a[col.name];
+      if (!sc) {
+        add("error", "variables", col.name, `The collection "${col.name}" is missing in Figma.`);
+        continue;
+      }
+      if (!sameList(sc.modes, col.modes)) add("error", "variables", col.name, `Modes differ. Code: ${col.modes.join(", ")}. Figma: ${sc.modes.join(", ")}.`);
+      if (sc.digests) {
+        for (const v of col.variables) {
+          const got = sc.digests[v.name];
+          if (!got) add("error", "variables", v.name, `Missing in Figma (${col.name}).`);
+          else if (got !== expectedDigest(col, v)) add("error", "variables", v.name, `Differs from code in type, scopes, code syntax, alias or value (${col.name}). Run the plugin audit for the detail.`);
+        }
+        const names2 = new Set(col.variables.map((v) => v.name));
+        for (const n of Object.keys(sc.digests)) if (!names2.has(n)) add("warn", "variables", n, `In Figma ("${col.name}") but not in code.`);
+        continue;
+      }
+      for (const v of col.variables) {
+        const f = sc.vars[v.name];
+        if (!f) {
+          add("error", "variables", v.name, `Missing in Figma (${col.name}).`);
+          continue;
+        }
+        if (f.t !== v.figmaType) {
+          add("error", "variables", v.name, `Type differs. Code expects ${v.figmaType}, Figma has ${f.t}.`);
+          continue;
+        }
+        if (!sameList(f.s, v.scopes)) add("warn", "variables", v.name, `Scopes differ. Code: [${v.scopes}]. Figma: [${f.s}].`);
+        if (!f.cs || f.cs !== `var(${v.cssName})`) add("warn", "variables", v.name, `Code syntax should be var(${v.cssName}). Figma has "${(_b = f.cs) != null ? _b : ""}".`);
+        if (v.figmaType === "STRING") continue;
+        for (const mode of col.modes) {
+          const key = col.modes.length === 1 ? "value" : mode.toLowerCase();
+          const want = col.modes.length === 1 ? v : v[key];
+          const aliasWant = (_c = want.aliasOf) != null ? _c : null;
+          const aliasHave = (_e = (_d = f.a) == null ? void 0 : _d[mode]) != null ? _e : null;
+          if (aliasWant && aliasHave !== aliasWant) add("error", "variables", v.name, `${mode}: should point at ${aliasWant}, Figma points at ${aliasHave != null ? aliasHave : "a raw value"}.`);
+          const wantVal = col.modes.length === 1 ? v.figmaValue : want.figmaValue;
+          if (!aliasWant && !same((_f = f.v) == null ? void 0 : _f[mode], wantVal)) add("error", "variables", v.name, `${mode}: code ${wantVal}, Figma ${(_g = f.v) == null ? void 0 : _g[mode]}.`);
+          if (aliasWant && aliasHave === aliasWant && wantVal !== void 0 && !same((_h = f.v) == null ? void 0 : _h[mode], wantVal)) add("error", "variables", v.name, `${mode}: resolves to ${(_i = f.v) == null ? void 0 : _i[mode]} in Figma but ${wantVal} in code.`);
+        }
+      }
+      const names = new Set(col.variables.map((v) => v.name));
+      for (const n of Object.keys(sc.vars)) if (!names.has(n)) add("warn", "variables", n, `In Figma ("${col.name}") but not in code. Add it to the tokens, or remove it from Figma.`);
+    }
+    for (const n of spec.textStyles) if (!((_j = snap.textStyles) == null ? void 0 : _j.includes(n))) add("error", "styles", n, "Text style missing in Figma.");
+    for (const n of spec.effectStyles) if (!((_k = snap.effectStyles) == null ? void 0 : _k.includes(n))) add("error", "styles", n, "Effect style missing in Figma.");
+    for (const c of spec.components) {
+      const f = (_l = snap.components) == null ? void 0 : _l[c.figma.name];
+      if (!f) {
+        add("error", "components", c.name, `No component set named "${c.figma.name}" in Figma.`);
+        continue;
+      }
+      if (f.id !== c.figma.nodeId) add("warn", "components", c.name, `Figma node is ${f.id}, but the map says ${c.figma.nodeId}. Update figma/components.map.json.`);
+      for (const [prop, opts] of Object.entries(c.props.variants)) {
+        const fp = (_m = f.variants) == null ? void 0 : _m[prop];
+        if (!fp) {
+          if (c.figma.deviations[prop]) add("info", "components", `${c.name}.${prop}`, `Accepted difference: ${c.figma.deviations[prop].reason}`);
+          else add("error", "components", `${c.name}.${prop}`, `Code has the prop "${prop}" (${opts.join(" | ")}) but Figma has no property with that name.`);
+          continue;
+        }
+        if (!sameList(fp, opts)) add("error", "components", `${c.name}.${prop}`, `Options differ. Code: ${opts.join(", ")}. Figma: ${fp.join(", ")}.`);
+      }
+      for (const b of c.props.booleans) {
+        const covered = c.figma.stateCovers[b];
+        if (covered) {
+          if (!((_o = (_n = f.variants) == null ? void 0 : _n.state) != null ? _o : []).includes(covered)) add("error", "components", `${c.name}.${b}`, `Code prop "${b}" should appear as state=${covered} in Figma. It does not.`);
+        } else if (((_p = f.variants) == null ? void 0 : _p[b]) || ((_q = f.bools) == null ? void 0 : _q.includes(b))) {
+        } else if (c.figma.deviations[b]) add("info", "components", `${c.name}.${b}`, `Accepted difference: ${c.figma.deviations[b].reason}`);
+        else add("error", "components", `${c.name}.${b}`, `Code has the boolean "${b}". Figma has no matching property or state.`);
+      }
+      for (const p of Object.keys((_r = f.variants) != null ? _r : {})) if (!c.props.variants[p] && !c.props.booleans.includes(p) && !((_s = c.props.named) != null ? _s : []).includes(p) && !((_t = spec.figmaOnlyProps) != null ? _t : ["state"]).includes(p)) add("warn", "components", `${c.name}.${p}`, `Figma has the property "${p}" but code does not. Rename it to match code, or add the prop.`);
+    }
+    return out;
+  }
+  var summarize = (findings) => ({
+    error: findings.filter((f) => f.level === "error").length,
+    warn: findings.filter((f) => f.level === "warn").length,
+    info: findings.filter((f) => f.level === "info").length
+  });
+
   // figma-plugin/src/figma.js
   var hex = ({ r, g, b, a = 1 }) => "#" + [r, g, b].map((x) => Math.round(x * 255).toString(16).padStart(2, "0")).join("") + (a < 1 ? Math.round(a * 255).toString(16).padStart(2, "0") : "");
   var unhex = (h) => {
@@ -13,8 +115,8 @@
     } catch (e) {
     }
   }
-  async function takeSnapshot({ syncedHash } = {}) {
-    var _a, _b, _c, _d, _e, _f, _g;
+  async function takeSnapshot({ syncedHash, compact = false } = {}) {
+    var _a, _b, _c, _d, _e, _f;
     const cols = await figma.variables.getLocalVariableCollectionsAsync();
     const all = await figma.variables.getLocalVariablesAsync();
     const byId = Object.fromEntries(all.map((v) => [v.id, v]));
@@ -41,7 +143,11 @@
         }
         vars[v.name] = rec;
       }
-      collections[c.name] = { modes: c.modes.map((m) => m.name), vars };
+      if (compact) {
+        const digests = {};
+        for (const [name, r] of Object.entries(vars)) digests[name] = hash(canon({ name, type: r.t, scopes: (_e = r.s) != null ? _e : [], syntax: (_f = r.cs) != null ? _f : "", modes: c.modes.map((m) => r.a[m.name] ? { alias: r.a[m.name] } : { value: r.v[m.name] }) }));
+        collections[c.name] = { modes: c.modes.map((m) => m.name), digests };
+      } else collections[c.name] = { modes: c.modes.map((m) => m.name), vars };
     }
     const components = {};
     const visit = (page) => {
@@ -68,7 +174,7 @@
     }
     return {
       pluginVersion: "0.1.0",
-      syncedHash: (_g = syncedHash != null ? syncedHash : (_f = (_e = figma.root).getPluginData) == null ? void 0 : _f.call(_e, "dsSyncedHash")) != null ? _g : null,
+      syncedHash: syncedHash != null ? syncedHash : figma.root.getSharedPluginData("ds.parity", "syncedHash") || null,
       collections,
       textStyles: figma.getLocalTextStyles().map((s) => s.name),
       effectStyles: figma.getLocalEffectStyles().map((s) => s.name),
@@ -140,92 +246,12 @@
     return { dryRun, changes, created: changes.filter((c) => c.action === "create").length, updated: changes.filter((c) => c.action === "update").length };
   }
 
-  // figma-plugin/src/compare.js
-  var norm = (v) => typeof v === "string" ? v.toLowerCase() : v;
-  var same = (a, b) => typeof a === "number" && typeof b === "number" ? Math.abs(a - b) < 0.01 : norm(a) === norm(b);
-  var sameList = (a = [], b = []) => a.length === b.length && [...a].sort().every((x, i) => x === [...b].sort()[i]);
-  function compare(spec, snap) {
-    var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s;
-    const out = [];
-    const add = (level, area, name, message) => out.push({ level, area, name, message });
-    if (!snap.syncedHash) add("error", "version", "snapshot", "The snapshot does not say which code version it was synced to. Run Sync from code, then export a new snapshot.");
-    else if (snap.syncedHash !== spec.hash) add("error", "version", "snapshot", `Figma was last synced to code ${snap.syncedHash}, but the code is now ${spec.hash}. Run the plugin: Sync from code, then Export snapshot.`);
-    for (const col of spec.collections) {
-      const sc = (_a = snap.collections) == null ? void 0 : _a[col.name];
-      if (!sc) {
-        add("error", "variables", col.name, `The collection "${col.name}" is missing in Figma.`);
-        continue;
-      }
-      if (!sameList(sc.modes, col.modes)) add("error", "variables", col.name, `Modes differ. Code: ${col.modes.join(", ")}. Figma: ${sc.modes.join(", ")}.`);
-      for (const v of col.variables) {
-        const f = sc.vars[v.name];
-        if (!f) {
-          add("error", "variables", v.name, `Missing in Figma (${col.name}).`);
-          continue;
-        }
-        if (f.t !== v.figmaType) {
-          add("error", "variables", v.name, `Type differs. Code expects ${v.figmaType}, Figma has ${f.t}.`);
-          continue;
-        }
-        if (!sameList(f.s, v.scopes)) add("warn", "variables", v.name, `Scopes differ. Code: [${v.scopes}]. Figma: [${f.s}].`);
-        if (!f.cs || f.cs !== `var(${v.cssName})`) add("warn", "variables", v.name, `Code syntax should be var(${v.cssName}). Figma has "${(_b = f.cs) != null ? _b : ""}".`);
-        if (v.figmaType === "STRING") continue;
-        for (const mode of col.modes) {
-          const key = col.modes.length === 1 ? "value" : mode.toLowerCase();
-          const want = col.modes.length === 1 ? v : v[key];
-          const aliasWant = (_c = want.aliasOf) != null ? _c : null;
-          const aliasHave = (_e = (_d = f.a) == null ? void 0 : _d[mode]) != null ? _e : null;
-          if (aliasWant && aliasHave !== aliasWant) add("error", "variables", v.name, `${mode}: should point at ${aliasWant}, Figma points at ${aliasHave != null ? aliasHave : "a raw value"}.`);
-          const wantVal = col.modes.length === 1 ? v.figmaValue : want.figmaValue;
-          if (!aliasWant && !same((_f = f.v) == null ? void 0 : _f[mode], wantVal)) add("error", "variables", v.name, `${mode}: code ${wantVal}, Figma ${(_g = f.v) == null ? void 0 : _g[mode]}.`);
-          if (aliasWant && aliasHave === aliasWant && wantVal !== void 0 && !same((_h = f.v) == null ? void 0 : _h[mode], wantVal)) add("error", "variables", v.name, `${mode}: resolves to ${(_i = f.v) == null ? void 0 : _i[mode]} in Figma but ${wantVal} in code.`);
-        }
-      }
-      const names = new Set(col.variables.map((v) => v.name));
-      for (const n of Object.keys(sc.vars)) if (!names.has(n)) add("warn", "variables", n, `In Figma ("${col.name}") but not in code. Add it to the tokens, or remove it from Figma.`);
-    }
-    for (const n of spec.textStyles) if (!((_j = snap.textStyles) == null ? void 0 : _j.includes(n))) add("error", "styles", n, "Text style missing in Figma.");
-    for (const n of spec.effectStyles) if (!((_k = snap.effectStyles) == null ? void 0 : _k.includes(n))) add("error", "styles", n, "Effect style missing in Figma.");
-    for (const c of spec.components) {
-      const f = (_l = snap.components) == null ? void 0 : _l[c.figma.name];
-      if (!f) {
-        add("error", "components", c.name, `No component set named "${c.figma.name}" in Figma.`);
-        continue;
-      }
-      if (f.id !== c.figma.nodeId) add("warn", "components", c.name, `Figma node is ${f.id}, but the map says ${c.figma.nodeId}. Update figma/components.map.json.`);
-      for (const [prop, opts] of Object.entries(c.props.variants)) {
-        const fp = (_m = f.variants) == null ? void 0 : _m[prop];
-        if (!fp) {
-          if (c.figma.deviations[prop]) add("info", "components", `${c.name}.${prop}`, `Accepted difference: ${c.figma.deviations[prop].reason}`);
-          else add("error", "components", `${c.name}.${prop}`, `Code has the prop "${prop}" (${opts.join(" | ")}) but Figma has no property with that name.`);
-          continue;
-        }
-        if (!sameList(fp, opts)) add("error", "components", `${c.name}.${prop}`, `Options differ. Code: ${opts.join(", ")}. Figma: ${fp.join(", ")}.`);
-      }
-      for (const b of c.props.booleans) {
-        const covered = c.figma.stateCovers[b];
-        if (covered) {
-          if (!((_o = (_n = f.variants) == null ? void 0 : _n.state) != null ? _o : []).includes(covered)) add("error", "components", `${c.name}.${b}`, `Code prop "${b}" should appear as state=${covered} in Figma. It does not.`);
-        } else if (((_p = f.variants) == null ? void 0 : _p[b]) || ((_q = f.bools) == null ? void 0 : _q.includes(b))) {
-        } else if (c.figma.deviations[b]) add("info", "components", `${c.name}.${b}`, `Accepted difference: ${c.figma.deviations[b].reason}`);
-        else add("error", "components", `${c.name}.${b}`, `Code has the boolean "${b}". Figma has no matching property or state.`);
-      }
-      for (const p of Object.keys((_r = f.variants) != null ? _r : {})) if (!c.props.variants[p] && !((_s = spec.figmaOnlyProps) != null ? _s : ["state"]).includes(p)) add("warn", "components", `${c.name}.${p}`, `Figma has the property "${p}" but code does not. Rename it to match code, or add the prop.`);
-    }
-    return out;
-  }
-  var summarize = (findings) => ({
-    error: findings.filter((f) => f.level === "error").length,
-    warn: findings.filter((f) => f.level === "warn").length,
-    info: findings.filter((f) => f.level === "info").length
-  });
-
   // figma-plugin/src/main.js
   figma.showUI(__html__, { width: 460, height: 560, themeColors: true });
   figma.ui.onmessage = async (msg) => {
     try {
       if (msg.type === "snapshot") {
-        const snap = await takeSnapshot();
+        const snap = await takeSnapshot({ compact: true });
         figma.ui.postMessage({ type: "snapshot", snapshot: snap });
       }
       if (msg.type === "audit") {
@@ -236,7 +262,7 @@
       if (msg.type === "sync") {
         const result = await syncFromCode(msg.spec, { dryRun: !msg.apply });
         if (msg.apply) {
-          figma.root.setPluginData("dsSyncedHash", msg.spec.hash);
+          figma.root.setSharedPluginData("ds.parity", "syncedHash", msg.spec.hash);
           await logSync(msg.spec, result);
         }
         figma.ui.postMessage({ type: "sync", result, applied: !!msg.apply });
