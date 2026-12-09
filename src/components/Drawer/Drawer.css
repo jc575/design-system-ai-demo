@@ -1,0 +1,42 @@
+.ds-drawer {
+  --drawer-bg: var(--color-bg-raised);
+  --drawer-fg: var(--color-text-primary);
+  --drawer-border: var(--color-border-subtle);
+  --drawer-radius: var(--radius-surface);
+  --drawer-shadow: var(--elevation-modal);
+  --drawer-backdrop: var(--color-bg-overlay);
+  --drawer-focus: var(--color-border-focus);
+  --drawer-pad: var(--space-lg);
+  --drawer-gap: var(--space-md);
+  --drawer-width: 28rem;
+  --drawer-close-size: 2.5rem;
+
+  /* Pinned to the right edge, full height. The native dialog centers itself, so the margins and size are reset here. */
+  box-sizing: border-box; margin: 0 0 0 auto; padding: 0;
+  height: 100dvh; max-height: none;
+  width: var(--drawer-width); max-width: 100vw;
+  border: 0; border-left: var(--border-width-default) solid var(--drawer-border);
+  border-radius: var(--drawer-radius) 0 0 var(--drawer-radius);
+  background: var(--drawer-bg); color: var(--drawer-fg); box-shadow: var(--drawer-shadow);
+  font: var(--type-body-md);
+}
+.ds-drawer[data-size='sm'] { --drawer-width: 22rem; }
+.ds-drawer[data-size='lg'] { --drawer-width: 40rem; }
+.ds-drawer[open] { display: flex; flex-direction: column; }
+.ds-drawer::backdrop { background: var(--drawer-backdrop); }
+html:has(.ds-drawer[open]) { overflow: hidden; }
+.ds-drawer__header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--drawer-gap); padding: var(--drawer-pad) var(--drawer-pad) 0; }
+.ds-drawer__title { margin: 0; font: var(--type-heading-md); }
+.ds-drawer__close {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: var(--drawer-close-size); height: var(--drawer-close-size); margin: calc(var(--space-sm) * -1) calc(var(--space-sm) * -1) 0 0;
+  background: transparent; color: var(--color-icon-primary); border: 0; border-radius: var(--radius-control); cursor: pointer;
+}
+.ds-drawer__close:hover { background: var(--color-bg-inset); }
+.ds-drawer__close:focus-visible { outline: var(--focus-ring-width) solid var(--drawer-focus); outline-offset: var(--focus-ring-offset); }
+.ds-drawer__body { flex: 1; padding: var(--drawer-gap) var(--drawer-pad); overflow: auto; }
+.ds-drawer__footer { display: flex; justify-content: flex-end; gap: var(--space-sm); padding: var(--drawer-gap) var(--drawer-pad) var(--drawer-pad); border-top: var(--border-width-default) solid var(--drawer-border); }
+@media (prefers-reduced-motion: no-preference) {
+  .ds-drawer[open] { animation: ds-drawer-in var(--motion-duration-fast) ease-out; }
+}
+@keyframes ds-drawer-in { from { opacity: 0; transform: translateX(1.5rem); } to { opacity: 1; transform: none; } }

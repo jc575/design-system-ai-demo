@@ -258,6 +258,26 @@ To change a decision, add a new entry that supersedes the old one. Do not edit h
 
 ---
 
+## ADR-015: The first Drawer is modal, and the overlay token is not a scrim
+
+**Status:** Proposed. Needs a person to confirm.
+
+**Context:** The triage flow opens one finding beside the list. The Drawer is the first component built through the pilot (`docs/ai/pilot-plan.md`).
+
+**Options considered:** A modal drawer on the native dialog element, like Dialog. A non-modal side panel that leaves the list usable. A full page.
+
+**Decision:** Modal first. A non-modal panel is held until the pilot shows analysts flip between findings often.
+
+**Why:** The browser gives focus trapping, an inert page, Escape and focus return for free, so there is no custom focus code to get wrong. A non-modal panel needs its own rules for focus, Escape and a changing list, and nothing yet shows it is needed.
+
+**Trade-offs:** An analyst cannot click another row until the drawer is closed. This is the main thing the pilot should measure.
+
+**Found while building:** `color/bg/overlay` is white in light mode, so the backdrop behind Dialog and Drawer is invisible there. The token is a surface for popovers, not a scrim. A new `color/bg/scrim` token is the fix. It needs light and dark values, a Figma variable and a parity run, so it waits for a person to approve. Also, no breakpoint tokens exist, so the Drawer fills a phone only through `max-width: 100vw`.
+
+**Revisit when:** The pilot walkthrough is timed, or any component needs a scrim or a breakpoint.
+
+---
+
 ## What we did not decide yet
 
 - Multi-brand theming (a fourth layer or a theme axis separate from light and dark).
