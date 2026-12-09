@@ -49,6 +49,7 @@ A person checks: prop names match Figma, `npm run check` passes, keyboard walkth
 - Figma handoff or a prop rename: `src/docs/FigmaParity.mdx`.
 - Before repeating a kind of work that failed: `src/docs/ProcessLog.mdx`.
 - What to build next: `docs/ai/scope.md`.
+- Before building anything: `docs/ai/ecosystem-map.md` (what exists and how it connects), then `docs/ai/brief-and-qc-gate.md` and `docs/ai/diverge-converge.md`. Touching Figma files: `docs/ai/figma-file-framework.md`.
 - Anything that spans several areas, or "where is X": `docs/ai/source-map.md`.
 - Auditing for drift: `.claude/skills/audit-tokens/SKILL.md`.
 - Writing or updating knowledge files: `.claude/skills/write-knowledge/SKILL.md`.

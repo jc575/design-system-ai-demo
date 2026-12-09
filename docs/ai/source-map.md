@@ -37,6 +37,9 @@ Open this only when a question spans more than one area, or you need to find whe
 | `.github/workflows/` | The checks that run on every pull request and the monthly knowledge review | Why a pull request is red, or how staleness is found |
 | `CHANGELOG.md` | What changed in each version | Releasing, or asking what changed |
 | `docs/demo/interview-demo.md` | The verified step by step demo | Presenting the ecosystem |
+| `docs/ai/ecosystem-map.md` | How every resource connects, the dependency direction, and the publish flow | Before building or changing anything |
+| `docs/ai/brief-and-qc-gate.md` and `docs/ai/diverge-converge.md` | The file brief, the pressure test and the diverge then converge loop | Before building, and before saying done |
+| `docs/ai/figma-file-framework.md` | The three Figma files, their page rules and the designer journey | Touching any Figma file |
 | `docs/ai/scope.md` | What we build next and when it is done | Deciding what to work on |
 | `docs/ai/evals.md` | Cold start tasks that test whether these files change agent behavior | Changing any context file |
 | `src/components/<Name>/` | The real component, stories and docs page | Building something similar |
@@ -47,7 +50,7 @@ Open this only when a question spans more than one area, or you need to find whe
 | --- | --- | --- |
 | Live Storybook: https://design-system-ai-demo.vercel.app | The published system as a reader sees it | Live |
 | Repo: https://github.com/jc575/design-system-ai-demo | Code and history | Live |
-| Figma library mirroring the components | Variables, component properties, the application kit | Not built yet. The variables contract exists. Do not claim the library exists |
+| Figma Library, Asset Library and Project Template | Variables, components, patterns, kits, asset components, the project file | Built as three files (see `docs/ai/figma-file-framework.md`). Not yet published as team libraries |
 | Ecosystem roadmap and context file playbook | The plan and the research behind these files | Kept in Jeremy's Claude Project, not in this repo. Ask him for the current copy |
 
 ## Which checks prove which claims

@@ -1,3 +1,9 @@
+---
+type: process
+read_when: Before building a file, component, journey, doc or talk, to decide what earns its place
+owner: Jeremy
+last_reviewed: 2026-12-09
+---
 # Diverge and converge: the practice for building anything in this ecosystem
 
 Adapted from the interview prep method. Same bones, new filters. Use it before you build a file, a component, a journey, a doc, or a talk.
@@ -74,4 +80,4 @@ The variable source of truth stays one place: `figma/design-system.json`. The pa
 
 ## Related
 
-`docs/practice/brief-and-qc-gate.md` is the gate that runs before and after this loop: the file brief, the framework diff and the self check.
+`docs/ai/brief-and-qc-gate.md` is the gate that runs before and after this loop: the file brief, the framework diff and the self check.

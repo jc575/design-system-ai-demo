@@ -1,8 +1,18 @@
+---
+type: process
+read_when: Before building anything and again before saying it is done
+owner: Jeremy
+last_reviewed: 2026-12-09
+---
 # Brief and QC gate
 
 Run this before you build anything, and again before you say it is done. It exists because work kept coming back with mistakes the user had to find: a file that ignored the page framework, a template stacked into a library, a section order changed for no reason. The user is not the quality check. You are.
 
-## Before building: write the file brief
+## Before building: read the map, then write the file brief
+
+First open `docs/ai/ecosystem-map.md` and `docs/ai/source-map.md`. They say what resources exist, which one is the truth for what, and how they connect. Do not build in isolation from them.
+
+### The file brief
 
 Write it in the work itself (a doc, a Figma cover, or the top of the reply). Fill every line from evidence, not from guesses.
 
@@ -21,7 +31,7 @@ Ask the user only for facts that live in their head and nowhere else.
 
 ## While building
 
-- Start from the journey, then diverge and converge (`diverge-converge.md`).
+- Start from the journey, then diverge and converge (`docs/ai/diverge-converge.md`).
 - Reuse what exists before inventing. If a similar file, page or component exists, copy its structure.
 - Never reorder, rename or drop something that was already decided without a reason you can state.
 

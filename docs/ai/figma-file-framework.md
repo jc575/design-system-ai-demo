@@ -1,19 +1,25 @@
+---
+type: process
+read_when: Creating, changing or reviewing any of the three Figma files (Library, Asset Library, Project Template)
+owner: Jeremy
+last_reviewed: 2026-12-09
+---
 # Project file framework (Figma)
 
-Three files, three jobs. This came out of the diverge and converge pass in `docs/practice/diverge-converge.md`. One file doing all three jobs meant a designer duplicating the template dragged the whole design system along, and a checklist tweak blocked a core release.
+Three files, three jobs. This came out of the diverge and converge pass in `docs/ai/diverge-converge.md`. One file doing all three jobs meant a designer duplicating the template dragged the whole design system along, and a checklist tweak blocked a core release.
 
 | File | Job | Published as a library? | Who opens it |
 |---|---|---|---|
 | **Library** (`4UcgqVFRIiiG0IpUym8T8Y`) | Foundations, Components, Patterns, Kits. Matches the code. | Yes, versioned | Everyone, through the Assets panel |
 | **Asset Library** (`ZsxUNPGmmQ2qBVu13wVZT4`) | Badges, link button, checklist, file brief, annotation, changelog widget, decisions table, section header, placeholders, review summary | Yes, on its own | Everyone, through the Assets panel. Maintainers edit it |
-| **Project Template** (`ZuirTfREwKJ7RAVEJzmTEv`) | Cover, How to use, Strategy, Discovery, Ideation, Designs, Research, Local components, Review, Completed, Archived | No. Designers duplicate it | A designer starting a project |
+| **Project Template** (`ZuirTfREwKJ7RAVEJzmTEv`) | File brief (cover plus brief), How to use, Strategy, Discovery, Ideation, Designs, Research, Local components, Review, Completed, Archived | No. Designers duplicate it | A designer starting a project |
 
 Each file has the same Primitives and Semantic variables and the same text styles, created from `figma/design-system.json`. Only the Library is checked by the parity plugin today.
 
 ## Designer journey
 
 1. Duplicate Project Template and rename it `Project name and release`.
-2. Fill the Cover (it is the file thumbnail), then Strategy.
+2. Fill the File brief page (the cover is the file thumbnail and the brief sits beside it), then Strategy.
 3. In the Assets panel turn on Library and Asset Library.
 4. Design with components and assets. Log decisions. Move reviewed work to Ready for review, then Completed.
 
@@ -24,8 +30,8 @@ The template pages use plain frames bound to the variables, because a file canno
 ## Page rules inside each file
 
 - Same structure in all three files. A section page is ALL CAPS with an emoji in front (`🎨 FOUNDATIONS`) and holds one Section header frame that lists its pages. Child pages start with an arrow (`↪ Color`). Sections are divided by `---` pages.
-- Every file starts with `📖 WELCOME` and `↪ Cover`. The Section header on WELCOME introduces the file. The Cover is the thumbnail: right click the cover frame and choose Set as thumbnail.
-- Template section order is the original one: Welcome, Brief, Completed, Ready for review, Discovery, Ideation, Designs, Research, Local components, Archived.
+- Every file starts with one page, `📖 FILE BRIEF`. The cover frame and the brief card sit side by side on it. There is no separate Cover page. Right click the cover frame and choose Set as thumbnail. The Library file uses plain frames there because it sits above the Asset Library and cannot depend on it. The Asset Library uses its own File brief component. The Template uses plain frames until the libraries are published, then swaps to instances.
+- Template section order is the original one: File brief, Brief, Completed, Ready for review, Discovery, Ideation, Designs, Research, Local components, Archived.
 
 ## Page order and naming
 
