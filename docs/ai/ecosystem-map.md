@@ -60,7 +60,9 @@ Any change to a token or an asset needs a republish of that file, then the files
 
 ## Known gaps
 
-- The Asset Library needs one more republish (charcoal rebind and the changelog height fix), then the Template accepts the update.
+- The Asset Library needs its `_Link icon` set swapped to the new Library icons, which waits on a Library republish. Then it is republished and the Template and the pilot copy accept the update.
+- The Notion hub still links to an older Storybook preview. It should point at the Vercel preview of the branch that is current (pull request 2), then main after merge.
+- The triage screens are not assembled yet. Journey J17 in Notion is Not run. It is the real test of the system.
 - Dark mode and the full duplicate-the-template journey are not tested yet. The pilot does that.
 - Parity covers only the Library file, not the Asset Library or Template.
 - Storybook Playbook pages overlap Notion and could be slimmed. Not started.
