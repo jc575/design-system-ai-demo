@@ -12,7 +12,7 @@
      "tool": "list_skills",
      "ok": true,
      "missing": [],
-     "ms": 7,
+     "ms": 5,
      "chars": 1656
     },
     {
@@ -20,16 +20,16 @@
      "tool": "read_knowledge",
      "ok": true,
      "missing": [],
-     "ms": 4,
+     "ms": 2,
      "chars": 3161
     },
     {
-     "ask": "Who owns what?",
+     "ask": "Who owns what, and what can I change?",
      "tool": "read_knowledge",
      "ok": true,
      "missing": [],
-     "ms": 0,
-     "chars": 3994
+     "ms": 1,
+     "chars": 5062
     }
    ]
   },
@@ -53,7 +53,7 @@
      "ok": true,
      "missing": [],
      "ms": 1,
-     "chars": 1539
+     "chars": 1733
     }
    ]
   },
@@ -68,7 +68,7 @@
      "tool": "list_products",
      "ok": true,
      "missing": [],
-     "ms": 2,
+     "ms": 1,
      "chars": 321
     },
     {
@@ -76,15 +76,15 @@
      "tool": "get_product",
      "ok": true,
      "missing": [],
-     "ms": 0,
-     "chars": 1539
+     "ms": 1,
+     "chars": 1733
     },
     {
      "ask": "Where is the info that is not in the repo?",
      "tool": "list_sources",
      "ok": true,
      "missing": [],
-     "ms": 2,
+     "ms": 1,
      "chars": 1828
     },
     {
@@ -124,7 +124,7 @@
      "tool": "find_token",
      "ok": true,
      "missing": [],
-     "ms": 0,
+     "ms": 1,
      "chars": 106
     }
    ]
@@ -141,22 +141,22 @@
      "ok": true,
      "missing": [],
      "ms": 1,
-     "chars": 572
+     "chars": 851
     },
     {
      "ask": "Is there a rule about how components start?",
      "tool": "get_decision",
      "ok": true,
      "missing": [],
-     "ms": 1,
-     "chars": 732
+     "ms": 2,
+     "chars": 3590
     },
     {
      "ask": "Which skill do I follow?",
      "tool": "list_skills",
      "ok": true,
      "missing": [],
-     "ms": 1,
+     "ms": 0,
      "chars": 1656
     }
    ]
@@ -172,8 +172,8 @@
      "tool": "get_decision",
      "ok": true,
      "missing": [],
-     "ms": 1,
-     "chars": 731
+     "ms": 2,
+     "chars": 3853
     },
     {
      "ask": "Find the delivery decision",
@@ -181,7 +181,7 @@
      "ok": true,
      "missing": [],
      "ms": 0,
-     "chars": 1815
+     "chars": 3648
     },
     {
      "ask": "What about a topic nobody decided?",
@@ -189,7 +189,7 @@
      "ok": true,
      "missing": [],
      "ms": 1,
-     "chars": 1239
+     "chars": 1414
     }
    ]
   },
@@ -204,8 +204,8 @@
      "tool": "get_product",
      "ok": true,
      "missing": [],
-     "ms": 0,
-     "chars": 1539
+     "ms": 1,
+     "chars": 1733
     },
     {
      "ask": "Where do requirements live?",
@@ -228,15 +228,15 @@
      "tool": "get_component",
      "ok": true,
      "missing": [],
-     "ms": 3,
-     "chars": 808
+     "ms": 1,
+     "chars": 1088
     },
     {
      "ask": "Is the parity gate part of the checks?",
      "tool": "read_knowledge",
      "ok": true,
      "missing": [],
-     "ms": 1,
+     "ms": 0,
      "chars": 4866
     }
    ]
@@ -252,7 +252,7 @@
      "tool": "list_skills",
      "ok": true,
      "missing": [],
-     "ms": 0,
+     "ms": 1,
      "chars": 1656
     },
     {
@@ -261,7 +261,7 @@
      "ok": true,
      "missing": [],
      "ms": 1,
-     "chars": 3994
+     "chars": 5062
     }
    ]
   },
@@ -276,7 +276,7 @@
      "tool": "list_skills",
      "ok": true,
      "missing": [],
-     "ms": 2,
+     "ms": 1,
      "chars": 1656
     },
     {
@@ -285,7 +285,87 @@
      "ok": true,
      "missing": [],
      "ms": 1,
-     "chars": 604
+     "chars": 880
+    }
+   ]
+  },
+  {
+   "id": "J11",
+   "role": "Architect",
+   "title": "Why can a kit override semantic tokens but not primitives?",
+   "pass": true,
+   "steps": [
+    {
+     "ask": "Find the kit decision",
+     "tool": "get_decision",
+     "ok": true,
+     "missing": [],
+     "ms": 1,
+     "chars": 3940
+    }
+   ]
+  },
+  {
+   "id": "J12",
+   "role": "Engineer",
+   "title": "I guess a name instead of a path",
+   "pass": true,
+   "steps": [
+    {
+     "ask": "Read AGENTS by name",
+     "tool": "read_knowledge",
+     "ok": true,
+     "missing": [],
+     "ms": 1,
+     "chars": 4866
+    },
+    {
+     "ask": "Read a skill by name",
+     "tool": "read_knowledge",
+     "ok": true,
+     "missing": [],
+     "ms": 1,
+     "chars": 2240
+    },
+    {
+     "ask": "Read a docs page by name",
+     "tool": "read_knowledge",
+     "ok": true,
+     "missing": [],
+     "ms": 0,
+     "chars": 14378
+    }
+   ]
+  },
+  {
+   "id": "J13",
+   "role": "Designer",
+   "title": "Design a destructive confirmation",
+   "pass": true,
+   "steps": [
+    {
+     "ask": "Which patterns exist?",
+     "tool": "list_patterns",
+     "ok": true,
+     "missing": [],
+     "ms": 1,
+     "chars": 1512
+    },
+    {
+     "ask": "What is Dialog and where is it used?",
+     "tool": "get_component",
+     "ok": true,
+     "missing": [],
+     "ms": 2,
+     "chars": 1022
+    },
+    {
+     "ask": "Button rule for action order",
+     "tool": "get_decision",
+     "ok": true,
+     "missing": [],
+     "ms": 1,
+     "chars": 4142
     }
    ]
   }

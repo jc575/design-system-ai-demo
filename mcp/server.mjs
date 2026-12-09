@@ -100,7 +100,7 @@ server.registerTool('get_decision', {
   inputSchema: { query: z.string().describe('A topic in plain words, or an id like ADR-004 or 0002') },
 }, async ({ query }) => {
   const q = query.toLowerCase().trim(); const all = decisions();
-  const stop = new Set(['the', 'and', 'for', 'why', 'are', 'there', 'what', 'how', 'can', 'does', 'with', 'that', 'this', 'when', 'but', 'not']);
+  const stop = new Set(['the', 'and', 'for', 'why', 'are', 'there', 'what', 'how', 'can', 'does', 'with', 'that', 'this', 'when', 'but', 'not', 'such', 'decision', 'decisions', 'about', 'from', 'into', 'should', 'would']);
   const words = [...new Set(q.split(/[^a-z0-9-]+/).filter((w) => w.length > 2 && !stop.has(w)))];
   const stem = (w) => w.replace(/(ing|es|s|ed)$/, '');
   const scored = all.map((d) => {
