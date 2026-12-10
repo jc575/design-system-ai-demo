@@ -10,7 +10,7 @@ Finish "day one" first. These are the jobs you will do most. Words are in `gloss
 
 ## Step 1: Learn what the system gives you
 **Do this:** In Claude, type: `List every component and tell me in plain words what each one is for.`
-**You will know it worked when:** you get 11 components, from Button to StatusBadge, each with a one line purpose.
+**You will know it worked when:** you get 18 components, from Alert to Toast, each with a one line purpose.
 **If not:** the helper is not connected. Go back to day one, step 6.
 
 ## Step 2: Find the right color without guessing
