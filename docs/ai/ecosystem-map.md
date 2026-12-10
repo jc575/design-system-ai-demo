@@ -63,7 +63,7 @@ Any change to a token or an asset needs a republish of that file, then the files
 - The Asset Library needs its `_Link icon` set swapped to the new Library icons, which waits on a Library republish. Then it is republished and the Template and the pilot copy accept the update.
 - The triage screens are assembled (journey J17, run Dec 9): 0 detaches, but the drawer detail failed because Drawer and Dialog bodies are not slots. Findings 8 to 12 in `docs/ai/pilot-log.md`. Slots need a person in Figma.
 - The Library needs another republish (Icon, Tabs, Skeleton, Tooltip, FormField, and the DataTable footer text). Then the Asset Library `_Link icon` swap.
-- Success tone is held until success color tokens are decided.
+- Success tone shipped Dec 9: ten success tokens mirror the danger scale on green, with Alert and Toast tones and Figma variants.
 - Dark mode and the full duplicate-the-template journey are not tested yet. The pilot does that.
 - Parity covers only the Library file, not the Asset Library or Template.
 - Storybook Playbook pages overlap Notion and could be slimmed. Not started.
