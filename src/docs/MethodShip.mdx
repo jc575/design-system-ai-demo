@@ -29,10 +29,11 @@ The rule is the same everywhere: **AI drafts, checks decide, a person approves.*
 | Risk | Caught by | Automatic |
 | --- | --- | --- |
 | A made up color or spacing value | Token lint and the find_token tool | Yes |
-| Text too faint to read | Contrast check, 102 checks (51 pairs in two themes) across both themes | Yes |
+| Text too faint to read | Contrast check on every registered colour pair, in both themes | Yes |
 | A component with an accessibility violation | axe scan of every story | Yes |
 | Docs and Storybook out of order | Page order check | Yes |
-| Figma and code names drift | Figma variables export check | Yes for variables. Components need Code Connect, not built |
+| Figma and code drift | Figma variables export check and the parity check against a Figma snapshot | Yes for variables, styles and component properties. Component code needs Code Connect, not built |
+| A designer's Figma change translated wrongly into code | Parity compares Figma's fingerprint for each proposed variable with the new code ([Figma to code parity](?path=/docs/foundations-figma-to-code-parity--docs)) | Yes |
 | A wrong claim in a knowledge file | Path and command check | Yes for paths and commands. Meaning needs a person |
 | Keyboard use, focus, plain language | A person, using the pull request checklist | No |
 | Does the design do its job for people | Research and usability testing | No |

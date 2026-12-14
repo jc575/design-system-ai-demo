@@ -1,5 +1,5 @@
 import { Meta } from '@storybook/blocks';
-import { PageNav } from './blocks';
+import { PageNav, Callout } from './blocks';
 
 <Meta title="Foundations/Figma to code parity" />
 
@@ -39,8 +39,36 @@ Figma variables and CSS tokens use the **same names**, just with slashes instead
 
 If a prop name changes in one place, it changes in the other in the same pull request.
 
-## Honest limit
+## Which way changes flow
 
-A Figma library file exists (https://www.figma.com/design/4UcgqVFRIiiG0IpUym8T8Y). It holds the variables, text and effect styles and 18 components, built from this code. The mapping is the contract. `figma/variables.json` is generated from the tokens, with a check that fails if it drifts. The Figma file itself is built by hand from that export, so nothing yet proves the file matches. Also not built: a check that component props match Figma properties (for example with Code Connect). Those are the next steps, not something this demo claims.
+**Code is the source of truth. Figma is where designers propose. The checks decide.**
+
+| Direction | How | Who presses the button |
+| --- | --- | --- |
+| Code to Figma | The plugin's **Sync from code** creates and updates variables to match the code. It never deletes | A designer, after a change merges |
+| Figma to code | The plugin's **Propose change** lists what the designer changed. A form and a bot turn it into a pull request | A designer. No git needed |
+
+### A designer proposes a token change
+
+1. In the Figma Library, change the variable. Point a semantic variable at another primitive, or change a primitive's value.
+2. Run the plugin **Design system parity**. Write one line about why, then press **Propose change** and **Copy**.
+3. Open the **Propose a token change from Figma** form on GitHub (the plugin has a button for it) and paste.
+4. A bot applies the change on a branch and opens a pull request. You get a link in the issue.
+5. The checks decide: semantic tokens must point at a primitive, text must pass contrast in both themes, and Figma and code must match.
+6. After a code owner merges it, press **Sync from code** once, so the Figma file carries the new version.
+
+### Why it can be trusted
+
+- A proposal made against an older version of the code is refused. Sync first, then propose.
+- The proposal carries Figma's own fingerprint for each changed variable. The parity check rebuilds that fingerprint from the new code. If the code does not reproduce exactly what the designer did, the pull request is blocked. That catches a wrong translation, not only a bad value.
+- Two example pull requests show both outcomes. Action hover moving from blue 800 to blue 900 passes every check. Secondary text moving from slate 700 to slate 400 is blocked, because 5 colour pairs fall below 4.5 to 1.
+
+## Proof it matches today
+
+The Figma Library (https://www.figma.com/design/4UcgqVFRIiiG0IpUym8T8Y) holds the variables, text and effect styles and 18 components, built from this code. `npm run parity` compares a snapshot of that file with the code on every pull request: names, values, modes, aliases, styles, component properties and the code version the file was last synced to. It has been green since Dec 9.
+
+<Callout title="What is not built">
+Code Connect, so a person still checks that component code matches the Figma component beyond property names. Proposals start from a click, not automatically: reading variables without a person needs Figma's Variables REST API, which is Enterprise only. The proposal bot needs a repository setting to open pull requests itself; until then it posts a link that opens one in a click. Only the Library file is checked, not files that use it.
+</Callout>
 
 <PageNav title="Foundations/Figma to code parity" />
