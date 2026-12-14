@@ -1913,9 +1913,9 @@
             "SHAPE_FILL"
           ],
           "light": {
-            "value": "#004184",
-            "aliasOf": "blue/800",
-            "figmaValue": "#004184"
+            "value": "#002b5b",
+            "aliasOf": "blue/900",
+            "figmaValue": "#002b5b"
           },
           "dark": {
             "value": "#a0caff",
