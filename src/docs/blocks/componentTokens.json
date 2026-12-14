@@ -430,9 +430,9 @@
         "where": "default",
         "value": "var(--color-text-secondary)",
         "semantic": "--color-text-secondary",
-        "refLight": "--ref-slate-700",
+        "refLight": "--ref-slate-400",
         "refDark": "--ref-slate-300",
-        "hexLight": "#56595e",
+        "hexLight": "#a4a8ac",
         "hexDark": "#c3c7cc"
       },
       {
@@ -931,9 +931,9 @@
         "where": "default",
         "value": "var(--color-text-secondary)",
         "semantic": "--color-text-secondary",
-        "refLight": "--ref-slate-700",
+        "refLight": "--ref-slate-400",
         "refDark": "--ref-slate-300",
-        "hexLight": "#56595e",
+        "hexLight": "#a4a8ac",
         "hexDark": "#c3c7cc"
       },
       {
@@ -1060,9 +1060,9 @@
         "where": "default",
         "value": "var(--color-text-secondary)",
         "semantic": "--color-text-secondary",
-        "refLight": "--ref-slate-700",
+        "refLight": "--ref-slate-400",
         "refDark": "--ref-slate-300",
-        "hexLight": "#56595e",
+        "hexLight": "#a4a8ac",
         "hexDark": "#c3c7cc"
       },
       {
@@ -1817,9 +1817,9 @@
         "where": "default",
         "value": "var(--color-text-secondary)",
         "semantic": "--color-text-secondary",
-        "refLight": "--ref-slate-700",
+        "refLight": "--ref-slate-400",
         "refDark": "--ref-slate-300",
-        "hexLight": "#56595e",
+        "hexLight": "#a4a8ac",
         "hexDark": "#c3c7cc"
       },
       {
@@ -2139,9 +2139,9 @@
         "where": "default",
         "value": "var(--color-text-secondary)",
         "semantic": "--color-text-secondary",
-        "refLight": "--ref-slate-700",
+        "refLight": "--ref-slate-400",
         "refDark": "--ref-slate-300",
-        "hexLight": "#56595e",
+        "hexLight": "#a4a8ac",
         "hexDark": "#c3c7cc"
       },
       {
@@ -2232,9 +2232,9 @@
         "where": "default",
         "value": "var(--color-text-secondary)",
         "semantic": "--color-text-secondary",
-        "refLight": "--ref-slate-700",
+        "refLight": "--ref-slate-400",
         "refDark": "--ref-slate-300",
-        "hexLight": "#56595e",
+        "hexLight": "#a4a8ac",
         "hexDark": "#c3c7cc"
       },
       {
@@ -2365,9 +2365,9 @@
         "where": "default",
         "value": "var(--color-text-secondary)",
         "semantic": "--color-text-secondary",
-        "refLight": "--ref-slate-700",
+        "refLight": "--ref-slate-400",
         "refDark": "--ref-slate-300",
-        "hexLight": "#56595e",
+        "hexLight": "#a4a8ac",
         "hexDark": "#c3c7cc"
       },
       {
@@ -2514,9 +2514,9 @@
         "where": "default",
         "value": "var(--color-text-secondary)",
         "semantic": "--color-text-secondary",
-        "refLight": "--ref-slate-700",
+        "refLight": "--ref-slate-400",
         "refDark": "--ref-slate-300",
-        "hexLight": "#56595e",
+        "hexLight": "#a4a8ac",
         "hexDark": "#c3c7cc"
       },
       {
