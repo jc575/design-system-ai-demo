@@ -15,6 +15,11 @@
 <label for="paste">Or paste the spec (figma/design-system.json)</label>
 <textarea id="paste" rows="2"></textarea>
 <button id="audit">Audit</button><button id="preview">Preview sync</button><button id="apply">Apply sync</button><button id="snap">Export snapshot</button>
+<h1>Propose a change</h1>
+<p>Changed a variable in this file? Propose it. The repo turns it into a pull request and the checks decide. Code stays the source of truth.</p>
+<label for="note">Why (one line, goes in the pull request)</label>
+<input id="note" placeholder="Hover needs more contrast against the resting state">
+<button id="propose">Propose change</button>
 <div id="out" aria-live="polite"></div>
 <script>
   const out = document.getElementById('out');
@@ -24,6 +29,7 @@
   document.getElementById('preview').onclick = () => send('sync', { apply: false });
   document.getElementById('apply').onclick = () => { if (confirm('Create and update variables to match the code? Nothing is deleted.')) send('sync', { apply: true }); };
   document.getElementById('snap').onclick = () => send('snapshot');
+  document.getElementById('propose').onclick = () => send('propose', { note: document.getElementById('note').value.trim() });
   const row = (cls, text) => '<div class="row ' + cls + '">' + text.replace(/</g, '&lt;') + '</div>';
   onmessage = (e) => {
     const m = e.data.pluginMessage; if (!m) return;
@@ -31,5 +37,14 @@
     if (m.type === 'audit') out.innerHTML = row('', m.summary.error + ' errors, ' + m.summary.warn + ' warnings, ' + m.summary.info + ' accepted differences. Code ' + m.specHash + ', Figma synced to ' + (m.snapshotHash || 'nothing') + '.') + m.findings.map((f) => row(f.level, f.area + ': ' + f.name + '. ' + f.message)).join('');
     if (m.type === 'sync') out.innerHTML = row('', (m.applied ? 'Applied. ' : 'Preview only. ') + m.result.created + ' to create, ' + m.result.updated + ' to update.') + m.result.changes.map((c) => row(c.action === 'skip' ? 'warn' : '', c.action + ' ' + c.name + ': ' + c.detail)).join('');
     if (m.type === 'snapshot') { const blob = new Blob([JSON.stringify(m.snapshot, null, 1)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'snapshot.json'; a.click(); out.innerHTML = row('', 'Snapshot downloaded. Save it as figma/snapshot.json in the repo.'); }
+    if (m.type === 'propose') {
+      const p = m.proposal;
+      if (!p.changes.length) { out.innerHTML = row('', 'Nothing to propose. This file matches the code.') + p.skipped.map((x) => row('warn', x)).join(''); return; }
+      out.innerHTML = row('', p.changes.length + ' change(s) against code ' + p.baseHash + ':') + m.lines.map((l) => row('', l)).join('') + p.skipped.map((x) => row('warn', 'Not proposed: ' + x)).join('')
+        + '<label for="pj">1. Copy this</label><textarea id="pj" rows="6" readonly></textarea><button id="copy">Copy</button><button id="form">2. Open the proposal form and paste it</button>';
+      const pj = document.getElementById('pj'); pj.value = '```json\n' + JSON.stringify(p, null, 2) + '\n```';
+      document.getElementById('copy').onclick = () => { pj.select(); document.execCommand('copy'); };
+      document.getElementById('form').onclick = () => parent.postMessage({ pluginMessage: { type: 'open-form' } }, '*');
+    }
   };
 </script></body></html>

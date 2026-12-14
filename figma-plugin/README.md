@@ -22,7 +22,16 @@ Checks a Figma file against the design system code, and brings tokens in from th
 - Figma-only properties warn unless listed.
 
 ## Direction of change
-Code to Figma: automatic, but you press the button. Figma to code: never automatic. Run `npm run parity` and read the findings, then change the code in a pull request.
+Code to Figma: automatic, but you press the button (Apply sync).
+
+Figma to code: a proposal, never a direct write. Code stays the source of truth.
+1. Change a variable in the Library: point a semantic variable at another primitive, or change a primitive's value.
+2. Press **Propose change**, copy the result, and paste it into the "Propose a token change from Figma" issue form. No git needed.
+3. A bot (`.github/workflows/token-proposal.yml`) runs `npm run apply:proposal`, pushes a branch and opens a pull request.
+4. The checks decide: token lint (semantic tokens must point at a primitive), contrast in both themes, and parity. Parity recomputes each changed variable's digest from the new code and compares it with the digest Figma reported, so a wrong translation is blocked too.
+5. After merge, press **Sync from code** once so the Figma file carries the new version stamp.
+
+Rehearse it without Figma: `npm run propose:sim -- "color/bg/action/hover:Light=blue/900" --note "why"`, then `npm run apply:proposal -- proposal.json`.
 
 ## Versions
 Plugin version is in `package.json`. History is in `CHANGELOG.md`.

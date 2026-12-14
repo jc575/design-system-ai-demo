@@ -1,6 +1,9 @@
 // Plugin entry. The UI fetches the spec and sends it here. This side reads and writes the Figma file.
 import { takeSnapshot, syncFromCode } from './figma.js';
 import { compare, summarize } from './compare.js';
+import { buildProposal, describeChange } from './propose.js';
+
+const PROPOSAL_FORM = 'https://github.com/jc575/design-system-ai-demo/issues/new?template=token-proposal.yml';
 
 figma.showUI(__html__, { width: 460, height: 560, themeColors: true });
 
@@ -15,6 +18,13 @@ figma.ui.onmessage = async (msg) => {
       const findings = compare(msg.spec, snap);
       figma.ui.postMessage({ type: 'audit', findings, summary: summarize(findings), specHash: msg.spec.hash, snapshotHash: snap.syncedHash });
     }
+    if (msg.type === 'propose') {
+      // Figma to code: list what the designer changed against the published spec. Nothing in the file changes.
+      const snap = await takeSnapshot();
+      const proposal = buildProposal(msg.spec, snap, { note: msg.note || '' });
+      figma.ui.postMessage({ type: 'propose', proposal, lines: proposal.changes.map(describeChange) });
+    }
+    if (msg.type === 'open-form') figma.openExternal(PROPOSAL_FORM);
     if (msg.type === 'sync') {
       const result = await syncFromCode(msg.spec, { dryRun: !msg.apply });
       if (msg.apply) {

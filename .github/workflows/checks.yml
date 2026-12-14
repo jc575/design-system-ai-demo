@@ -3,6 +3,8 @@
 name: checks
 on:
   pull_request:
+  # The token-proposal bot starts this by hand, because pull requests it opens don't trigger workflows.
+  workflow_dispatch:
   push:
     branches: [main]
 
