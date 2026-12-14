@@ -1,6 +1,6 @@
 {
   "pluginVersion": "0.1.0",
-  "syncedHash": "2675f031a59e",
+  "syncedHash": "7ebe9b62b126",
   "collections": {
     "Primitives": {
       "modes": [
@@ -259,7 +259,7 @@
         "color/text/on/action": "1d8ob7s",
         "color/text/on/danger": "5tcia6",
         "color/text/primary": "1o55auo",
-        "color/text/secondary": "1oddpvj",
+        "color/text/secondary": "1uirdoc",
         "color/text/severity/critical": "22rcvw",
         "color/text/severity/high": "sxs7bc",
         "color/text/severity/info": "19hl63d",
@@ -587,5 +587,10 @@
       },
       "bools": []
     }
+  },
+  "proposal": {
+    "baseHash": "2675f031a59e",
+    "appliedHash": "7ebe9b62b126",
+    "changes": 1
   }
 }

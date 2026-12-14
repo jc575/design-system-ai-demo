@@ -51,7 +51,7 @@
 
   /* ---------- TEXT ---------- */
   --color-text-primary: var(--ref-slate-950);
-  --color-text-secondary: var(--ref-slate-700);
+  --color-text-secondary: var(--ref-slate-400);
   --color-text-disabled: var(--ref-slate-500);
   --color-text-link: var(--ref-blue-700);
   --color-text-on-action: var(--ref-slate-0);

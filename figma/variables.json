@@ -2905,9 +2905,9 @@
             "TEXT_FILL"
           ],
           "light": {
-            "value": "#56595e",
-            "aliasOf": "slate/700",
-            "figmaValue": "#56595e"
+            "value": "#a4a8ac",
+            "aliasOf": "slate/400",
+            "figmaValue": "#a4a8ac"
           },
           "dark": {
             "value": "#c3c7cc",
