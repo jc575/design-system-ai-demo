@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consumer example: one stylesheet, two themes</title>
+<!-- The only thing an app needs from the system: the published token file. Locally, run npm run build-storybook first. -->
+<link rel="stylesheet" href="../../tokens.css">
+<script>
+  // Apply the saved theme before the page paints, so there is no flash. "system" follows the operating system.
+  (function () {
+    var saved = localStorage.getItem('theme') || 'system';
+    var dark = saved === 'dark' || (saved === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    document.documentElement.dataset.themeChoice = saved;
+  })();
+</script>
+<style>
+  /* Rule for consumers: semantic tokens only. scripts/check-consumer.mjs fails on any --ref-* or raw colour here. */
+  body { margin: 0; background: var(--color-bg-page); color: var(--color-text-primary); font: var(--type-body-md); }
+  main { max-width: 40rem; margin: 0 auto; padding: var(--space-xl) var(--space-lg); }
+  h1 { font: var(--type-heading-lg); margin: 0 0 var(--space-md); }
+  h2 { font: var(--type-heading-md); margin: 0 0 var(--space-sm); }
+  p { margin: 0 0 var(--space-md); }
+  .muted { color: var(--color-text-secondary); }
+  fieldset { border: var(--border-width-default) solid var(--color-border-subtle); border-radius: var(--radius-control); padding: var(--space-sm) var(--space-md); margin: 0 0 var(--space-lg); display: flex; gap: var(--space-md); flex-wrap: wrap; }
+  legend { font: var(--type-label-md); padding: 0 var(--space-xs); }
+  label { display: inline-flex; align-items: center; gap: var(--space-xs); cursor: pointer; }
+  input[type='radio'] { accent-color: var(--color-bg-action); width: 1.25rem; height: 1.25rem; margin: 0; }
+  .card { background: var(--color-bg-raised); border: var(--border-width-default) solid var(--color-border-subtle); border-radius: var(--radius-surface); padding: var(--space-lg); }
+  .button { font: var(--type-label-md); background: var(--color-bg-action); color: var(--color-text-on-action); border: 0; border-radius: var(--radius-control); padding: var(--space-sm) var(--space-md); min-height: 2.75rem; cursor: pointer; }
+  .button:hover { background: var(--color-bg-action-hover); }
+  .button:active { background: var(--color-bg-action-active); }
+  a { color: var(--color-text-link); }
+  :focus-visible { outline: var(--border-width-emphasis) solid var(--color-border-focus); outline-offset: 2px; }
+  code { font-size: 0.9em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>One stylesheet, two themes</h1>
+  <p class="muted">This page is not part of the design system. It is an app that uses it, the way a portfolio or a product would. It loads one file, <code>tokens.css</code>, and writes only semantic tokens.</p>
+
+  <fieldset>
+    <legend>Theme</legend>
+    <label><input type="radio" name="theme" value="system"> Match my device</label>
+    <label><input type="radio" name="theme" value="light"> Light</label>
+    <label><input type="radio" name="theme" value="dark"> Dark</label>
+  </fieldset>
+
+  <section class="card" aria-labelledby="card-title">
+    <h2 id="card-title">Why this matters</h2>
+    <p>When a designer's token change merges, this page changes on the next deploy with no edit here. Every colour pair on it is checked for contrast in both themes before the change can merge.</p>
+    <p><a href="../../">Open the design system Storybook</a></p>
+    <button class="button" type="button">Primary action</button>
+  </section>
+</main>
+<script>
+  var choice = document.documentElement.dataset.themeChoice;
+  var media = matchMedia('(prefers-color-scheme: dark)');
+  var apply = function (value) {
+    var dark = value === 'dark' || (value === 'system' && media.matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  };
+  document.querySelectorAll('input[name="theme"]').forEach(function (r) {
+    r.checked = r.value === choice;
+    r.addEventListener('change', function () { localStorage.setItem('theme', r.value); choice = r.value; apply(r.value); });
+  });
+  media.addEventListener('change', function () { if (choice === 'system') apply('system'); });
+</script>
+</body>
+</html>

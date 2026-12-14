@@ -1,4 +1,4 @@
-# Interview demo: the ecosystem, end to end (about 4 minutes)
+# Interview demo: the ecosystem, end to end (about 6 minutes)
 
 Everything below was run for real. The outputs shown are what the tools returned.
 
@@ -6,7 +6,6 @@ Everything below was run for real. The outputs shown are what the tools returned
 
 ```
 git clone https://github.com/jc575/design-system-ai-demo && cd design-system-ai-demo
-git checkout ecosystem-agent-layer     # or main once merged
 npm install
 claude                                  # start Claude Code in the repo
 ```
@@ -37,16 +36,33 @@ Expected: `get_decision` returns ADR-013: right aligned, tertiary then secondary
 
 **5. It proves its own work (45 seconds).**
 Ask: *"Run the checks."*
-Expected: `run_checks` returns PASS, with 199 primitives, 86 semantic tokens, 102 contrast checks (51 pairs in two themes), 61 docs pages, context files and Figma export all current.
+Expected: `run_checks` returns PASS, with 201 primitives, 99 semantic tokens, 134 contrast checks (67 pairs in two themes), 69 docs pages, context files, Figma export and parity all current. (Numbers as of v0.3.0. Read them off the output, never from this file.)
 
 **6. Show that it can break, and the check catches it (45 seconds).**
 Break a link in `docs/ai/source-map.md`, run `npm run check:ai-docs`, show it fail, then undo. Say: "Files advise. Scripts enforce."
 
+**7. A designer proposes from Figma, and the checks decide (60 seconds).**
+Say: "Code is the source of truth, but designers shouldn't need git." Show two pull requests the proposal lane opened:
+- Green: action hover in light mode moves from blue/800 to blue/900. Every check passes.
+- Blocked: secondary text in light mode moves from slate/700 to slate/400. Contrast fails on 5 pairs below 4.5:1, so it cannot merge.
+What to point at: the proposal carries Figma's own fingerprint for each changed variable, and parity recomputes it from the new code. So a wrong translation is blocked, not only a bad value. Rehearse without Figma: `npm run propose:sim -- "color/bg/action/hover:Light=blue/900"`, then `npm run apply:proposal -- proposal.json`, then `npm run check:fast`.
+
+**8. How it works for a team, not just me (60 seconds).**
+Walk one designer's week, using `docs/ai/maintainers.md`:
+- Monday: joins and runs the `onboard` skill. Gets a role guide from `docs/onboarding/`.
+- Tuesday: needs a token, asks Claude, gets an existing one with its contrast ratio.
+- Wednesday: thinks hover is too faint, proposes from Figma. The fast lane opens the pull request.
+- Thursday: a code owner approves the green pull request. Weekly triage moves a new component request to the full lane.
+- Friday: the change merges, the published `tokens.css` updates, and every app that links it (see `examples/consumer/`) changes with no edit.
+Say: "The checks are what make federated contribution safe. A contributor can't merge a contrast failure or a Figma mismatch, whoever they are."
+
 ## What to say about what is not done
 
-- The Figma library is not built. The variables file it will import is generated and drift checked.
+- The Figma library is built and synced to the code (parity green since Dec 9). The Propose change button is new and has not been clicked inside Figma yet.
 - The five cold start tasks in `docs/ai/evals.md` have not been run yet.
-- No team has used this. The plan for scaling it is in the Palo Alto scale-up doc.
+- No team has used this. The team model and triage lanes are written in `docs/ai/maintainers.md`; the pilot plan is `docs/ai/pilot-plan.md`.
+- Branch protection is not on yet, so the checks advise rather than block until an admin turns it on.
+- Adoption is not measured yet. What we would count first is in `docs/ai/maintainers.md`.
 
 ## What a tester should expect if something fails
 
