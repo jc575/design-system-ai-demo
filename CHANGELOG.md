@@ -10,6 +10,10 @@ Figma can now propose, and the checks decide. Closes the last open step of the d
 - `npm run apply:proposal` edits the token CSS, regenerates the Figma export, spec, catalog and docs, and brings Figma's digest for each changed variable into `figma/snapshot.json`. Parity then proves the code reproduces exactly what the designer did, or blocks the pull request.
 - `npm run propose:sim` makes the same proposal without opening Figma, for tests and demos.
 - Fix: token lint checked a merged map of the light and dark blocks, so a raw colour in light mode hid behind its dark value. Each block is now checked on its own.
+- Published files: every Storybook build now serves `/design-system.json` (the Figma plugin's default address returned 404 before), `/tokens.css` (all tokens, light and dark, in one file any app can link) and `/examples/consumer/`.
+- Consumer example: a plain HTML page outside the system with a light, dark and match-my-device switcher, using only semantic tokens. `npm run check:consumer` fails on a primitive, a raw colour or an undefined token.
+- Team lane: triage in two lanes (fast for token value changes, full for anything new), the team model from solitary to federated, and what adoption we would count first, in `docs/ai/maintainers.md`, with sources.
+- Interview demo: two new beats (a Figma proposal, one designer's week on a team) and stale lines fixed.
 - The checks workflow can be started by hand (the bot starts it, because pull requests opened by a workflow token don't trigger workflows).
 
 ## 0.2.0 (2026-12-07)

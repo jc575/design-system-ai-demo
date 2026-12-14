@@ -2,7 +2,7 @@
 type: process
 read_when: Deciding who owns something, who reviews it, how a release happens, or what to do when an owner leaves or the ecosystem goes stale
 owner: Jeremy
-last_reviewed: 2026-12-07
+last_reviewed: 2026-12-13
 ---
 # Who maintains this, and how it stays alive
 
@@ -32,12 +32,41 @@ One person can hold several roles at the start. The rule that matters is that no
 
 Nobody pushes to main. Every change goes through a pull request and the checks. For the demo, one person (Jeremy) holds every role. In a real team the roles above go to different people and this table gets names and a chat channel.
 
+## Triage: two lanes
+
+Every request lands as an issue from a form. The weekly triage puts it in one of two lanes, so a small change never waits behind a big one, and a big one never slips through as small.
+
+| | Fast lane | Full lane |
+| --- | --- | --- |
+| What qualifies | A token value change or a rebind to an existing primitive. Nothing is added, renamed or removed | A new token, a new component or prop, a rename, a removal, a new pattern |
+| How it arrives | "Propose a token change from Figma" form. The bot opens the pull request (`.github/workflows/token-proposal.yml`) | "Request a change to the design system" form (`system-request.yml`) |
+| Who decides | The checks, then one code owner | Core owner, after the steps below |
+| Steps | Checks green, code owner approves, merge, then press **Sync from code** in Figma | 1. Clarify the job (what the person needs, not the look). 2. Check reuse: which token or component almost works. 3. Decide: reuse, extend, add, or decline with a reason. 4. Design and build in one pull request with Figma, code, stories and docs together |
+| Target time | Within a week | Decision within two weeks. Build time depends on size |
+| If it fails | The pull request shows why (contrast, parity, token lint). The designer adjusts in Figma and proposes again | Declined requests stay closed with the reason, so the next person finds the answer |
+
+Why two lanes: EightShapes separates contributions by size (fixes and small enhancements versus new features) and says each needs a different process ([Contributions to design systems](https://eightshapes.com/articles/contributions-to-design-systems/)). Shopify Polaris, GitHub Primer and IBM Carbon all start contributions with an issue and a conversation before code ([Polaris](https://polaris.shopify.com/contributing), [Primer](https://primer.style/contribute), [Carbon](https://carbondesignsystem.com/contributing/design/)). What is our own choice, not from those sources: letting the checks decide the fast lane.
+
+## Team model: how this scales past one person
+
+| Stage | Model | What it looks like here |
+| --- | --- | --- |
+| Now | Solitary | One person holds every role. Honest for a demo, a known single point of failure |
+| First team | Centralized core | A small core team owns tokens, checks and releases. Products request through the forms |
+| At scale | Federated contributions, central core | Product designers and engineers contribute through the two lanes. The core team keeps the tokens, the checks and the final say |
+
+Source: Nathan Curtis describes solitary, centralized and federated models and argues a federated model still needs a central owner to stay coherent ([Team models for scaling a design system](https://articles.centercentre.com/?p=860)). Salesforce describes the same tension between a central team and contributors ([The Salesforce team model](https://medium.com/salesforce-ux/the-salesforce-team-model-for-scaling-a-design-system-d89c2a2d404b)). The checks are what make federation safe here: a contributor cannot merge a contrast failure or a Figma mismatch, whoever they are.
+
+## Measuring adoption
+
+Not measured yet. Only 16% of teams in the Sparkbox 2021 survey tracked design system metrics ([Sparkbox](https://designsystemssurvey.seesparkbox.com/2021)), so this is common, but it is still a gap. What we can count today without new tools: proposals opened and merged, median days from issue to merge, and pull requests blocked by each check. Figma library analytics (inserts and detaches) need a plan that has the [Library Analytics API](https://developers.figma.com/docs/rest-api/library-analytics-endpoints).
+
 ## The rhythm
 
 | How often | What | Who | How it is enforced |
 | --- | --- | --- | --- |
 | Every pull request | Checks pass, a code owner approves | Code owner | `.github/workflows/checks.yml` runs the checks. Branch protection makes them required (see below) |
-| Weekly | Look at new issues from the request and product forms, answer or label each | Core owner | Calendar time. Nothing automates this |
+| Weekly | Triage new issues into the fast or full lane (above). Review open token proposal pull requests | Core owner | Calendar time. The token proposal bot opens the pull requests itself |
 | Monthly | Review every knowledge file older than 90 days | Knowledge steward | `.github/workflows/knowledge-review.yml` opens one issue listing them |
 | Each release | Version, changelog, plugin version, bundle | Core owner | `npm run check` fails if the versions disagree or the changelog has no entry |
 | Quarterly | Run the cold start tasks in `docs/ai/evals.md`, revisit any decision whose trigger has fired | Core owner | Calendar time |
@@ -70,4 +99,5 @@ Do not cut the checks, the changelog or the owner lines. They are what keep the 
 
 - **Required checks and required code owner review on `main`.** This is a repository setting that needs an admin. Until it is on, the checks advise and do not block.
 - **A second code owner.** Needs a second person.
+- **The token proposal bot opening pull requests.** Settings, Actions, General: "Allow GitHub Actions to create and approve pull requests". Until it is on, the bot comments a link that opens the pull request in one click.
 - **Organization level skills and plugin distribution in Claude.** Needs an organization owner. See `docs/ai/onboarding.md`.
