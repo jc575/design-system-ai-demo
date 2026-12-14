@@ -16,9 +16,9 @@
         "where": "default",
         "value": "var(--color-bg-action-hover)",
         "semantic": "--color-bg-action-hover",
-        "refLight": "--ref-blue-800",
+        "refLight": "--ref-blue-900",
         "refDark": "--ref-blue-300",
-        "hexLight": "#004184",
+        "hexLight": "#002b5b",
         "hexDark": "#a0caff"
       },
       {
