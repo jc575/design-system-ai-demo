@@ -1,6 +1,6 @@
 {
   "pluginVersion": "0.1.0",
-  "syncedHash": "2675f031a59e",
+  "syncedHash": "b9f356ca77e9",
   "collections": {
     "Primitives": {
       "modes": [
@@ -220,7 +220,7 @@
         "border/width/emphasis": "17lj5vs",
         "color/bg/action": "1urpym2",
         "color/bg/action/active": "cwpzda",
-        "color/bg/action/hover": "mvx7pa",
+        "color/bg/action/hover": "13brh0f",
         "color/bg/action/subtle/active": "o6ehbc",
         "color/bg/action/subtle/hover": "1nmycn0",
         "color/bg/danger": "1g99jom",
@@ -587,5 +587,10 @@
       },
       "bools": []
     }
+  },
+  "proposal": {
+    "baseHash": "2675f031a59e",
+    "appliedHash": "b9f356ca77e9",
+    "changes": 1
   }
 }
