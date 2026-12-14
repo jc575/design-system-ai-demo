@@ -69,5 +69,5 @@ jobs:
           fi
           # A pull request opened by this workflow's token does not start other workflows on its own, so start the checks.
           gh workflow run checks.yml --ref "$BRANCH" || true
-          { echo "Applied. Pull request: $PR"; echo; cat note.md 2>/dev/null; echo; cat proposal-summary.md; } > comment.md
+          { echo "Applied. Pull request: $PR"; echo; if [ -f note.md ]; then cat note.md; echo; fi; cat proposal-summary.md; } > comment.md
           gh issue comment "$ISSUE" --body-file comment.md
