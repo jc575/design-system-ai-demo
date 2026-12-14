@@ -67,7 +67,8 @@ jobs:
             PR="https://github.com/${GITHUB_REPOSITORY}/compare/main...${BRANCH}?expand=1"
             echo "Could not open the pull request automatically (Settings, Actions, General: allow GitHub Actions to create pull requests). One click opens it: $PR" > note.md
           fi
-          # A pull request opened by this workflow's token does not start other workflows on its own, so start the checks.
+          # GitHub holds the pull_request checks on a bot-opened pull request until a maintainer presses "Approve and run workflows".
+          # This dispatch shows results on the branch early; only the approved run counts for branch protection.
           gh workflow run checks.yml --ref "$BRANCH" || true
-          { echo "Applied. Pull request: $PR"; echo; cat note.md 2>/dev/null; echo; cat proposal-summary.md; } > comment.md
+          { echo "Applied. Pull request: $PR"; echo; if [ -f note.md ]; then cat note.md; echo; fi; cat proposal-summary.md; } > comment.md
           gh issue comment "$ISSUE" --body-file comment.md

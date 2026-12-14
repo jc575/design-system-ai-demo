@@ -41,7 +41,7 @@ Every request lands as an issue from a form. The weekly triage puts it in one of
 | What qualifies | A token value change or a rebind to an existing primitive. Nothing is added, renamed or removed | A new token, a new component or prop, a rename, a removal, a new pattern |
 | How it arrives | "Propose a token change from Figma" form. The bot opens the pull request (`.github/workflows/token-proposal.yml`) | "Request a change to the design system" form (`system-request.yml`) |
 | Who decides | The checks, then one code owner | Core owner, after the steps below |
-| Steps | Checks green, code owner approves, merge, then press **Sync from code** in Figma | 1. Clarify the job (what the person needs, not the look). 2. Check reuse: which token or component almost works. 3. Decide: reuse, extend, add, or decline with a reason. 4. Design and build in one pull request with Figma, code, stories and docs together |
+| Steps | On the pull request, press **Approve and run workflows** (GitHub holds checks on pull requests a bot opened, so a person stays in the loop). Checks green, code owner approves, merge, then press **Sync from code** in Figma. First live run: issue 12 to pull request 13, Dec 14 | 1. Clarify the job (what the person needs, not the look). 2. Check reuse: which token or component almost works. 3. Decide: reuse, extend, add, or decline with a reason. 4. Design and build in one pull request with Figma, code, stories and docs together |
 | Target time | Within a week | Decision within two weeks. Build time depends on size |
 | If it fails | The pull request shows why (contrast, parity, token lint). The designer adjusts in Figma and proposes again | Declined requests stay closed with the reason, so the next person finds the answer |
 
