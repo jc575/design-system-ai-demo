@@ -1,0 +1,24 @@
+name: Propose a token change from Figma
+description: Paste what the Figma plugin's "Propose change" gives you. A bot opens the pull request and the checks decide. No git needed.
+title: "[Token proposal] "
+labels: ["token-proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Code is the source of truth. Figma is where you propose. This form turns your Figma change into a pull request.
+        1. In the Figma Library, change the variable (point it at another primitive, or change a primitive's value).
+        2. Run the plugin **Design system parity**, write one line about why, press **Propose change**, then **Copy**.
+        3. Paste below and submit. A bot applies it, runs every check, and links the pull request here.
+  - type: textarea
+    id: why
+    attributes:
+      label: What job does this change do?
+      description: The problem for the person using the product, not the look. For example, "hover is hard to tell apart from rest for low vision users".
+    validations: { required: true }
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: Paste exactly what the plugin copied. It starts with ```json.
+    validations: { required: true }

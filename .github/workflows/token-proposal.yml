@@ -1,0 +1,73 @@
+# Figma to code lane. A designer submits the "Propose a token change from Figma" form.
+# This applies the proposal with scripts/apply-proposal.mjs on a branch and opens a pull request.
+# The checks workflow then decides, the same as for any other change. Nothing merges red.
+name: token-proposal
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: token-proposal-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  apply:
+    if: contains(github.event.issue.labels.*.name, 'token-proposal')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ github.event.issue.number }}
+      ISSUE_TITLE: ${{ github.event.issue.title }}
+      ISSUE_BODY: ${{ github.event.issue.body }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Apply the proposal
+        id: apply
+        run: |
+          printf '%s' "$ISSUE_BODY" > issue-body.md
+          if npm run --silent apply:proposal -- --issue issue-body.md --summary proposal-summary.md > apply.log 2>&1; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+          cat apply.log
+      - name: Explain why it could not be applied
+        if: steps.apply.outputs.ok != 'true'
+        run: |
+          { echo "The proposal was not applied, so no pull request was opened."; echo; echo '```'; cat apply.log; echo '```'; } > comment.md
+          gh issue comment "$ISSUE" --body-file comment.md
+      - name: Push a branch and open the pull request
+        if: steps.apply.outputs.ok == 'true'
+        run: |
+          BRANCH="token-proposal/issue-$ISSUE"
+          git config user.name "token-proposal bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add src/tokens figma src/docs/blocks docs mcp 2>/dev/null || true
+          git commit -m "Token proposal from Figma (#$ISSUE)" -m "Applied by scripts/apply-proposal.mjs. Closes #$ISSUE."
+          git push --force origin "$BRANCH"
+          { cat proposal-summary.md; echo; echo "Closes #$ISSUE"; } > pr-body.md
+          if PR=$(gh pr view "$BRANCH" --json url -q .url 2>/dev/null); then
+            gh pr edit "$BRANCH" --body-file pr-body.md
+          elif PR=$(gh pr create --head "$BRANCH" --base main --title "${ISSUE_TITLE}" --body-file pr-body.md 2>pr-error.log); then
+            :
+          else
+            PR="https://github.com/${GITHUB_REPOSITORY}/compare/main...${BRANCH}?expand=1"
+            echo "Could not open the pull request automatically (Settings, Actions, General: allow GitHub Actions to create pull requests). One click opens it: $PR" > note.md
+          fi
+          # A pull request opened by this workflow's token does not start other workflows on its own, so start the checks.
+          gh workflow run checks.yml --ref "$BRANCH" || true
+          { echo "Applied. Pull request: $PR"; echo; cat note.md 2>/dev/null; echo; cat proposal-summary.md; } > comment.md
+          gh issue comment "$ISSUE" --body-file comment.md

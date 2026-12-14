@@ -1,6 +1,6 @@
 {
   "name": "ds-ecosystem",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Design system knowledge for AI tools: skills for building components, auditing tokens, writing knowledge, onboarding people and shipping a design, plus an MCP server that answers from the live repo (knowledge, products, sources, tokens, contrast, decisions, components, checks).",
   "author": {
     "name": "Jeremy Candelario"

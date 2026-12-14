@@ -47,7 +47,9 @@ const SEM_OTHER = [
   /^--motion-duration-(fast|spin)$/,
 ];
 const allSemantic = { ...sharedDecls, ...lightDecls, ...darkDecls };
-for (const [name, value] of Object.entries(allSemantic)) {
+// Check every block on its own. Merging them would hide a light value behind its dark override (found Dec 13 by the Figma proposal lane).
+const semanticEntries = [...Object.entries(sharedDecls), ...Object.entries(lightDecls), ...Object.entries(darkDecls)];
+for (const [name, value] of semanticEntries) {
   const isColor = name.startsWith('--color-');
   if (isColor) {
     const m = name.match(SEM_COLOR);

@@ -246,7 +246,60 @@
     return { dryRun, changes, created: changes.filter((c) => c.action === "create").length, updated: changes.filter((c) => c.action === "update").length };
   }
 
+  // figma-plugin/src/propose.js
+  var norm2 = (v) => typeof v === "string" ? v.toLowerCase() : v;
+  var same2 = (a, b) => typeof a === "number" && typeof b === "number" ? Math.abs(a - b) < 0.01 : norm2(a) === norm2(b);
+  var PROPOSAL_KIND = "ds-token-proposal";
+  var figmaDigest = (name, rec, modes) => {
+    var _a, _b;
+    return hash(canon({ name, type: rec.t, scopes: (_a = rec.s) != null ? _a : [], syntax: (_b = rec.cs) != null ? _b : "", modes: modes.map((m) => {
+      var _a2, _b2;
+      return ((_a2 = rec.a) == null ? void 0 : _a2[m]) ? { alias: rec.a[m] } : { value: (_b2 = rec.v) == null ? void 0 : _b2[m] };
+    }) }));
+  };
+  function buildProposal(spec, snap, { note = "" } = {}) {
+    var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j;
+    const changes = [];
+    const digests = {};
+    const skipped = [];
+    for (const col of spec.collections) {
+      const sc = (_a = snap.collections) == null ? void 0 : _a[col.name];
+      if (!(sc == null ? void 0 : sc.vars)) {
+        skipped.push(`${col.name}: no full snapshot for this collection`);
+        continue;
+      }
+      for (const v of col.variables) {
+        const f = sc.vars[v.name];
+        if (!f) continue;
+        if (f.t !== v.figmaType) {
+          skipped.push(`${v.name}: type changed in Figma (${v.figmaType} to ${f.t}). Types change in code only.`);
+          continue;
+        }
+        let changed = false;
+        for (const mode of col.modes) {
+          const want = col.modes.length === 1 ? { aliasOf: (_b = v.aliasOf) != null ? _b : null, figmaValue: v.figmaValue } : v[mode.toLowerCase()];
+          const aliasHave = (_d = (_c = f.a) == null ? void 0 : _c[mode]) != null ? _d : null;
+          const aliasWant = (_e = want.aliasOf) != null ? _e : null;
+          if (aliasHave !== aliasWant) {
+            changes.push(aliasHave ? { collection: col.name, name: v.name, cssName: v.cssName, mode, from: aliasWant != null ? aliasWant : want.figmaValue, to: { alias: aliasHave } } : { collection: col.name, name: v.name, cssName: v.cssName, mode, from: aliasWant != null ? aliasWant : want.figmaValue, to: { value: (_f = f.v) == null ? void 0 : _f[mode] } });
+            changed = true;
+          } else if (!aliasHave && v.figmaType !== "STRING" && !same2((_g = f.v) == null ? void 0 : _g[mode], want.figmaValue)) {
+            changes.push({ collection: col.name, name: v.name, cssName: v.cssName, mode, from: want.figmaValue, to: { value: (_h = f.v) == null ? void 0 : _h[mode] } });
+            changed = true;
+          }
+        }
+        if (changed) ((_j = digests[_i = col.name]) != null ? _j : digests[_i] = {})[v.name] = figmaDigest(v.name, f, col.modes);
+      }
+    }
+    return { kind: PROPOSAL_KIND, version: 1, baseHash: spec.hash, note, changes, digests, skipped };
+  }
+  var describeChange = (c) => {
+    var _a, _b;
+    return `${c.name} (${c.mode}): ${(_a = c.from) != null ? _a : "nothing"} to ${(_b = c.to.alias) != null ? _b : c.to.value}`;
+  };
+
   // figma-plugin/src/main.js
+  var PROPOSAL_FORM = "https://github.com/jc575/design-system-ai-demo/issues/new?template=token-proposal.yml";
   figma.showUI(__html__, { width: 460, height: 560, themeColors: true });
   figma.ui.onmessage = async (msg) => {
     try {
@@ -259,6 +312,12 @@
         const findings = compare(msg.spec, snap);
         figma.ui.postMessage({ type: "audit", findings, summary: summarize(findings), specHash: msg.spec.hash, snapshotHash: snap.syncedHash });
       }
+      if (msg.type === "propose") {
+        const snap = await takeSnapshot();
+        const proposal = buildProposal(msg.spec, snap, { note: msg.note || "" });
+        figma.ui.postMessage({ type: "propose", proposal, lines: proposal.changes.map(describeChange) });
+      }
+      if (msg.type === "open-form") figma.openExternal(PROPOSAL_FORM);
       if (msg.type === "sync") {
         const result = await syncFromCode(msg.spec, { dryRun: !msg.apply });
         if (msg.apply) {
