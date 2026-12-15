@@ -18,6 +18,7 @@ const meta: Meta<typeof Tabs> = {
     value: { description: 'The selected tab id. Leave out to let the component keep track.', control: false },
     defaultValue: { description: 'The tab that starts selected.', control: false },
     onChange: { description: 'Called with the new tab id.', control: false },
+    size: { description: 'md (default) or sm for dense panels. Same name and options as the Figma variant.', control: 'inline-radio', options: ['md', 'sm'] },
   },
   args: { label: 'Finding details', tabs },
 };
@@ -25,6 +26,7 @@ export default meta;
 type Story = StoryObj<typeof Tabs>;
 export const Playground: Story = {};
 export const SecondSelected: Story = { args: { defaultValue: 'history' } };
+export const Small: Story = { args: { size: 'sm' } };
 export const KeyboardArrows: Story = {
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);

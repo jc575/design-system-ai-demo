@@ -1,6 +1,8 @@
 import React, { useId, useRef, useState } from 'react';
 import './Tabs.css';
 
+export type TabsSize = 'md' | 'sm';
+
 export interface TabItem {
   /** Stable id for the tab. */
   id: string;
@@ -21,10 +23,12 @@ export interface TabsProps {
   defaultValue?: string;
   /** Called with the new tab id when the person picks a tab. */
   onChange?: (id: string) => void;
+  /** Two sizes, so this is a variant (it maps to a Figma variant of the same name). sm is for dense panels such as a drawer; md is the default. */
+  size?: TabsSize;
 }
 
 /** Tabs switch between views of the same thing. Arrow keys move between tabs, Home and End jump to the first and last, and Tab moves into the panel. */
-export const Tabs = ({ label, tabs, value, defaultValue, onChange }: TabsProps) => {
+export const Tabs = ({ label, tabs, value, defaultValue, onChange, size = 'md' }: TabsProps) => {
   const base = useId();
   const [inner, setInner] = useState(defaultValue ?? tabs[0]?.id);
   const selected = value ?? inner;
@@ -39,7 +43,7 @@ export const Tabs = ({ label, tabs, value, defaultValue, onChange }: TabsProps) 
     else if (e.key === 'End') go(tabs.length - 1);
   };
   return (
-    <div className="ds-tabs">
+    <div className={`ds-tabs ds-tabs--${size}`}>
       <div className="ds-tabs__list" role="tablist" aria-label={label} onKeyDown={onKeyDown}>
         {tabs.map((t) => (
           <button

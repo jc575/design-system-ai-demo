@@ -11,12 +11,20 @@
   --tabs-panel-pad: var(--space-md);
   --tabs-radius: var(--radius-control);
   --tabs-min-height: 2.75rem;
+  --tabs-font: var(--type-label-lg);
+}
+/* Small: for dense panels such as a drawer. 32px tall, still above the 24px target size in WCAG 2.5.8. */
+.ds-tabs--sm {
+  --tabs-pad-x: var(--space-sm);
+  --tabs-pad-y: var(--space-xs);
+  --tabs-min-height: 2rem;
+  --tabs-font: var(--type-label-md);
 }
 .ds-tabs__list { display: flex; gap: var(--space-xs); border-bottom: var(--border-width-default) solid var(--tabs-border); overflow-x: auto; }
 .ds-tabs__tab {
   flex: none; margin-bottom: calc(var(--border-width-default) * -1);
   padding: var(--tabs-pad-y) var(--tabs-pad-x); min-height: var(--tabs-min-height); box-sizing: border-box;
-  background: transparent; color: var(--tabs-fg); font: var(--type-label-lg);
+  background: transparent; color: var(--tabs-fg); font: var(--tabs-font);
   border: 0; border-bottom: var(--tabs-indicator-width) solid transparent; border-radius: var(--tabs-radius) var(--tabs-radius) 0 0; cursor: pointer;
 }
 .ds-tabs__tab:hover { background: var(--tabs-hover-bg); color: var(--tabs-fg-selected); }
