@@ -1921,6 +1921,56 @@
         "refDark": null,
         "hexLight": null,
         "hexDark": null
+      },
+      {
+        "name": "--tabs-font",
+        "where": "default",
+        "value": "var(--type-label-lg)",
+        "semantic": "--type-label-lg",
+        "refLight": null,
+        "refDark": null,
+        "hexLight": "var(--ref-font-weight-semibold) var(--ref-font-size-16) / var(--ref-line-height-snug) var(--font-body)",
+        "hexDark": "var(--ref-font-weight-semibold) var(--ref-font-size-16) / var(--ref-line-height-snug) var(--font-body)"
+      },
+      {
+        "name": "--tabs-pad-x",
+        "where": "--sm",
+        "value": "var(--space-sm)",
+        "semantic": "--space-sm",
+        "refLight": "--ref-space-2",
+        "refDark": "--ref-space-2",
+        "hexLight": "0.5rem",
+        "hexDark": "0.5rem"
+      },
+      {
+        "name": "--tabs-pad-y",
+        "where": "--sm",
+        "value": "var(--space-xs)",
+        "semantic": "--space-xs",
+        "refLight": "--ref-space-1",
+        "refDark": "--ref-space-1",
+        "hexLight": "0.25rem",
+        "hexDark": "0.25rem"
+      },
+      {
+        "name": "--tabs-min-height",
+        "where": "--sm",
+        "value": "2rem",
+        "semantic": null,
+        "refLight": null,
+        "refDark": null,
+        "hexLight": null,
+        "hexDark": null
+      },
+      {
+        "name": "--tabs-font",
+        "where": "--sm",
+        "value": "var(--type-label-md)",
+        "semantic": "--type-label-md",
+        "refLight": null,
+        "refDark": null,
+        "hexLight": "var(--ref-font-weight-semibold) var(--ref-font-size-14) / var(--ref-line-height-snug) var(--font-body)",
+        "hexDark": "var(--ref-font-weight-semibold) var(--ref-font-size-14) / var(--ref-line-height-snug) var(--font-body)"
       }
     ],
     "direct": [
@@ -1933,6 +1983,7 @@
       "--tabs-fg",
       "--tabs-fg-selected",
       "--tabs-focus",
+      "--tabs-font",
       "--tabs-hover-bg",
       "--tabs-indicator",
       "--tabs-indicator-width",
@@ -1941,8 +1992,7 @@
       "--tabs-pad-y",
       "--tabs-panel-pad",
       "--tabs-radius",
-      "--type-body-md",
-      "--type-label-lg"
+      "--type-body-md"
     ]
   },
   "Skeleton": {

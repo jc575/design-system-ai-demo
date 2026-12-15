@@ -1,6 +1,6 @@
 {
   "pluginVersion": "0.1.0",
-  "syncedHash": "bc3a65a8a274",
+  "syncedHash": "f5ae191224db",
   "collections": {
     "Primitives": {
       "modes": [
@@ -551,9 +551,14 @@
       "bools": []
     },
     "Tabs": {
-      "id": "59:107",
+      "id": "76:114",
       "page": "↪ Tabs",
-      "variants": {},
+      "variants": {
+        "size": [
+          "md",
+          "sm"
+        ]
+      },
       "bools": []
     },
     "Skeleton": {
