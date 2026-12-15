@@ -52,7 +52,7 @@
      "tool": "get_product",
      "ok": true,
      "missing": [],
-     "ms": 0,
+     "ms": 1,
      "chars": 2000
     }
    ]
@@ -68,7 +68,7 @@
      "tool": "list_products",
      "ok": true,
      "missing": [],
-     "ms": 1,
+     "ms": 0,
      "chars": 321
     },
     {
@@ -84,7 +84,7 @@
      "tool": "list_sources",
      "ok": true,
      "missing": [],
-     "ms": 0,
+     "ms": 1,
      "chars": 1912
     },
     {
@@ -92,7 +92,7 @@
      "tool": "list_components",
      "ok": true,
      "missing": [],
-     "ms": 1,
+     "ms": 2,
      "chars": 5662
     }
    ]
@@ -172,7 +172,7 @@
      "tool": "get_decision",
      "ok": true,
      "missing": [],
-     "ms": 1,
+     "ms": 0,
      "chars": 3853
     },
     {
@@ -180,8 +180,8 @@
      "tool": "get_decision",
      "ok": true,
      "missing": [],
-     "ms": 0,
-     "chars": 3648
+     "ms": 1,
+     "chars": 5131
     },
     {
      "ask": "What about a topic nobody decided?",
@@ -189,7 +189,7 @@
      "ok": true,
      "missing": [],
      "ms": 0,
-     "chars": 1494
+     "chars": 1567
     }
    ]
   },
@@ -204,7 +204,7 @@
      "tool": "get_product",
      "ok": true,
      "missing": [],
-     "ms": 1,
+     "ms": 0,
      "chars": 2000
     },
     {
@@ -228,7 +228,7 @@
      "tool": "get_component",
      "ok": true,
      "missing": [],
-     "ms": 0,
+     "ms": 1,
      "chars": 1130
     },
     {
@@ -236,7 +236,7 @@
      "tool": "read_knowledge",
      "ok": true,
      "missing": [],
-     "ms": 1,
+     "ms": 0,
      "chars": 5084
     }
    ]
@@ -276,7 +276,7 @@
      "tool": "list_skills",
      "ok": true,
      "missing": [],
-     "ms": 0,
+     "ms": 1,
      "chars": 2236
     },
     {
@@ -284,7 +284,7 @@
      "tool": "get_component",
      "ok": true,
      "missing": [],
-     "ms": 1,
+     "ms": 0,
      "chars": 921
     }
    ]
@@ -301,7 +301,7 @@
      "ok": true,
      "missing": [],
      "ms": 0,
-     "chars": 3940
+     "chars": 4235
     }
    ]
   },
@@ -333,7 +333,7 @@
      "ok": true,
      "missing": [],
      "ms": 0,
-     "chars": 15957
+     "chars": 17443
     }
    ]
   },
@@ -380,7 +380,7 @@
      "tool": "list_knowledge",
      "ok": true,
      "missing": [],
-     "ms": 0,
+     "ms": 1,
      "chars": 8632
     },
     {
@@ -388,7 +388,7 @@
      "tool": "list_knowledge",
      "ok": true,
      "missing": [],
-     "ms": 1,
+     "ms": 0,
      "chars": 8632
     },
     {
@@ -452,7 +452,7 @@
      "tool": "get_decision",
      "ok": true,
      "missing": [],
-     "ms": 0,
+     "ms": 1,
      "chars": 4142
     },
     {
@@ -460,7 +460,7 @@
      "tool": "list_skills",
      "ok": true,
      "missing": [],
-     "ms": 1,
+     "ms": 0,
      "chars": 2236
     }
    ]
@@ -492,7 +492,7 @@
      "tool": "read_knowledge",
      "ok": true,
      "missing": [],
-     "ms": 0,
+     "ms": 1,
      "chars": 859
     }
    ]
@@ -508,7 +508,7 @@
      "tool": "read_knowledge",
      "ok": true,
      "missing": [],
-     "ms": 1,
+     "ms": 0,
      "chars": 2663
     },
     {
@@ -516,7 +516,7 @@
      "tool": "get_component",
      "ok": true,
      "missing": [],
-     "ms": 0,
+     "ms": 1,
      "chars": 765
     },
     {
@@ -524,7 +524,7 @@
      "tool": "get_decision",
      "ok": true,
      "missing": [],
-     "ms": 1,
+     "ms": 0,
      "chars": 4040
     },
     {
@@ -532,7 +532,7 @@
      "tool": "read_knowledge",
      "ok": true,
      "missing": [],
-     "ms": 0,
+     "ms": 1,
      "chars": 2240
     },
     {
@@ -556,7 +556,7 @@
      "tool": "read_knowledge",
      "ok": true,
      "missing": [],
-     "ms": 1,
+     "ms": 0,
      "chars": 2105
     },
     {
@@ -572,7 +572,7 @@
      "tool": "get_decision",
      "ok": true,
      "missing": [],
-     "ms": 0,
+     "ms": 1,
      "chars": 3682
     },
     {
@@ -596,7 +596,7 @@
      "tool": "read_knowledge",
      "ok": true,
      "missing": [],
-     "ms": 1,
+     "ms": 0,
      "chars": 2124
     },
     {
@@ -620,7 +620,7 @@
      "tool": "get_component",
      "ok": true,
      "missing": [],
-     "ms": 0,
+     "ms": 1,
      "chars": 1063
     }
    ]
@@ -636,7 +636,7 @@
      "tool": "read_knowledge",
      "ok": true,
      "missing": [],
-     "ms": 1,
+     "ms": 0,
      "chars": 2021
     },
     {
@@ -644,7 +644,7 @@
      "tool": "get_decision",
      "ok": true,
      "missing": [],
-     "ms": 0,
+     "ms": 1,
      "chars": 3091
     },
     {
@@ -660,7 +660,7 @@
      "tool": "list_skills",
      "ok": true,
      "missing": [],
-     "ms": 1,
+     "ms": 0,
      "chars": 2236
     }
    ]
@@ -692,7 +692,7 @@
      "tool": "list_sources",
      "ok": true,
      "missing": [],
-     "ms": 0,
+     "ms": 1,
      "chars": 1912
     },
     {
@@ -700,7 +700,7 @@
      "tool": "list_components",
      "ok": true,
      "missing": [],
-     "ms": 1,
+     "ms": 0,
      "chars": 5662
     }
    ]
@@ -724,7 +724,7 @@
      "tool": "find_token",
      "ok": true,
      "missing": [],
-     "ms": 0,
+     "ms": 1,
      "chars": 135
     },
     {
