@@ -17,6 +17,7 @@ const preview: Preview = {
         items: [
           { value: 'light', title: 'Light' },
           { value: 'dark', title: 'Dark' },
+          { value: 'high-contrast', title: 'High contrast' },
         ],
         dynamicTitle: true,
       },
@@ -24,7 +25,7 @@ const preview: Preview = {
   },
   decorators: [
     (Story, context) => {
-      const theme = context.globals.theme === 'dark' ? 'dark' : 'light';
+      const theme = ['dark', 'high-contrast'].includes(context.globals.theme) ? context.globals.theme : 'light';
       document.documentElement.setAttribute('data-theme', theme);
       return (
         <div className="ds-canvas">

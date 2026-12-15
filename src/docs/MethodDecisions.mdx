@@ -278,6 +278,26 @@ To change a decision, add a new entry that supersedes the old one. Do not edit h
 
 ---
 
+## ADR-016: High contrast is a third mode that overrides colour only
+
+**Status:** Accepted. Direction from Jeremy (next step by priority, Dec 14).
+
+**Context:** Scale means more than one theme from one source. Light and dark existed. A high contrast mode proves the token layers can carry an accessibility mode without touching components.
+
+**Options considered:** A dark based high contrast. A light based high contrast. Both at once.
+
+**Decision:** One light based mode, `data-theme="high-contrast"`, that overrides colour tokens only. Space, type, radius and shadows fall back to light. In Figma it is a third mode on the Semantic collection, "High contrast".
+
+**Why:** WCAG 1.4.6 (Contrast Enhanced, AAA) asks for 7:1 for text. GitHub's Primer ships light and dark high contrast themes as separate modes of the same tokens, which is the same pattern. A light base covers the common case first; the contrast check holds the promise (text 7:1, controls and icons 4.5:1) on every change.
+
+**Found while building:** In Figma, a new mode copies its values from the last mode (Dark), not the default one, so the shadows arrived dark. The plugin's Sync from code sets every value, so that copy never survives. The fix is written next to `addMode` in `figma-plugin/src/figma.js`.
+
+**Trade-offs:** No dark high contrast yet. The MCP contrast tool still reports light and dark only.
+
+**Revisit when:** A pilot user asks for dark high contrast, or the portfolio theme switcher needs it.
+
+---
+
 ## What we did not decide yet
 
 - Multi-brand theming (a fourth layer or a theme axis separate from light and dark).

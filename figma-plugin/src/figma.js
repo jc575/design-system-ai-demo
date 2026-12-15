@@ -2,7 +2,7 @@
 // Written to also run through the Figma MCP "use_figma" tool, which is how it is tested without a person clicking.
 // Rules: never deletes anything. Sync only creates and updates variables. Styles and components are reported, never rewritten.
 
-import { hash, canon } from './compare.js';
+import { hash, canon, modeKey } from './compare.js';
 const hex = ({ r, g, b, a = 1 }) => '#' + [r, g, b].map((x) => Math.round(x * 255).toString(16).padStart(2, '0')).join('') + (a < 1 ? Math.round(a * 255).toString(16).padStart(2, '0') : '');
 const unhex = (h) => { const m = h.replace('#', ''); return { r: parseInt(m.slice(0, 2), 16) / 255, g: parseInt(m.slice(2, 4), 16) / 255, b: parseInt(m.slice(4, 6), 16) / 255, a: m.length === 8 ? parseInt(m.slice(6, 8), 16) / 255 : 1 }; };
 const round = (n) => Math.round(n * 1000) / 1000;
@@ -76,6 +76,8 @@ export async function syncFromCode(spec, { dryRun = true, collectionSuffix = '' 
     const cname = col.name + collectionSuffix;
     let fc = cols.find((c) => c.name === cname);
     if (!fc) { changes.push({ action: 'create', name: cname, detail: `collection with modes ${col.modes.join(', ')}` }); if (!dryRun) { fc = figma.variables.createVariableCollection(cname); fc.renameMode(fc.modes[0].modeId, col.modes[0]); for (const m of col.modes.slice(1)) fc.addMode(m); cols.push(fc); } }
+    // A collection that exists but lacks a mode the code has (for example a new High contrast theme) gets the mode added.
+    if (fc) for (const m of col.modes) if (!fc.modes.some((x) => x.name === m)) { changes.push({ action: 'create', name: `${cname} / ${m}`, detail: 'mode' }); if (!dryRun) fc.addMode(m); } // Figma copies the new mode's values from the last mode, not the default one. The loop below sets every value, so that copy never survives.
     touched[col.name] = fc;
   }
   const lookup = (collName, name) => { const fc = touched[collName]; return fc ? all.find((v) => v.variableCollectionId === fc.id && v.name === name) : null; };
@@ -87,7 +89,7 @@ export async function syncFromCode(spec, { dryRun = true, collectionSuffix = '' 
       if (!dryRun) { fv.scopes = v.scopes; fv.setVariableCodeSyntax('WEB', `var(${v.cssName})`); }
       for (const m of col.modes) {
         const mode = fc.modes.find((x) => x.name === m);
-        const want = col.modes.length === 1 ? v : v[m.toLowerCase()];
+        const want = col.modes.length === 1 ? v : v[modeKey(m)];
         let value;
         if (want.aliasOf) { const target = lookup('Primitives', want.aliasOf); if (!target) { changes.push({ action: 'skip', name: v.name, detail: `alias target ${want.aliasOf} missing` }); continue; } value = { type: 'VARIABLE_ALIAS', id: target.id }; }
         else if (v.figmaType === 'COLOR') value = unhex(want.figmaValue ?? want.value);

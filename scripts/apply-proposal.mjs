@@ -90,11 +90,13 @@ for (const c of p.changes) {
     setDecl(file, (s) => s === ':root', c.cssName, value);
   } else if (c.collection === 'Semantic') {
     const value = cssValueFor(c);
-    const modeTest = c.mode === 'Dark' ? (s) => s.includes("[data-theme='dark']") : (s) => s.includes("[data-theme='light']");
+    // Each Figma mode has its own block in semantic.css: Light is :root plus [data-theme='light'], Dark and High contrast override it.
+    const theme = c.mode.toLowerCase().replace(/\s+/g, '-');
+    const modeTest = (s) => s.includes(`[data-theme='${theme}']`);
     if (!setDecl('semantic.css', modeTest, c.cssName, value)) {
       // Declared once for both modes. Change it there if this proposal changes both modes the same way, else add a mode override.
       const both = p.changes.filter((x) => x.name === c.name);
-      const sameBoth = both.length === 2 && JSON.stringify(both[0].to) === JSON.stringify(both[1].to);
+      const sameBoth = both.length > 1 && both.every((x) => JSON.stringify(x.to) === JSON.stringify(both[0].to));
       if (sameBoth) { if (c.mode === 'Light') setDecl('semantic.css', (s) => s === ':root', c.cssName, value); }
       else setDecl('semantic.css', modeTest, c.cssName, value, { insert: true });
     }

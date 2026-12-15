@@ -3,10 +3,11 @@
 // Use it to test the Figma-to-code lane, to rehearse the demo, or when Figma is down.
 //
 // Run: npm run propose:sim -- "color/bg/action/hover:Light=blue/900" [more edits] [--note "why"] [--out proposal.json]
-//   An edit is  <variable>:<Mode>=<alias or value>.  Modes: Light, Dark (Semantic) or Value (Primitives).
+//   An edit is  <variable>:<Mode>=<alias or value>.  Modes: Light, Dark, High contrast (Semantic) or Value (Primitives).
 //   Alias:  color/text/secondary:Light=slate/500      Raw:  blue/800:Value=#00336a
 import { readFileSync, writeFileSync } from 'node:fs';
 import { buildProposal, describeChange } from '../figma-plugin/src/propose.js';
+import { modeKey } from '../figma-plugin/src/compare.js';
 
 const args = process.argv.slice(2);
 const opt = (n) => { const i = args.indexOf(n); return i >= 0 ? args.splice(i, 2)[1] : null; };
@@ -22,7 +23,7 @@ for (const col of spec.collections) {
   for (const v of col.variables) {
     const rec = { t: v.figmaType, s: v.scopes, cs: `var(${v.cssName})`, v: {}, a: {} };
     for (const m of col.modes) {
-      const w = col.modes.length === 1 ? v : v[m.toLowerCase()];
+      const w = col.modes.length === 1 ? v : v[modeKey(m)];
       if (w.aliasOf) rec.a[m] = w.aliasOf;
       rec.v[m] = w.figmaValue;
     }
@@ -34,7 +35,7 @@ for (const col of spec.collections) {
 /* The designer's edits */
 if (!args.length) { console.error('Name at least one edit, for example "color/bg/action/hover:Light=blue/900".'); process.exit(1); }
 for (const e of args) {
-  const m = e.match(/^([^:]+):(\w+)=(.+)$/);
+  const m = e.match(/^([^:]+):([^=]+)=(.+)$/);
   if (!m) { console.error(`Can't read "${e}". Use <variable>:<Mode>=<alias or value>.`); process.exit(1); }
   const [, name, mode, to] = m;
   const hit = byName[name];
@@ -43,7 +44,7 @@ for (const e of args) {
   if (byName[to]) {
     rec.a[mode] = to;
     const t = byName[to];
-    rec.v[mode] = t.col.modes.length === 1 ? t.v.figmaValue : t.v[mode.toLowerCase()].figmaValue;
+    rec.v[mode] = t.col.modes.length === 1 ? t.v.figmaValue : t.v[modeKey(mode)].figmaValue;
   } else {
     delete rec.a[mode];
     rec.v[mode] = /^-?\d*\.?\d+$/.test(to) ? Number(to) : to.toLowerCase();

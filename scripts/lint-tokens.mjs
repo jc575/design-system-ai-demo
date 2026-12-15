@@ -2,7 +2,7 @@
 // Run: npm run lint:tokens     Exit code 1 if anything fails.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { refs, lightDecls, darkDecls, sharedDecls, stripComments } from './lib/tokens.mjs';
+import { refs, lightDecls, darkDecls, hcDecls, sharedDecls, stripComments } from './lib/tokens.mjs';
 import { PAIRS, EXEMPT } from './contrast-pairs.mjs';
 
 const errors = [];
@@ -48,7 +48,7 @@ const SEM_OTHER = [
 ];
 const allSemantic = { ...sharedDecls, ...lightDecls, ...darkDecls };
 // Check every block on its own. Merging them would hide a light value behind its dark override (found Dec 13 by the Figma proposal lane).
-const semanticEntries = [...Object.entries(sharedDecls), ...Object.entries(lightDecls), ...Object.entries(darkDecls)];
+const semanticEntries = [...Object.entries(sharedDecls), ...Object.entries(lightDecls), ...Object.entries(darkDecls), ...Object.entries(hcDecls)];
 for (const [name, value] of semanticEntries) {
   const isColor = name.startsWith('--color-');
   if (isColor) {
@@ -68,6 +68,11 @@ const lk = new Set(themed(lightDecls)), dk = new Set(themed(darkDecls));
 const colorTokens = [...lk].filter((k) => k.startsWith('--color-'));
 for (const k of lk) if (!dk.has(k)) fail(k, 'Defined in light but missing in dark', 'Add the dark value.');
 for (const k of dk) if (!lk.has(k)) fail(k, 'Defined in dark but missing in light', 'Add the light value.');
+// High contrast overrides colour only, and only tokens light already defines. Anything it leaves out falls back to light.
+for (const k of Object.keys(hcDecls)) {
+  if (!k.startsWith('--color-')) fail(k, 'High contrast may only override colour tokens', 'Remove it from the high contrast block; it comes from light.');
+  else if (!lk.has(k)) fail(k, 'Defined in high contrast but missing in light', 'Add the light value first.');
+}
 
 /* ---------- 4. Evidence: every colour token has a registered contrast pair or a written exemption ---------- */
 const covered = new Set(PAIRS.flatMap(([fg, bg]) => [fg, bg]));

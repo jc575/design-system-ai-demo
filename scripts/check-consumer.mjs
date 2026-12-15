@@ -1,6 +1,6 @@
 // Consumer check. An app that uses the system writes semantic tokens only.
 // Fails if examples/consumer uses a primitive (--ref-*), a raw colour, or a token that does not exist.
-// It also builds the token bundle in memory and checks that light and dark both define every token the page uses.
+// It also checks that light and dark both define every token the page uses (high contrast falls back to light by design).
 // Run: npm run check:consumer
 import { readFileSync } from 'node:fs';
 import { lightDecls, darkDecls, sharedDecls } from './lib/tokens.mjs';

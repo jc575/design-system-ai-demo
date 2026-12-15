@@ -8,12 +8,14 @@ const sameList = (a = [], b = []) => a.length === b.length && [...a].sort().ever
 
 /** A short fingerprint of one variable: name, type, scopes, code syntax and each mode's alias or value.
  *  Figma side and code side build the same string, so a big file can be checked with a few KB instead of a full dump. */
+/** The key a mode's values live under in figma/variables.json: Light to light, High contrast to high-contrast (same as the data-theme value). */
+export const modeKey = (m) => m.toLowerCase().replace(/\s+/g, '-');
 export const hash = (str) => { let h = 5381; for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) >>> 0; return h.toString(36); };
 const num = (n) => String(+Number(n).toFixed(3));
 export const canon = ({ name, type, scopes, syntax, modes }) =>
   [name, type, [...scopes].sort().join('+'), syntax, modes.map((m) => (m.alias ? 'a:' + m.alias : 'v:' + (type === 'STRING' ? '' : type === 'FLOAT' ? num(m.value) : String(m.value).toLowerCase()))).join(',')].join('|');
 export const expectedDigest = (col, v) =>
-  hash(canon({ name: v.name, type: v.figmaType, scopes: v.scopes, syntax: `var(${v.cssName})`, modes: col.modes.map((m) => { const w = col.modes.length === 1 ? v : v[m.toLowerCase()]; return { alias: w.aliasOf ?? null, value: w.figmaValue }; }) }));
+  hash(canon({ name: v.name, type: v.figmaType, scopes: v.scopes, syntax: `var(${v.cssName})`, modes: col.modes.map((m) => { const w = col.modes.length === 1 ? v : v[modeKey(m)]; return { alias: w.aliasOf ?? null, value: w.figmaValue }; }) }));
 
 export function compare(spec, snap) {
   const out = [];
@@ -46,7 +48,7 @@ export function compare(spec, snap) {
       if (!f.cs || f.cs !== `var(${v.cssName})`) add('warn', 'variables', v.name, `Code syntax should be var(${v.cssName}). Figma has "${f.cs ?? ''}".`);
       if (v.figmaType === 'STRING') continue; // strings are checked by name only
       for (const mode of col.modes) {
-        const key = col.modes.length === 1 ? 'value' : mode.toLowerCase();
+        const key = col.modes.length === 1 ? 'value' : modeKey(mode);
         const want = col.modes.length === 1 ? v : v[key];
         const aliasWant = want.aliasOf ?? null;
         const aliasHave = f.a?.[mode] ?? null;

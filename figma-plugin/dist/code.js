@@ -4,6 +4,7 @@
   var norm = (v) => typeof v === "string" ? v.toLowerCase() : v;
   var same = (a, b) => typeof a === "number" && typeof b === "number" ? Math.abs(a - b) < 0.01 : norm(a) === norm(b);
   var sameList = (a = [], b = []) => a.length === b.length && [...a].sort().every((x, i) => x === [...b].sort()[i]);
+  var modeKey = (m) => m.toLowerCase().replace(/\s+/g, "-");
   var hash = (str) => {
     let h = 5381;
     for (let i = 0; i < str.length; i++) h = (h << 5) + h + str.charCodeAt(i) >>> 0;
@@ -13,7 +14,7 @@
   var canon = ({ name, type, scopes, syntax, modes }) => [name, type, [...scopes].sort().join("+"), syntax, modes.map((m) => m.alias ? "a:" + m.alias : "v:" + (type === "STRING" ? "" : type === "FLOAT" ? num(m.value) : String(m.value).toLowerCase())).join(",")].join("|");
   var expectedDigest = (col, v) => hash(canon({ name: v.name, type: v.figmaType, scopes: v.scopes, syntax: `var(${v.cssName})`, modes: col.modes.map((m) => {
     var _a;
-    const w = col.modes.length === 1 ? v : v[m.toLowerCase()];
+    const w = col.modes.length === 1 ? v : v[modeKey(m)];
     return { alias: (_a = w.aliasOf) != null ? _a : null, value: w.figmaValue };
   }) }));
   function compare(spec, snap) {
@@ -53,7 +54,7 @@
         if (!f.cs || f.cs !== `var(${v.cssName})`) add("warn", "variables", v.name, `Code syntax should be var(${v.cssName}). Figma has "${(_b = f.cs) != null ? _b : ""}".`);
         if (v.figmaType === "STRING") continue;
         for (const mode of col.modes) {
-          const key = col.modes.length === 1 ? "value" : mode.toLowerCase();
+          const key = col.modes.length === 1 ? "value" : modeKey(mode);
           const want = col.modes.length === 1 ? v : v[key];
           const aliasWant = (_c = want.aliasOf) != null ? _c : null;
           const aliasHave = (_e = (_d = f.a) == null ? void 0 : _d[mode]) != null ? _e : null;
@@ -199,6 +200,12 @@
           cols.push(fc);
         }
       }
+      if (fc) {
+        for (const m of col.modes) if (!fc.modes.some((x) => x.name === m)) {
+          changes.push({ action: "create", name: `${cname} / ${m}`, detail: "mode" });
+          if (!dryRun) fc.addMode(m);
+        }
+      }
       touched[col.name] = fc;
     }
     const lookup = (collName, name) => {
@@ -221,7 +228,7 @@
         }
         for (const m of col.modes) {
           const mode = fc.modes.find((x) => x.name === m);
-          const want = col.modes.length === 1 ? v : v[m.toLowerCase()];
+          const want = col.modes.length === 1 ? v : v[modeKey(m)];
           let value;
           if (want.aliasOf) {
             const target = lookup("Primitives", want.aliasOf);
@@ -277,7 +284,7 @@
         }
         let changed = false;
         for (const mode of col.modes) {
-          const want = col.modes.length === 1 ? { aliasOf: (_b = v.aliasOf) != null ? _b : null, figmaValue: v.figmaValue } : v[mode.toLowerCase()];
+          const want = col.modes.length === 1 ? { aliasOf: (_b = v.aliasOf) != null ? _b : null, figmaValue: v.figmaValue } : v[modeKey(mode)];
           const aliasHave = (_d = (_c = f.a) == null ? void 0 : _c[mode]) != null ? _d : null;
           const aliasWant = (_e = want.aliasOf) != null ? _e : null;
           if (aliasHave !== aliasWant) {
