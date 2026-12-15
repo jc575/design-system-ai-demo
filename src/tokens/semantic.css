@@ -175,6 +175,80 @@
   --elevation-modal: var(--ref-shadow-deep-4);
 }
 
+/* HIGH CONTRAST (light based). Overrides colour only; everything else comes from light.
+   Promise, checked by npm run contrast: text pairs reach 7:1 (WCAG 1.4.6, Contrast Enhanced, AAA)
+   and control and icon pairs reach 4.5:1 (stricter than the 3:1 that WCAG 1.4.11 asks for).
+   Turned on by data-theme="high-contrast". Apps can map the user's prefers-contrast: more setting to it. */
+[data-theme='high-contrast'] {
+  --color-bg-page: var(--ref-slate-0);
+  --color-bg-raised: var(--ref-slate-0);
+  --color-bg-inset: var(--ref-slate-50);
+  --color-bg-overlay: var(--ref-slate-0);
+  --color-bg-scrim: var(--ref-scrim-70);
+  --color-bg-disabled: var(--ref-slate-200);
+
+  --color-bg-action: var(--ref-blue-900);
+  --color-bg-action-hover: var(--ref-blue-950);
+  --color-bg-action-active: var(--ref-slate-1000);
+  --color-bg-action-subtle-hover: var(--ref-blue-50);
+  --color-bg-action-subtle-active: var(--ref-blue-100);
+
+  --color-bg-neutral: var(--ref-slate-1000);
+
+  --color-bg-danger: var(--ref-red-900);
+  --color-bg-danger-hover: var(--ref-red-950);
+  --color-bg-danger-active: var(--ref-slate-1000);
+  --color-bg-danger-subtle-hover: var(--ref-red-50);
+  --color-bg-danger-subtle-active: var(--ref-red-100);
+  --color-bg-success: var(--ref-green-900);
+  --color-bg-success-hover: var(--ref-green-950);
+  --color-bg-success-active: var(--ref-slate-1000);
+  --color-bg-success-subtle: var(--ref-green-50);
+
+  --color-bg-severity-critical: var(--ref-red-50);
+  --color-bg-severity-high: var(--ref-orange-50);
+  --color-bg-severity-medium: var(--ref-amber-50);
+  --color-bg-severity-low: var(--ref-blue-50);
+  --color-bg-severity-info: var(--ref-slate-50);
+
+  --color-text-primary: var(--ref-slate-1000);
+  --color-text-secondary: var(--ref-slate-900);
+  --color-text-disabled: var(--ref-slate-600);
+  --color-text-link: var(--ref-blue-900);
+  --color-text-on-action: var(--ref-slate-0);
+  --color-text-on-neutral: var(--ref-slate-0);
+  --color-text-on-danger: var(--ref-slate-0);
+  --color-text-danger: var(--ref-red-900);
+  --color-text-on-success: var(--ref-slate-0);
+  --color-text-success: var(--ref-green-900);
+  --color-text-severity-critical: var(--ref-red-900);
+  --color-text-severity-high: var(--ref-orange-900);
+  --color-text-severity-medium: var(--ref-amber-900);
+  --color-text-severity-low: var(--ref-blue-900);
+  --color-text-severity-info: var(--ref-slate-900);
+
+  --color-border-subtle: var(--ref-slate-500);
+  --color-border-strong: var(--ref-slate-900);
+  --color-border-focus: var(--ref-blue-900);
+  --color-border-danger: var(--ref-red-900);
+  --color-border-success: var(--ref-green-900);
+  --color-border-success-subtle: var(--ref-green-700);
+  --color-border-severity-critical: var(--ref-red-700);
+  --color-border-severity-high: var(--ref-orange-700);
+  --color-border-severity-medium: var(--ref-amber-700);
+  --color-border-severity-low: var(--ref-blue-700);
+  --color-border-severity-info: var(--ref-slate-700);
+
+  --color-icon-primary: var(--ref-slate-1000);
+  --color-icon-secondary: var(--ref-slate-900);
+  --color-icon-disabled: var(--ref-slate-500);
+  --color-icon-on-action: var(--ref-slate-0);
+  --color-icon-on-danger: var(--ref-slate-0);
+  --color-icon-danger: var(--ref-red-900);
+  --color-icon-on-success: var(--ref-slate-0);
+  --color-icon-success: var(--ref-green-900);
+}
+
 /* ---------- THEME INDEPENDENT SEMANTIC TOKENS ---------- */
 :root {
   /* SPACE: t-shirt sizes. Not every primitive gets a word. Fewer choices on purpose. */

@@ -1,6 +1,7 @@
-// Computes WCAG contrast ratios for every registered token pair, in both themes.
+// Computes WCAG contrast ratios for every registered token pair, in every theme.
+// High contrast promises more: text 7:1 (WCAG 1.4.6, AAA) instead of 4.5:1, and controls and icons 4.5:1 instead of 3:1.
 // Reads the real CSS files, resolves var() chains, and fails (exit 1) if any pair is below its minimum.
-import { light, dark, resolve, hexLuminance } from './lib/tokens.mjs';
+import { THEMES, resolve, hexLuminance } from './lib/tokens.mjs';
 import { PAIRS } from './contrast-pairs.mjs';
 
 const ratio = (a, b) => {
@@ -9,8 +10,9 @@ const ratio = (a, b) => {
 };
 let fails = 0, tight = 0;
 const rows = [];
-for (const [theme, map] of [['light', light], ['dark', dark]]) {
-  for (const [fg, bg, min, what] of PAIRS) {
+for (const [theme, map] of THEMES) {
+  for (const [fg, bg, base, what] of PAIRS) {
+    const min = theme === 'high-contrast' ? (base >= 4.5 ? 7 : 4.5) : base;
     const f = resolve(map, fg), b = resolve(map, bg);
     const r = f && b ? ratio(f, b) : NaN;
     const ok = r >= min;
@@ -21,5 +23,5 @@ for (const [theme, map] of [['light', light], ['dark', dark]]) {
 }
 if (process.argv.includes('--table')) console.table(rows);
 else for (const r of rows.filter((x) => x.result === 'FAIL')) console.log('FAIL', r);
-console.log(fails ? `${fails} pair(s) below minimum` : `All ${rows.length} checks pass (${PAIRS.length} pairs x 2 themes). ${tight} are within 0.3 of the minimum.`);
+console.log(fails ? `${fails} pair(s) below minimum` : `All ${rows.length} checks pass (${PAIRS.length} pairs x ${THEMES.length} themes; high contrast at 7:1 for text, 4.5:1 for controls). ${tight} are within 0.3 of the minimum.`);
 process.exit(fails ? 1 : 0);

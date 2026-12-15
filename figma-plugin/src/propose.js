@@ -7,7 +7,7 @@
 // `npm run parity` recomputes the digest from the code. If the two disagree, the translation was wrong
 // and the pull request is blocked. That is what makes "Figma proposes, code decides" checkable.
 
-import { hash, canon } from './compare.js';
+import { hash, canon, modeKey } from './compare.js';
 
 const norm = (v) => (typeof v === 'string' ? v.toLowerCase() : v);
 const same = (a, b) => (typeof a === 'number' && typeof b === 'number' ? Math.abs(a - b) < 0.01 : norm(a) === norm(b));
@@ -31,7 +31,7 @@ export function buildProposal(spec, snap, { note = '' } = {}) {
       if (f.t !== v.figmaType) { skipped.push(`${v.name}: type changed in Figma (${v.figmaType} to ${f.t}). Types change in code only.`); continue; }
       let changed = false;
       for (const mode of col.modes) {
-        const want = col.modes.length === 1 ? { aliasOf: v.aliasOf ?? null, figmaValue: v.figmaValue } : v[mode.toLowerCase()];
+        const want = col.modes.length === 1 ? { aliasOf: v.aliasOf ?? null, figmaValue: v.figmaValue } : v[modeKey(mode)];
         const aliasHave = f.a?.[mode] ?? null;
         const aliasWant = want.aliasOf ?? null;
         if (aliasHave !== aliasWant) {

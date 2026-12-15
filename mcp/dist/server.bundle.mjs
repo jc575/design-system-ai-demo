@@ -7368,10 +7368,13 @@ var init_color = __esm({
 // scripts/lib/tokens.mjs
 var tokens_exports = {};
 __export(tokens_exports, {
+  THEMES: () => THEMES,
   dark: () => dark,
   darkDecls: () => darkDecls,
   decls: () => decls,
+  hcDecls: () => hcDecls,
   hexLuminance: () => hexLuminance,
+  highContrast: () => highContrast,
   light: () => light,
   lightDecls: () => lightDecls,
   read: () => read,
@@ -7383,7 +7386,7 @@ __export(tokens_exports, {
 });
 import { readFileSync, readdirSync } from "node:fs";
 import { join as join2 } from "node:path";
-var read, stripComments, rules, decls, primitiveFiles, refs, semRules, lightRule, darkRule, sharedRule, lightDecls, darkDecls, sharedDecls, light, dark, resolve2;
+var read, stripComments, rules, decls, primitiveFiles, refs, semRules, lightRule, darkRule, hcRule, sharedRule, lightDecls, darkDecls, hcDecls, sharedDecls, light, dark, highContrast, THEMES, resolve2;
 var init_tokens = __esm({
   "scripts/lib/tokens.mjs"() {
     "use strict";
@@ -7398,13 +7401,17 @@ var init_tokens = __esm({
     semRules = rules(read("semantic.css"));
     lightRule = semRules.find((r) => r.selector.includes("[data-theme='light']"));
     darkRule = semRules.find((r) => r.selector.includes("[data-theme='dark']"));
+    hcRule = semRules.find((r) => r.selector.includes("[data-theme='high-contrast']"));
     sharedRule = semRules.find((r) => r.selector === ":root");
-    if (!lightRule || !darkRule || !sharedRule) throw new Error("Could not find the light, dark and shared blocks in semantic.css");
+    if (!lightRule || !darkRule || !hcRule || !sharedRule) throw new Error("Could not find the light, dark, high contrast and shared blocks in semantic.css");
     lightDecls = decls(lightRule.body);
     darkDecls = decls(darkRule.body);
+    hcDecls = decls(hcRule.body);
     sharedDecls = decls(sharedRule.body);
     light = { ...refs, ...sharedDecls, ...lightDecls };
     dark = { ...refs, ...sharedDecls, ...lightDecls, ...darkDecls };
+    highContrast = { ...refs, ...sharedDecls, ...lightDecls, ...hcDecls };
+    THEMES = [["light", light], ["dark", dark], ["high-contrast", highContrast]];
     resolve2 = (map2, name, depth = 0) => {
       const v = map2[name];
       if (v === void 0 || depth > 8) return void 0;

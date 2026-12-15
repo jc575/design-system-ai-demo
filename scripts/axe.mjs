@@ -34,7 +34,7 @@ await page.addInitScript(() => {
 });
 const report = [];
 let violations = 0;
-for (const theme of ['light', 'dark']) {
+for (const theme of ['light', 'dark', 'high-contrast']) {
   for (const s of stories) {
     await page.goto(`${base}/iframe.html?id=${s.id}&viewMode=story&globals=theme:${theme}`);
     await page.waitForSelector('#storybook-root *', { timeout: 10000 });

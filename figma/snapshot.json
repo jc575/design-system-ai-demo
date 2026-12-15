@@ -1,6 +1,6 @@
 {
   "pluginVersion": "0.1.0",
-  "syncedHash": "2675f031a59e",
+  "syncedHash": "bc3a65a8a274",
   "collections": {
     "Primitives": {
       "modes": [
@@ -213,108 +213,109 @@
     "Semantic": {
       "modes": [
         "Light",
-        "Dark"
+        "Dark",
+        "High contrast"
       ],
       "digests": {
-        "border/width/default": "18xb5o",
-        "border/width/emphasis": "17lj5vs",
-        "color/bg/action": "1urpym2",
-        "color/bg/action/active": "cwpzda",
-        "color/bg/action/hover": "mvx7pa",
-        "color/bg/action/subtle/active": "o6ehbc",
-        "color/bg/action/subtle/hover": "1nmycn0",
-        "color/bg/danger": "1g99jom",
-        "color/bg/danger/active": "k4ijbu",
-        "color/bg/danger/hover": "1kne53e",
-        "color/bg/danger/subtle/active": "17cqv78",
-        "color/bg/danger/subtle/hover": "158bemg",
-        "color/bg/disabled": "1n1h54f",
-        "color/bg/inset": "qygy8d",
-        "color/bg/overlay": "1fg71hd",
-        "color/bg/page": "ppx4ya",
-        "color/bg/raised": "hjv972",
-        "color/bg/severity/critical": "1qbguys",
-        "color/bg/severity/high": "axkls",
-        "color/bg/severity/info": "1x7vqtk",
-        "color/bg/severity/low": "1n02t4c",
-        "color/bg/severity/medium": "19w3g08",
-        "color/border/danger": "1t4lveb",
-        "color/border/focus": "lqjoay",
-        "color/border/severity/critical": "6ytoop",
-        "color/border/severity/high": "1b14vut",
-        "color/border/severity/info": "8juewl",
-        "color/border/severity/low": "kibokh",
-        "color/border/severity/medium": "mpk8vx",
-        "color/border/strong": "1sk9fyd",
-        "color/border/subtle": "9telii",
-        "color/icon/danger": "zm03t",
-        "color/icon/disabled": "k32377",
-        "color/icon/on/action": "13asbi4",
-        "color/icon/on/danger": "7ueea",
-        "color/icon/primary": "1fmg5nu",
-        "color/icon/secondary": "1a16nn6",
-        "color/text/danger": "egqvxx",
-        "color/text/disabled": "mi8pz3",
-        "color/text/link": "i0h7l5",
-        "color/text/on/action": "1d8ob7s",
-        "color/text/on/danger": "5tcia6",
-        "color/text/primary": "1o55auo",
-        "color/text/secondary": "1oddpvj",
-        "color/text/severity/critical": "22rcvw",
-        "color/text/severity/high": "sxs7bc",
-        "color/text/severity/info": "19hl63d",
-        "color/text/severity/low": "5bk0bo",
-        "color/text/severity/medium": "zt3z28",
-        "elevation/flat": "mgvox0",
-        "elevation/modal": "1plk08g",
-        "elevation/overlay": "1nwv9w8",
-        "elevation/raised": "18w8a6a",
-        "elevation/resting": "sp405k",
-        "focus/ring/offset": "228r8m",
-        "focus/ring/width": "18wnhrs",
-        "font/body": "jiu8hs",
-        "font/code": "zipaea",
-        "icon/size/lg": "baycfj",
-        "icon/size/md": "9m57vn",
-        "icon/size/sm": "1kteyjv",
-        "icon/size/xl": "1uh08dr",
-        "motion/duration/fast": "v6thod",
-        "motion/duration/spin": "1uzl0nx",
-        "radius/control": "1cjad21",
-        "radius/pill": "lgarpv",
-        "radius/surface": "1c8wkzn",
-        "space/2xl": "1lvhjrs",
-        "space/3xl": "1dy67lu",
-        "space/lg": "ctlg1k",
-        "space/md": "dkbygg",
-        "space/sm": "t54d3e",
-        "space/xl": "186tmhq",
-        "space/xs": "1r1z3oe",
-        "type/body/lg": "4qkdnu",
-        "type/body/md": "36bfom",
-        "type/body/sm": "rwrcmc",
-        "type/caption": "1v5xa5k",
-        "type/code": "11lrnc2",
-        "type/display": "ivzi2g",
-        "type/heading/lg": "14vctji",
-        "type/heading/md": "9ehcqy",
-        "type/heading/sm": "qo4ezs",
-        "type/label/lg": "z99bzi",
-        "type/label/md": "1l9dxgq",
-        "type/label/sm": "a75hqg",
-        "color/bg/neutral": "ednsxm",
-        "color/text/on/neutral": "hhvpg1",
-        "color/bg/scrim": "17h39rb",
-        "color/bg/success": "14pwdeq",
-        "color/bg/success/hover": "u4x1pi",
-        "color/bg/success/active": "13mi3au",
-        "color/bg/success/subtle": "stv038",
-        "color/text/on/success": "19jniji",
-        "color/text/success": "1u963qq",
-        "color/border/success": "14hdr73",
-        "color/border/success/subtle": "1p9kru1",
-        "color/icon/on/success": "165ep2q",
-        "color/icon/success": "iiwsjp"
+        "border/width/default": "1qcbut7",
+        "border/width/emphasis": "xhxrt4",
+        "color/bg/action": "1439lg1",
+        "color/bg/action/active": "1b3x5oe",
+        "color/bg/action/hover": "3km20q",
+        "color/bg/action/subtle/active": "wqyth3",
+        "color/bg/action/subtle/hover": "1bl6t1b",
+        "color/bg/danger": "juz8w",
+        "color/bg/danger/active": "2w7pfu",
+        "color/bg/danger/hover": "2w9jax",
+        "color/bg/danger/subtle/active": "fjbb3q",
+        "color/bg/danger/subtle/hover": "s4m99a",
+        "color/bg/disabled": "1gto78w",
+        "color/bg/inset": "79cgg1",
+        "color/bg/neutral": "wwimay",
+        "color/bg/overlay": "93fahs",
+        "color/bg/page": "xrlgz5",
+        "color/bg/raised": "19eda25",
+        "color/bg/scrim": "3z5dhe",
+        "color/bg/severity/critical": "y9utay",
+        "color/bg/severity/high": "196tb3b",
+        "color/bg/severity/info": "1to600s",
+        "color/bg/severity/low": "1vr24mn",
+        "color/bg/severity/medium": "1583idm",
+        "color/bg/success": "d9i682",
+        "color/bg/success/active": "btqli",
+        "color/bg/success/hover": "mpxw2z",
+        "color/bg/success/subtle": "hqyxpc",
+        "color/border/danger": "1spl2t9",
+        "color/border/focus": "13a2dk1",
+        "color/border/severity/critical": "1injou9",
+        "color/border/severity/high": "1cngh5a",
+        "color/border/severity/info": "18ma8cb",
+        "color/border/severity/low": "zt12ty",
+        "color/border/severity/medium": "1owmir5",
+        "color/border/strong": "1cur8lp",
+        "color/border/subtle": "1eegsa6",
+        "color/border/success": "1ombgv",
+        "color/border/success/subtle": "1hbzp53",
+        "color/icon/danger": "19m491v",
+        "color/icon/disabled": "11ia5z",
+        "color/icon/on/action": "17kluvv",
+        "color/icon/on/danger": "l9l6wx",
+        "color/icon/on/success": "690oy9",
+        "color/icon/primary": "1bqoh5m",
+        "color/icon/secondary": "1jdk3cq",
+        "color/icon/success": "15vn76t",
+        "color/text/danger": "svhrzz",
+        "color/text/disabled": "sy6ays",
+        "color/text/link": "j2f8gw",
+        "color/text/on/action": "1dao4dj",
+        "color/text/on/danger": "nxpv8t",
+        "color/text/on/neutral": "g5zdww",
+        "color/text/on/success": "176tm65",
+        "color/text/primary": "aqhr1c",
+        "color/text/secondary": "11xw03r",
+        "color/text/severity/critical": "1161jly",
+        "color/text/severity/high": "b3zzeb",
+        "color/text/severity/info": "9znfl",
+        "color/text/severity/low": "gwrfsr",
+        "color/text/severity/medium": "1jn55ti",
+        "color/text/success": "6q9sb6",
+        "elevation/flat": "1khdgxs",
+        "elevation/modal": "1ii3mnf",
+        "elevation/overlay": "vj9csy",
+        "elevation/raised": "1hq4l2z",
+        "elevation/resting": "15kdssg",
+        "focus/ring/offset": "1w22eue",
+        "focus/ring/width": "1meuaew",
+        "font/body": "1iualoz",
+        "font/code": "4i61fd",
+        "icon/size/lg": "327sam",
+        "icon/size/md": "1xethym",
+        "icon/size/sm": "1u4s6e3",
+        "icon/size/xl": "8ifzfh",
+        "motion/duration/fast": "gdky98",
+        "motion/duration/spin": "hn9mkw",
+        "radius/control": "1oveyml",
+        "radius/pill": "7guppg",
+        "radius/surface": "wq3quc",
+        "space/2xl": "d9ti71",
+        "space/3xl": "zzk0y3",
+        "space/lg": "b8ez1s",
+        "space/md": "1a65yna",
+        "space/sm": "1tucpj2",
+        "space/xl": "9coo48",
+        "space/xs": "vbyjbl",
+        "type/body/lg": "6ivpty",
+        "type/body/md": "15ys6pu",
+        "type/body/sm": "190bmww",
+        "type/caption": "1qxi6v8",
+        "type/code": "zwy98e",
+        "type/display": "oug250",
+        "type/heading/lg": "464hgq",
+        "type/heading/md": "1uq3aqu",
+        "type/heading/sm": "mg0cck",
+        "type/label/lg": "1nrkjbe",
+        "type/label/md": "e56hae",
+        "type/label/sm": "1plykkk"
       }
     }
   },
@@ -345,7 +346,7 @@
   "components": {
     "Button": {
       "id": "1:411",
-      "page": "\u21aa Button",
+      "page": "↪ Button",
       "variants": {
         "emphasis": [
           "primary",
@@ -372,7 +373,7 @@
     },
     "TextField": {
       "id": "3:29",
-      "page": "\u21aa TextField",
+      "page": "↪ TextField",
       "variants": {
         "state": [
           "default",
@@ -385,7 +386,7 @@
     },
     "Checkbox": {
       "id": "3:60",
-      "page": "\u21aa Checkbox",
+      "page": "↪ Checkbox",
       "variants": {
         "state": [
           "unchecked",
@@ -399,7 +400,7 @@
     },
     "Select": {
       "id": "3:86",
-      "page": "\u21aa Select",
+      "page": "↪ Select",
       "variants": {
         "state": [
           "default",
@@ -411,7 +412,7 @@
     },
     "Combobox": {
       "id": "4:46",
-      "page": "\u21aa Combobox",
+      "page": "↪ Combobox",
       "variants": {
         "state": [
           "closed",
@@ -424,7 +425,7 @@
     },
     "Dialog": {
       "id": "4:82",
-      "page": "\u21aa Dialog",
+      "page": "↪ Dialog",
       "variants": {
         "size": [
           "sm",
@@ -436,7 +437,7 @@
     },
     "Drawer": {
       "id": "48:155",
-      "page": "\u21aa Drawer",
+      "page": "↪ Drawer",
       "variants": {
         "size": [
           "sm",
@@ -448,7 +449,7 @@
     },
     "DataTable": {
       "id": "19:847",
-      "page": "\u21aa DataTable",
+      "page": "↪ DataTable",
       "variants": {
         "loading": [
           "false",
@@ -463,19 +464,19 @@
     },
     "Pagination": {
       "id": "3:89",
-      "page": "\u21aa Pagination",
+      "page": "↪ Pagination",
       "variants": {},
       "bools": []
     },
     "FormErrorSummary": {
       "id": "3:98",
-      "page": "\u21aa FormErrorSummary",
+      "page": "↪ FormErrorSummary",
       "variants": {},
       "bools": []
     },
     "StatusBadge": {
       "id": "2:105",
-      "page": "\u21aa StatusBadge",
+      "page": "↪ StatusBadge",
       "variants": {
         "severity": [
           "critical",
@@ -493,7 +494,7 @@
     },
     "Icon": {
       "id": "2:67",
-      "page": "\u21aa Icon",
+      "page": "↪ Icon",
       "variants": {
         "name": [
           "check",
@@ -522,7 +523,7 @@
     },
     "Alert": {
       "id": "55:161",
-      "page": "\u21aa Alert",
+      "page": "↪ Alert",
       "variants": {
         "tone": [
           "info",
@@ -539,7 +540,7 @@
     },
     "Toast": {
       "id": "55:183",
-      "page": "\u21aa Toast",
+      "page": "↪ Toast",
       "variants": {
         "tone": [
           "info",
@@ -551,13 +552,13 @@
     },
     "Tabs": {
       "id": "59:107",
-      "page": "\u21aa Tabs",
+      "page": "↪ Tabs",
       "variants": {},
       "bools": []
     },
     "Skeleton": {
       "id": "59:126",
-      "page": "\u21aa Skeleton",
+      "page": "↪ Skeleton",
       "variants": {
         "block": [
           "false",
@@ -568,13 +569,13 @@
     },
     "Tooltip": {
       "id": "60:107",
-      "page": "\u21aa Tooltip",
+      "page": "↪ Tooltip",
       "variants": {},
       "bools": []
     },
     "FormField": {
       "id": "60:223",
-      "page": "\u21aa FormField",
+      "page": "↪ FormField",
       "variants": {
         "required": [
           "false",

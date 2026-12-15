@@ -1822,7 +1822,8 @@
       "name": "Semantic",
       "modes": [
         "Light",
-        "Dark"
+        "Dark",
+        "High contrast"
       ],
       "variables": [
         {
@@ -1842,6 +1843,11 @@
             "value": "1px",
             "aliasOf": "stroke/1",
             "figmaValue": 1
+          },
+          "high-contrast": {
+            "value": "1px",
+            "aliasOf": "stroke/1",
+            "figmaValue": 1
           }
         },
         {
@@ -1858,6 +1864,11 @@
             "figmaValue": 2
           },
           "dark": {
+            "value": "2px",
+            "aliasOf": "stroke/2",
+            "figmaValue": 2
+          },
+          "high-contrast": {
             "value": "2px",
             "aliasOf": "stroke/2",
             "figmaValue": 2
@@ -1881,6 +1892,11 @@
             "value": "#66aaff",
             "aliasOf": "blue/400",
             "figmaValue": "#66aaff"
+          },
+          "high-contrast": {
+            "value": "#002b5b",
+            "aliasOf": "blue/900",
+            "figmaValue": "#002b5b"
           }
         },
         {
@@ -1901,6 +1917,11 @@
             "value": "#d1e5ff",
             "aliasOf": "blue/200",
             "figmaValue": "#d1e5ff"
+          },
+          "high-contrast": {
+            "value": "#080a0d",
+            "aliasOf": "slate/1000",
+            "figmaValue": "#080a0d"
           }
         },
         {
@@ -1921,6 +1942,11 @@
             "value": "#a0caff",
             "aliasOf": "blue/300",
             "figmaValue": "#a0caff"
+          },
+          "high-contrast": {
+            "value": "#00193a",
+            "aliasOf": "blue/950",
+            "figmaValue": "#00193a"
           }
         },
         {
@@ -1941,6 +1967,11 @@
             "value": "#002b5b",
             "aliasOf": "blue/900",
             "figmaValue": "#002b5b"
+          },
+          "high-contrast": {
+            "value": "#eff6ff",
+            "aliasOf": "blue/100",
+            "figmaValue": "#eff6ff"
           }
         },
         {
@@ -1961,6 +1992,11 @@
             "value": "#00193a",
             "aliasOf": "blue/950",
             "figmaValue": "#00193a"
+          },
+          "high-contrast": {
+            "value": "#f4f9ff",
+            "aliasOf": "blue/50",
+            "figmaValue": "#f4f9ff"
           }
         },
         {
@@ -1981,6 +2017,11 @@
             "value": "#ff827b",
             "aliasOf": "red/400",
             "figmaValue": "#ff827b"
+          },
+          "high-contrast": {
+            "value": "#5e050c",
+            "aliasOf": "red/900",
+            "figmaValue": "#5e050c"
           }
         },
         {
@@ -2001,6 +2042,11 @@
             "value": "#ffdbd8",
             "aliasOf": "red/200",
             "figmaValue": "#ffdbd8"
+          },
+          "high-contrast": {
+            "value": "#080a0d",
+            "aliasOf": "slate/1000",
+            "figmaValue": "#080a0d"
           }
         },
         {
@@ -2021,6 +2067,11 @@
             "value": "#ffb4ad",
             "aliasOf": "red/300",
             "figmaValue": "#ffb4ad"
+          },
+          "high-contrast": {
+            "value": "#3b0305",
+            "aliasOf": "red/950",
+            "figmaValue": "#3b0305"
           }
         },
         {
@@ -2041,6 +2092,11 @@
             "value": "#5e050c",
             "aliasOf": "red/900",
             "figmaValue": "#5e050c"
+          },
+          "high-contrast": {
+            "value": "#fff2f1",
+            "aliasOf": "red/100",
+            "figmaValue": "#fff2f1"
           }
         },
         {
@@ -2061,6 +2117,11 @@
             "value": "#3b0305",
             "aliasOf": "red/950",
             "figmaValue": "#3b0305"
+          },
+          "high-contrast": {
+            "value": "#fff6f5",
+            "aliasOf": "red/50",
+            "figmaValue": "#fff6f5"
           }
         },
         {
@@ -2081,6 +2142,11 @@
             "value": "#404347",
             "aliasOf": "slate/800",
             "figmaValue": "#404347"
+          },
+          "high-contrast": {
+            "value": "#e0e4e9",
+            "aliasOf": "slate/200",
+            "figmaValue": "#e0e4e9"
           }
         },
         {
@@ -2101,6 +2167,11 @@
             "value": "#080a0d",
             "aliasOf": "slate/1000",
             "figmaValue": "#080a0d"
+          },
+          "high-contrast": {
+            "value": "#f5f9fe",
+            "aliasOf": "slate/50",
+            "figmaValue": "#f5f9fe"
           }
         },
         {
@@ -2121,6 +2192,11 @@
             "value": "#56595e",
             "aliasOf": "slate/700",
             "figmaValue": "#56595e"
+          },
+          "high-contrast": {
+            "value": "#080a0d",
+            "aliasOf": "slate/1000",
+            "figmaValue": "#080a0d"
           }
         },
         {
@@ -2141,6 +2217,11 @@
             "value": "#404347",
             "aliasOf": "slate/800",
             "figmaValue": "#404347"
+          },
+          "high-contrast": {
+            "value": "#ffffff",
+            "aliasOf": "slate/0",
+            "figmaValue": "#ffffff"
           }
         },
         {
@@ -2161,6 +2242,11 @@
             "value": "#171a1d",
             "aliasOf": "slate/950",
             "figmaValue": "#171a1d"
+          },
+          "high-contrast": {
+            "value": "#ffffff",
+            "aliasOf": "slate/0",
+            "figmaValue": "#ffffff"
           }
         },
         {
@@ -2181,6 +2267,11 @@
             "value": "#292c30",
             "aliasOf": "slate/900",
             "figmaValue": "#292c30"
+          },
+          "high-contrast": {
+            "value": "#ffffff",
+            "aliasOf": "slate/0",
+            "figmaValue": "#ffffff"
           }
         },
         {
@@ -2198,6 +2289,11 @@
             "figmaValue": "#080a0d80"
           },
           "dark": {
+            "value": "#080a0db3",
+            "aliasOf": "scrim/70",
+            "figmaValue": "#080a0db3"
+          },
+          "high-contrast": {
             "value": "#080a0db3",
             "aliasOf": "scrim/70",
             "figmaValue": "#080a0db3"
@@ -2221,6 +2317,11 @@
             "value": "#3b0305",
             "aliasOf": "red/950",
             "figmaValue": "#3b0305"
+          },
+          "high-contrast": {
+            "value": "#fff6f5",
+            "aliasOf": "red/50",
+            "figmaValue": "#fff6f5"
           }
         },
         {
@@ -2241,6 +2342,11 @@
             "value": "#2d1200",
             "aliasOf": "orange/950",
             "figmaValue": "#2d1200"
+          },
+          "high-contrast": {
+            "value": "#fff7f2",
+            "aliasOf": "orange/50",
+            "figmaValue": "#fff7f2"
           }
         },
         {
@@ -2261,6 +2367,11 @@
             "value": "#404347",
             "aliasOf": "slate/800",
             "figmaValue": "#404347"
+          },
+          "high-contrast": {
+            "value": "#f5f9fe",
+            "aliasOf": "slate/50",
+            "figmaValue": "#f5f9fe"
           }
         },
         {
@@ -2281,6 +2392,11 @@
             "value": "#00193a",
             "aliasOf": "blue/950",
             "figmaValue": "#00193a"
+          },
+          "high-contrast": {
+            "value": "#f4f9ff",
+            "aliasOf": "blue/50",
+            "figmaValue": "#f4f9ff"
           }
         },
         {
@@ -2301,6 +2417,11 @@
             "value": "#251700",
             "aliasOf": "amber/950",
             "figmaValue": "#251700"
+          },
+          "high-contrast": {
+            "value": "#fff7eb",
+            "aliasOf": "amber/50",
+            "figmaValue": "#fff7eb"
           }
         },
         {
@@ -2321,6 +2442,11 @@
             "value": "#1abf70",
             "aliasOf": "green/400",
             "figmaValue": "#1abf70"
+          },
+          "high-contrast": {
+            "value": "#00341a",
+            "aliasOf": "green/900",
+            "figmaValue": "#00341a"
           }
         },
         {
@@ -2341,6 +2467,11 @@
             "value": "#a6f5c1",
             "aliasOf": "green/200",
             "figmaValue": "#a6f5c1"
+          },
+          "high-contrast": {
+            "value": "#080a0d",
+            "aliasOf": "slate/1000",
+            "figmaValue": "#080a0d"
           }
         },
         {
@@ -2361,6 +2492,11 @@
             "value": "#6add98",
             "aliasOf": "green/300",
             "figmaValue": "#6add98"
+          },
+          "high-contrast": {
+            "value": "#001f0d",
+            "aliasOf": "green/950",
+            "figmaValue": "#001f0d"
           }
         },
         {
@@ -2381,6 +2517,11 @@
             "value": "#001f0d",
             "aliasOf": "green/950",
             "figmaValue": "#001f0d"
+          },
+          "high-contrast": {
+            "value": "#e4ffec",
+            "aliasOf": "green/50",
+            "figmaValue": "#e4ffec"
           }
         },
         {
@@ -2400,6 +2541,11 @@
             "value": "#ff827b",
             "aliasOf": "red/400",
             "figmaValue": "#ff827b"
+          },
+          "high-contrast": {
+            "value": "#5e050c",
+            "aliasOf": "red/900",
+            "figmaValue": "#5e050c"
           }
         },
         {
@@ -2419,6 +2565,11 @@
             "value": "#a0caff",
             "aliasOf": "blue/300",
             "figmaValue": "#a0caff"
+          },
+          "high-contrast": {
+            "value": "#002b5b",
+            "aliasOf": "blue/900",
+            "figmaValue": "#002b5b"
           }
         },
         {
@@ -2438,6 +2589,11 @@
             "value": "#870d17",
             "aliasOf": "red/800",
             "figmaValue": "#870d17"
+          },
+          "high-contrast": {
+            "value": "#aa2428",
+            "aliasOf": "red/700",
+            "figmaValue": "#aa2428"
           }
         },
         {
@@ -2457,6 +2613,11 @@
             "value": "#6a3400",
             "aliasOf": "orange/800",
             "figmaValue": "#6a3400"
+          },
+          "high-contrast": {
+            "value": "#8c4600",
+            "aliasOf": "orange/700",
+            "figmaValue": "#8c4600"
           }
         },
         {
@@ -2476,6 +2637,11 @@
             "value": "#6b6e73",
             "aliasOf": "slate/600",
             "figmaValue": "#6b6e73"
+          },
+          "high-contrast": {
+            "value": "#56595e",
+            "aliasOf": "slate/700",
+            "figmaValue": "#56595e"
           }
         },
         {
@@ -2495,6 +2661,11 @@
             "value": "#004184",
             "aliasOf": "blue/800",
             "figmaValue": "#004184"
+          },
+          "high-contrast": {
+            "value": "#0058ad",
+            "aliasOf": "blue/700",
+            "figmaValue": "#0058ad"
           }
         },
         {
@@ -2514,6 +2685,11 @@
             "value": "#593d00",
             "aliasOf": "amber/800",
             "figmaValue": "#593d00"
+          },
+          "high-contrast": {
+            "value": "#765300",
+            "aliasOf": "amber/700",
+            "figmaValue": "#765300"
           }
         },
         {
@@ -2533,6 +2709,11 @@
             "value": "#a4a8ac",
             "aliasOf": "slate/400",
             "figmaValue": "#a4a8ac"
+          },
+          "high-contrast": {
+            "value": "#292c30",
+            "aliasOf": "slate/900",
+            "figmaValue": "#292c30"
           }
         },
         {
@@ -2552,6 +2733,11 @@
             "value": "#404347",
             "aliasOf": "slate/800",
             "figmaValue": "#404347"
+          },
+          "high-contrast": {
+            "value": "#86898e",
+            "aliasOf": "slate/500",
+            "figmaValue": "#86898e"
           }
         },
         {
@@ -2571,6 +2757,11 @@
             "value": "#1abf70",
             "aliasOf": "green/400",
             "figmaValue": "#1abf70"
+          },
+          "high-contrast": {
+            "value": "#00341a",
+            "aliasOf": "green/900",
+            "figmaValue": "#00341a"
           }
         },
         {
@@ -2590,6 +2781,11 @@
             "value": "#004d29",
             "aliasOf": "green/800",
             "figmaValue": "#004d29"
+          },
+          "high-contrast": {
+            "value": "#006739",
+            "aliasOf": "green/700",
+            "figmaValue": "#006739"
           }
         },
         {
@@ -2609,6 +2805,11 @@
             "value": "#ffb4ad",
             "aliasOf": "red/300",
             "figmaValue": "#ffb4ad"
+          },
+          "high-contrast": {
+            "value": "#5e050c",
+            "aliasOf": "red/900",
+            "figmaValue": "#5e050c"
           }
         },
         {
@@ -2628,6 +2829,11 @@
             "value": "#6b6e73",
             "aliasOf": "slate/600",
             "figmaValue": "#6b6e73"
+          },
+          "high-contrast": {
+            "value": "#86898e",
+            "aliasOf": "slate/500",
+            "figmaValue": "#86898e"
           }
         },
         {
@@ -2647,6 +2853,11 @@
             "value": "#080a0d",
             "aliasOf": "slate/1000",
             "figmaValue": "#080a0d"
+          },
+          "high-contrast": {
+            "value": "#ffffff",
+            "aliasOf": "slate/0",
+            "figmaValue": "#ffffff"
           }
         },
         {
@@ -2666,6 +2877,11 @@
             "value": "#080a0d",
             "aliasOf": "slate/1000",
             "figmaValue": "#080a0d"
+          },
+          "high-contrast": {
+            "value": "#ffffff",
+            "aliasOf": "slate/0",
+            "figmaValue": "#ffffff"
           }
         },
         {
@@ -2685,6 +2901,11 @@
             "value": "#080a0d",
             "aliasOf": "slate/1000",
             "figmaValue": "#080a0d"
+          },
+          "high-contrast": {
+            "value": "#ffffff",
+            "aliasOf": "slate/0",
+            "figmaValue": "#ffffff"
           }
         },
         {
@@ -2704,6 +2925,11 @@
             "value": "#f2f5fb",
             "aliasOf": "slate/100",
             "figmaValue": "#f2f5fb"
+          },
+          "high-contrast": {
+            "value": "#080a0d",
+            "aliasOf": "slate/1000",
+            "figmaValue": "#080a0d"
           }
         },
         {
@@ -2723,6 +2949,11 @@
             "value": "#c3c7cc",
             "aliasOf": "slate/300",
             "figmaValue": "#c3c7cc"
+          },
+          "high-contrast": {
+            "value": "#292c30",
+            "aliasOf": "slate/900",
+            "figmaValue": "#292c30"
           }
         },
         {
@@ -2742,6 +2973,11 @@
             "value": "#6add98",
             "aliasOf": "green/300",
             "figmaValue": "#6add98"
+          },
+          "high-contrast": {
+            "value": "#00341a",
+            "aliasOf": "green/900",
+            "figmaValue": "#00341a"
           }
         },
         {
@@ -2761,6 +2997,11 @@
             "value": "#ffb4ad",
             "aliasOf": "red/300",
             "figmaValue": "#ffb4ad"
+          },
+          "high-contrast": {
+            "value": "#5e050c",
+            "aliasOf": "red/900",
+            "figmaValue": "#5e050c"
           }
         },
         {
@@ -2780,6 +3021,11 @@
             "value": "#86898e",
             "aliasOf": "slate/500",
             "figmaValue": "#86898e"
+          },
+          "high-contrast": {
+            "value": "#6b6e73",
+            "aliasOf": "slate/600",
+            "figmaValue": "#6b6e73"
           }
         },
         {
@@ -2799,6 +3045,11 @@
             "value": "#a0caff",
             "aliasOf": "blue/300",
             "figmaValue": "#a0caff"
+          },
+          "high-contrast": {
+            "value": "#002b5b",
+            "aliasOf": "blue/900",
+            "figmaValue": "#002b5b"
           }
         },
         {
@@ -2818,6 +3069,11 @@
             "value": "#080a0d",
             "aliasOf": "slate/1000",
             "figmaValue": "#080a0d"
+          },
+          "high-contrast": {
+            "value": "#ffffff",
+            "aliasOf": "slate/0",
+            "figmaValue": "#ffffff"
           }
         },
         {
@@ -2837,6 +3093,11 @@
             "value": "#080a0d",
             "aliasOf": "slate/1000",
             "figmaValue": "#080a0d"
+          },
+          "high-contrast": {
+            "value": "#ffffff",
+            "aliasOf": "slate/0",
+            "figmaValue": "#ffffff"
           }
         },
         {
@@ -2853,6 +3114,11 @@
             "figmaValue": "#ffffff"
           },
           "dark": {
+            "value": "#ffffff",
+            "aliasOf": "slate/0",
+            "figmaValue": "#ffffff"
+          },
+          "high-contrast": {
             "value": "#ffffff",
             "aliasOf": "slate/0",
             "figmaValue": "#ffffff"
@@ -2875,6 +3141,11 @@
             "value": "#080a0d",
             "aliasOf": "slate/1000",
             "figmaValue": "#080a0d"
+          },
+          "high-contrast": {
+            "value": "#ffffff",
+            "aliasOf": "slate/0",
+            "figmaValue": "#ffffff"
           }
         },
         {
@@ -2894,6 +3165,11 @@
             "value": "#f5f9fe",
             "aliasOf": "slate/50",
             "figmaValue": "#f5f9fe"
+          },
+          "high-contrast": {
+            "value": "#080a0d",
+            "aliasOf": "slate/1000",
+            "figmaValue": "#080a0d"
           }
         },
         {
@@ -2913,6 +3189,11 @@
             "value": "#c3c7cc",
             "aliasOf": "slate/300",
             "figmaValue": "#c3c7cc"
+          },
+          "high-contrast": {
+            "value": "#292c30",
+            "aliasOf": "slate/900",
+            "figmaValue": "#292c30"
           }
         },
         {
@@ -2932,6 +3213,11 @@
             "value": "#ffb4ad",
             "aliasOf": "red/300",
             "figmaValue": "#ffb4ad"
+          },
+          "high-contrast": {
+            "value": "#5e050c",
+            "aliasOf": "red/900",
+            "figmaValue": "#5e050c"
           }
         },
         {
@@ -2951,6 +3237,11 @@
             "value": "#ffb786",
             "aliasOf": "orange/300",
             "figmaValue": "#ffb786"
+          },
+          "high-contrast": {
+            "value": "#492100",
+            "aliasOf": "orange/900",
+            "figmaValue": "#492100"
           }
         },
         {
@@ -2970,6 +3261,11 @@
             "value": "#e0e4e9",
             "aliasOf": "slate/200",
             "figmaValue": "#e0e4e9"
+          },
+          "high-contrast": {
+            "value": "#292c30",
+            "aliasOf": "slate/900",
+            "figmaValue": "#292c30"
           }
         },
         {
@@ -2989,6 +3285,11 @@
             "value": "#a0caff",
             "aliasOf": "blue/300",
             "figmaValue": "#a0caff"
+          },
+          "high-contrast": {
+            "value": "#002b5b",
+            "aliasOf": "blue/900",
+            "figmaValue": "#002b5b"
           }
         },
         {
@@ -3008,6 +3309,11 @@
             "value": "#f9bc4a",
             "aliasOf": "amber/300",
             "figmaValue": "#f9bc4a"
+          },
+          "high-contrast": {
+            "value": "#3c2800",
+            "aliasOf": "amber/900",
+            "figmaValue": "#3c2800"
           }
         },
         {
@@ -3027,6 +3333,11 @@
             "value": "#6add98",
             "aliasOf": "green/300",
             "figmaValue": "#6add98"
+          },
+          "high-contrast": {
+            "value": "#00341a",
+            "aliasOf": "green/900",
+            "figmaValue": "#00341a"
           }
         },
         {
@@ -3039,6 +3350,9 @@
             "value": "none"
           },
           "dark": {
+            "value": "none"
+          },
+          "high-contrast": {
             "value": "none"
           }
         },
@@ -3055,6 +3369,10 @@
           "dark": {
             "value": "0 24px 48px -12px rgb(0 0 0 / 0.7), 0 8px 16px -8px rgb(0 0 0 / 0.5)",
             "aliasOf": "shadow/deep/4"
+          },
+          "high-contrast": {
+            "value": "0 24px 48px -12px rgb(7 10 15 / 0.28), 0 8px 16px -8px rgb(7 10 15 / 0.12)",
+            "aliasOf": "shadow/soft/4"
           }
         },
         {
@@ -3070,6 +3388,10 @@
           "dark": {
             "value": "0 8px 16px -4px rgb(0 0 0 / 0.55), 0 4px 6px -2px rgb(0 0 0 / 0.35)",
             "aliasOf": "shadow/deep/3"
+          },
+          "high-contrast": {
+            "value": "0 8px 16px -4px rgb(7 10 15 / 0.14), 0 4px 6px -2px rgb(7 10 15 / 0.06)",
+            "aliasOf": "shadow/soft/3"
           }
         },
         {
@@ -3085,6 +3407,10 @@
           "dark": {
             "value": "0 2px 4px -1px rgb(0 0 0 / 0.45), 0 4px 8px -2px rgb(0 0 0 / 0.35)",
             "aliasOf": "shadow/deep/2"
+          },
+          "high-contrast": {
+            "value": "0 2px 4px -1px rgb(7 10 15 / 0.1), 0 4px 8px -2px rgb(7 10 15 / 0.08)",
+            "aliasOf": "shadow/soft/2"
           }
         },
         {
@@ -3100,6 +3426,10 @@
           "dark": {
             "value": "0 1px 2px 0 rgb(0 0 0 / 0.4), 0 1px 1px 0 rgb(0 0 0 / 0.3)",
             "aliasOf": "shadow/deep/1"
+          },
+          "high-contrast": {
+            "value": "0 1px 2px 0 rgb(7 10 15 / 0.1), 0 1px 1px 0 rgb(7 10 15 / 0.06)",
+            "aliasOf": "shadow/soft/1"
           }
         },
         {
@@ -3116,6 +3446,11 @@
             "figmaValue": 2
           },
           "dark": {
+            "value": "2px",
+            "aliasOf": "stroke/2",
+            "figmaValue": 2
+          },
+          "high-contrast": {
             "value": "2px",
             "aliasOf": "stroke/2",
             "figmaValue": 2
@@ -3138,6 +3473,11 @@
             "value": "2px",
             "aliasOf": "stroke/2",
             "figmaValue": 2
+          },
+          "high-contrast": {
+            "value": "2px",
+            "aliasOf": "stroke/2",
+            "figmaValue": 2
           }
         },
         {
@@ -3153,6 +3493,10 @@
           "dark": {
             "value": "'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
             "aliasOf": "font/family/sans"
+          },
+          "high-contrast": {
+            "value": "'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+            "aliasOf": "font/family/sans"
           }
         },
         {
@@ -3166,6 +3510,10 @@
             "aliasOf": "font/family/mono"
           },
           "dark": {
+            "value": "ui-monospace, 'SF Mono', Menlo, Consolas, monospace",
+            "aliasOf": "font/family/mono"
+          },
+          "high-contrast": {
             "value": "ui-monospace, 'SF Mono', Menlo, Consolas, monospace",
             "aliasOf": "font/family/mono"
           }
@@ -3184,6 +3532,11 @@
             "figmaValue": 24
           },
           "dark": {
+            "value": "1.5rem",
+            "aliasOf": "icon/size/24",
+            "figmaValue": 24
+          },
+          "high-contrast": {
             "value": "1.5rem",
             "aliasOf": "icon/size/24",
             "figmaValue": 24
@@ -3206,6 +3559,11 @@
             "value": "1.25rem",
             "aliasOf": "icon/size/20",
             "figmaValue": 20
+          },
+          "high-contrast": {
+            "value": "1.25rem",
+            "aliasOf": "icon/size/20",
+            "figmaValue": 20
           }
         },
         {
@@ -3222,6 +3580,11 @@
             "figmaValue": 16
           },
           "dark": {
+            "value": "1rem",
+            "aliasOf": "icon/size/16",
+            "figmaValue": 16
+          },
+          "high-contrast": {
             "value": "1rem",
             "aliasOf": "icon/size/16",
             "figmaValue": 16
@@ -3244,6 +3607,11 @@
             "value": "2rem",
             "aliasOf": "icon/size/32",
             "figmaValue": 32
+          },
+          "high-contrast": {
+            "value": "2rem",
+            "aliasOf": "icon/size/32",
+            "figmaValue": 32
           }
         },
         {
@@ -3261,6 +3629,11 @@
             "value": "120ms",
             "aliasOf": "duration/120",
             "figmaValue": 120
+          },
+          "high-contrast": {
+            "value": "120ms",
+            "aliasOf": "duration/120",
+            "figmaValue": 120
           }
         },
         {
@@ -3275,6 +3648,11 @@
             "figmaValue": 700
           },
           "dark": {
+            "value": "700ms",
+            "aliasOf": "duration/700",
+            "figmaValue": 700
+          },
+          "high-contrast": {
             "value": "700ms",
             "aliasOf": "duration/700",
             "figmaValue": 700
@@ -3297,6 +3675,11 @@
             "value": "6px",
             "aliasOf": "radius/6",
             "figmaValue": 6
+          },
+          "high-contrast": {
+            "value": "6px",
+            "aliasOf": "radius/6",
+            "figmaValue": 6
           }
         },
         {
@@ -3316,6 +3699,11 @@
             "value": "999px",
             "aliasOf": "radius/full",
             "figmaValue": 999
+          },
+          "high-contrast": {
+            "value": "999px",
+            "aliasOf": "radius/full",
+            "figmaValue": 999
           }
         },
         {
@@ -3332,6 +3720,11 @@
             "figmaValue": 12
           },
           "dark": {
+            "value": "12px",
+            "aliasOf": "radius/12",
+            "figmaValue": 12
+          },
+          "high-contrast": {
             "value": "12px",
             "aliasOf": "radius/12",
             "figmaValue": 12
@@ -3355,6 +3748,11 @@
             "value": "3rem",
             "aliasOf": "space/12",
             "figmaValue": 48
+          },
+          "high-contrast": {
+            "value": "3rem",
+            "aliasOf": "space/12",
+            "figmaValue": 48
           }
         },
         {
@@ -3372,6 +3770,11 @@
             "figmaValue": 64
           },
           "dark": {
+            "value": "4rem",
+            "aliasOf": "space/16",
+            "figmaValue": 64
+          },
+          "high-contrast": {
             "value": "4rem",
             "aliasOf": "space/16",
             "figmaValue": 64
@@ -3395,6 +3798,11 @@
             "value": "1.5rem",
             "aliasOf": "space/6",
             "figmaValue": 24
+          },
+          "high-contrast": {
+            "value": "1.5rem",
+            "aliasOf": "space/6",
+            "figmaValue": 24
           }
         },
         {
@@ -3412,6 +3820,11 @@
             "figmaValue": 16
           },
           "dark": {
+            "value": "1rem",
+            "aliasOf": "space/4",
+            "figmaValue": 16
+          },
+          "high-contrast": {
             "value": "1rem",
             "aliasOf": "space/4",
             "figmaValue": 16
@@ -3435,6 +3848,11 @@
             "value": "0.5rem",
             "aliasOf": "space/2",
             "figmaValue": 8
+          },
+          "high-contrast": {
+            "value": "0.5rem",
+            "aliasOf": "space/2",
+            "figmaValue": 8
           }
         },
         {
@@ -3452,6 +3870,11 @@
             "figmaValue": 32
           },
           "dark": {
+            "value": "2rem",
+            "aliasOf": "space/8",
+            "figmaValue": 32
+          },
+          "high-contrast": {
             "value": "2rem",
             "aliasOf": "space/8",
             "figmaValue": 32
@@ -3475,6 +3898,11 @@
             "value": "0.25rem",
             "aliasOf": "space/1",
             "figmaValue": 4
+          },
+          "high-contrast": {
+            "value": "0.25rem",
+            "aliasOf": "space/1",
+            "figmaValue": 4
           }
         },
         {
@@ -3487,6 +3915,9 @@
             "value": "var(--ref-font-weight-regular) var(--ref-font-size-18) / var(--ref-line-height-relaxed) var(--font-body)"
           },
           "dark": {
+            "value": "var(--ref-font-weight-regular) var(--ref-font-size-18) / var(--ref-line-height-relaxed) var(--font-body)"
+          },
+          "high-contrast": {
             "value": "var(--ref-font-weight-regular) var(--ref-font-size-18) / var(--ref-line-height-relaxed) var(--font-body)"
           }
         },
@@ -3501,6 +3932,9 @@
           },
           "dark": {
             "value": "var(--ref-font-weight-regular) var(--ref-font-size-16) / var(--ref-line-height-normal) var(--font-body)"
+          },
+          "high-contrast": {
+            "value": "var(--ref-font-weight-regular) var(--ref-font-size-16) / var(--ref-line-height-normal) var(--font-body)"
           }
         },
         {
@@ -3513,6 +3947,9 @@
             "value": "var(--ref-font-weight-regular) var(--ref-font-size-14) / var(--ref-line-height-normal) var(--font-body)"
           },
           "dark": {
+            "value": "var(--ref-font-weight-regular) var(--ref-font-size-14) / var(--ref-line-height-normal) var(--font-body)"
+          },
+          "high-contrast": {
             "value": "var(--ref-font-weight-regular) var(--ref-font-size-14) / var(--ref-line-height-normal) var(--font-body)"
           }
         },
@@ -3527,6 +3964,9 @@
           },
           "dark": {
             "value": "var(--ref-font-weight-regular) var(--ref-font-size-12) / var(--ref-line-height-normal) var(--font-body)"
+          },
+          "high-contrast": {
+            "value": "var(--ref-font-weight-regular) var(--ref-font-size-12) / var(--ref-line-height-normal) var(--font-body)"
           }
         },
         {
@@ -3539,6 +3979,9 @@
             "value": "var(--ref-font-weight-regular) var(--ref-font-size-14) / var(--ref-line-height-normal) var(--font-code)"
           },
           "dark": {
+            "value": "var(--ref-font-weight-regular) var(--ref-font-size-14) / var(--ref-line-height-normal) var(--font-code)"
+          },
+          "high-contrast": {
             "value": "var(--ref-font-weight-regular) var(--ref-font-size-14) / var(--ref-line-height-normal) var(--font-code)"
           }
         },
@@ -3553,6 +3996,9 @@
           },
           "dark": {
             "value": "var(--ref-font-weight-bold) var(--ref-font-size-48) / var(--ref-line-height-tight) var(--font-body)"
+          },
+          "high-contrast": {
+            "value": "var(--ref-font-weight-bold) var(--ref-font-size-48) / var(--ref-line-height-tight) var(--font-body)"
           }
         },
         {
@@ -3565,6 +4011,9 @@
             "value": "var(--ref-font-weight-semibold) var(--ref-font-size-30) / var(--ref-line-height-snug) var(--font-body)"
           },
           "dark": {
+            "value": "var(--ref-font-weight-semibold) var(--ref-font-size-30) / var(--ref-line-height-snug) var(--font-body)"
+          },
+          "high-contrast": {
             "value": "var(--ref-font-weight-semibold) var(--ref-font-size-30) / var(--ref-line-height-snug) var(--font-body)"
           }
         },
@@ -3579,6 +4028,9 @@
           },
           "dark": {
             "value": "var(--ref-font-weight-semibold) var(--ref-font-size-24) / var(--ref-line-height-snug) var(--font-body)"
+          },
+          "high-contrast": {
+            "value": "var(--ref-font-weight-semibold) var(--ref-font-size-24) / var(--ref-line-height-snug) var(--font-body)"
           }
         },
         {
@@ -3591,6 +4043,9 @@
             "value": "var(--ref-font-weight-semibold) var(--ref-font-size-20) / var(--ref-line-height-snug) var(--font-body)"
           },
           "dark": {
+            "value": "var(--ref-font-weight-semibold) var(--ref-font-size-20) / var(--ref-line-height-snug) var(--font-body)"
+          },
+          "high-contrast": {
             "value": "var(--ref-font-weight-semibold) var(--ref-font-size-20) / var(--ref-line-height-snug) var(--font-body)"
           }
         },
@@ -3605,6 +4060,9 @@
           },
           "dark": {
             "value": "var(--ref-font-weight-semibold) var(--ref-font-size-16) / var(--ref-line-height-snug) var(--font-body)"
+          },
+          "high-contrast": {
+            "value": "var(--ref-font-weight-semibold) var(--ref-font-size-16) / var(--ref-line-height-snug) var(--font-body)"
           }
         },
         {
@@ -3618,6 +4076,9 @@
           },
           "dark": {
             "value": "var(--ref-font-weight-semibold) var(--ref-font-size-14) / var(--ref-line-height-snug) var(--font-body)"
+          },
+          "high-contrast": {
+            "value": "var(--ref-font-weight-semibold) var(--ref-font-size-14) / var(--ref-line-height-snug) var(--font-body)"
           }
         },
         {
@@ -3630,6 +4091,9 @@
             "value": "var(--ref-font-weight-semibold) var(--ref-font-size-12) / var(--ref-line-height-snug) var(--font-body)"
           },
           "dark": {
+            "value": "var(--ref-font-weight-semibold) var(--ref-font-size-12) / var(--ref-line-height-snug) var(--font-body)"
+          },
+          "high-contrast": {
             "value": "var(--ref-font-weight-semibold) var(--ref-font-size-12) / var(--ref-line-height-snug) var(--font-body)"
           }
         }

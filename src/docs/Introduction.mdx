@@ -18,15 +18,15 @@ It also shows a second idea: **AI writes better components when it reads your sy
 - **Components.** Button, TextField, StatusBadge, Icon. Prop names match Figma property names one to one.
 - **Guidance.** When to use which button, with a decision matrix and a "which button?" picker. Plus field and badge guidance.
 - **Process.** What the assistant produced, what the checks found, and what a human changed.
-- **Light and dark.** Use the Theme control in the toolbar on any component.
+- **Light, dark and high contrast.** Use the Theme control in the toolbar on any component.
 
 ## Four checks run on every change
 
 | Command | What it protects |
 | --- | --- |
 | `npm run lint:tokens` | Names follow the grammar. Components never use primitives or raw colors. Dark values exist. Every color has evidence. |
-| `npm run contrast` | Every registered text, icon and border pairing meets WCAG, in both themes |
-| `npm run axe` | Every story passes axe-core in both themes |
+| `npm run contrast` | Every registered text, icon and border pairing meets WCAG in every theme, and high contrast meets 7:1 for text |
+| `npm run axe` | Every story passes axe-core in every theme |
 | `npm run generate:ramps` | The color palette is rebuilt from its contrast targets and re-verified |
 
 ## What this is not

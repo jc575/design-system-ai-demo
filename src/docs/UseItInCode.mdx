@@ -27,9 +27,12 @@ import './tokens/semantic.css';`} />
 
 ## Step 2: Pick a theme
 
-Light is the default. For dark, set one attribute on the root element.
+Light is the default. For dark or high contrast, set one attribute on the root element.
 
-<CodeBlock label="HTML example" code={`<html data-theme="dark">`} />
+<CodeBlock label="HTML example" code={`<html data-theme="dark">
+<html data-theme="high-contrast">`} />
+
+High contrast is light based and changes colour only. Text reaches 7:1 (WCAG 1.4.6, AAA) and controls and icons reach 4.5:1. The consumer example maps the operating system's "more contrast" setting (`prefers-contrast: more`) to it.
 
 Nothing else changes. The components read meanings like `--color-bg-action`, and the theme decides what that meaning looks like.
 
@@ -91,7 +94,8 @@ Same Button, same code. The wrapper only redefines three action tokens, using in
 ## What is not here yet
 
 - **No package.** You copy files today.
-- **No follow the operating system.** Dark mode only turns on when `data-theme="dark"` is set. We plan a fallback to the system setting.
+- **The system does not pick a theme for you.** A theme turns on only when `data-theme` is set. The consumer example (`examples/consumer/`) shows how an app follows the operating system: more contrast first, then dark or light.
+- **No dark high contrast yet.** High contrast is light based. A dark high contrast mode is the next mode if a pilot asks for it.
 - **Reduced motion lives in `base.css`.** An app that skips that file also skips the reduced motion rule. Import it, or copy the rule.
 - **No Tailwind adapter.** The tokens work in plain CSS. A mapping file for Tailwind is proposed, not built.
 

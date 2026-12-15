@@ -3,15 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Consumer example: one stylesheet, two themes</title>
+<title>Consumer example: one stylesheet, three themes</title>
 <!-- The only thing an app needs from the system: the published token file. Locally, run npm run build-storybook first. -->
 <link rel="stylesheet" href="../../tokens.css">
 <script>
-  // Apply the saved theme before the page paints, so there is no flash. "system" follows the operating system.
+  // Apply the saved theme before the page paints, so there is no flash.
+  // "system" follows the operating system: a "more contrast" setting wins, then dark or light.
+  window.resolveTheme = function (value) {
+    if (value !== 'system') return value;
+    if (matchMedia('(prefers-contrast: more)').matches) return 'high-contrast';
+    return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  };
   (function () {
     var saved = localStorage.getItem('theme') || 'system';
-    var dark = saved === 'dark' || (saved === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    document.documentElement.dataset.theme = window.resolveTheme(saved);
     document.documentElement.dataset.themeChoice = saved;
   })();
 </script>
@@ -38,7 +43,7 @@
 </head>
 <body>
 <main>
-  <h1>One stylesheet, two themes</h1>
+  <h1>One stylesheet, three themes</h1>
   <p class="muted">This page is not part of the design system. It is an app that uses it, the way a portfolio or a product would. It loads one file, <code>tokens.css</code>, and writes only semantic tokens.</p>
 
   <fieldset>
@@ -46,27 +51,26 @@
     <label><input type="radio" name="theme" value="system"> Match my device</label>
     <label><input type="radio" name="theme" value="light"> Light</label>
     <label><input type="radio" name="theme" value="dark"> Dark</label>
+    <label><input type="radio" name="theme" value="high-contrast"> High contrast</label>
   </fieldset>
 
   <section class="card" aria-labelledby="card-title">
     <h2 id="card-title">Why this matters</h2>
-    <p>When a designer's token change merges, this page changes on the next deploy with no edit here. Every colour pair on it is checked for contrast in both themes before the change can merge.</p>
+    <p>When a designer's token change merges, this page changes on the next deploy with no edit here. Every colour pair on it is checked for contrast in all three themes before the change can merge. High contrast is held to 7:1 for text.</p>
     <p><a href="../../">Open the design system Storybook</a></p>
     <button class="button" type="button">Primary action</button>
   </section>
 </main>
 <script>
   var choice = document.documentElement.dataset.themeChoice;
-  var media = matchMedia('(prefers-color-scheme: dark)');
-  var apply = function (value) {
-    var dark = value === 'dark' || (value === 'system' && media.matches);
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  };
+  var apply = function (value) { document.documentElement.dataset.theme = window.resolveTheme(value); };
   document.querySelectorAll('input[name="theme"]').forEach(function (r) {
     r.checked = r.value === choice;
     r.addEventListener('change', function () { localStorage.setItem('theme', r.value); choice = r.value; apply(r.value); });
   });
-  media.addEventListener('change', function () { if (choice === 'system') apply('system'); });
+  ['(prefers-color-scheme: dark)', '(prefers-contrast: more)'].forEach(function (q) {
+    matchMedia(q).addEventListener('change', function () { if (choice === 'system') apply('system'); });
+  });
 </script>
 </body>
 </html>

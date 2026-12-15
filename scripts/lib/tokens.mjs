@@ -1,4 +1,4 @@
-// Reads the real token CSS files and builds resolved maps for the light and dark theme.
+// Reads the real token CSS files and builds resolved maps for the light, dark and high contrast themes.
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { hexLuminance } from './color.mjs';
@@ -14,13 +14,18 @@ export const refs = Object.assign({}, ...primitiveFiles.flatMap((f) => rules(rea
 const semRules = rules(read('semantic.css'));
 const lightRule = semRules.find((r) => r.selector.includes("[data-theme='light']"));
 const darkRule = semRules.find((r) => r.selector.includes("[data-theme='dark']"));
+const hcRule = semRules.find((r) => r.selector.includes("[data-theme='high-contrast']"));
 const sharedRule = semRules.find((r) => r.selector === ':root');
-if (!lightRule || !darkRule || !sharedRule) throw new Error('Could not find the light, dark and shared blocks in semantic.css');
+if (!lightRule || !darkRule || !hcRule || !sharedRule) throw new Error('Could not find the light, dark, high contrast and shared blocks in semantic.css');
 export const lightDecls = decls(lightRule.body);
 export const darkDecls = decls(darkRule.body);
+export const hcDecls = decls(hcRule.body);
 export const sharedDecls = decls(sharedRule.body);
 export const light = { ...refs, ...sharedDecls, ...lightDecls };
 export const dark = { ...refs, ...sharedDecls, ...lightDecls, ...darkDecls };
+// High contrast overrides colour only; anything it doesn't name comes from light, exactly as the browser cascade does.
+export const highContrast = { ...refs, ...sharedDecls, ...lightDecls, ...hcDecls };
+export const THEMES = [['light', light], ['dark', dark], ['high-contrast', highContrast]];
 
 export const resolve = (map, name, depth = 0) => {
   const v = map[name];

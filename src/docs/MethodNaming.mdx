@@ -86,7 +86,7 @@ The lint (`npm run lint:tokens`) enforces every one of these:
 2. Semantic names contain **words, not numbers**.
 3. Color tokens are **property first** (`bg`, `text`, `border`, `icon`).
 4. Semantic colors point at **exactly one primitive**.
-5. Every color and shadow token exists in **both themes**.
+5. Every color and shadow token exists in **light and dark**. High contrast overrides colour only and falls back to light for the rest.
 6. Every color token has a registered contrast pair or a written exemption.
 7. Components never reference a primitive or contain a raw color.
 8. Component tokens start with the component's own prefix.
