@@ -76,10 +76,10 @@ One person ran it. This is a pilot of the system, not team adoption. Labels foll
 
 | Measure | Result | Label |
 | --- | --- | --- |
-| Steps of the journey that needed a guess or an unwritten rule | 7 across three runs (2, 3, 2). All 7 are now written down or fixed | Counted |
+| Steps of the journey that needed a guess or an unwritten rule | 7 across three runs (2, 3, 2). Run 3's 2 are written down. Runs 1 and 2's 5 wait on the How to use page and text properties | Counted |
 | Detaches and plain frames in the project file | 0 detaches in 125 instances; 2 plain layout rows (Filters, Bulk actions) | Counted |
 | Components the flow needed that the system lacked | 7 components (Drawer, Alert, Toast, Tabs, Skeleton, Tooltip, FormField), 1 token (`color/bg/scrim`), 8 icons. All built | Counted |
-| Ecosystem defects the runs found | 8 process findings (3 in run 1 and 2, 5 in run 3); 7 fixed, 1 working as designed | Counted |
+| Ecosystem defects the runs found | 8 process findings: 5 fixed, 1 working as designed, 2 noted and not yet acted on (the axe browser version line in onboarding, the snapshot stamp on every change) | Counted |
 | Requests filed and closed | Not measured. The Notion request database was not used in these runs | Untested |
 | Time to complete the triage task in a walkthrough | Not measured. Needs a second person with a stopwatch | Untested |
 | Axe violations on the pilot stories | 0 on Dec 9, in light and dark. High contrast is scanned in CI from pull request 15 | Counted |
