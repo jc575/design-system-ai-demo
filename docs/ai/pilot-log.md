@@ -2,7 +2,7 @@
 type: process
 read_when: You want the findings from running the pilot (triage security findings) through the whole ecosystem, or you are about to fix something it found
 owner: Jeremy
-last_reviewed: 2026-12-09
+last_reviewed: 2026-12-14
 ---
 # Pilot log: triage security findings
 
@@ -40,6 +40,20 @@ Guesses needed: 3 (which text layer is which, finding 12). Tabs and the new icon
 
 Result: the goal was no detaches, and it held, but the drawer detail could not be finished. That is a fail on the system, not on the designer.
 
+## Journey run 3 (Dec 14): a designer's proposal through the live lane, plus two scale changes
+
+Run solo, end to end, with the real repo, CI and Figma Library. Issue 12 (a token proposal) became bot pull request 13, checks ran, and it went green. Then a third theme (pull request 15) and a component property change (pull request 16) went through the same gates.
+
+| # | What happened | Status | Label |
+| --- | --- | --- | --- |
+| 13 | Issues from the token proposal form never started the workflow: the `token-proposal` label the workflow listens for did not exist in the repo. | Fixed Dec 14 (label created) | Counted |
+| 14 | The bot opened the pull request, then crashed while commenting on the issue when there was no note. | Fixed Dec 14 (pull request 14) | Counted |
+| 15 | GitHub holds checks on a pull request a bot opened until a maintainer presses Approve and run workflows. Nothing told the maintainer. | Fixed Dec 14: written in `docs/ai/maintainers.md` as a step | Counted |
+| 16 | A new Figma mode copies its values from the last mode (Dark), not the default one, so shadows arrived dark in High contrast. Parity caught it before anything merged. | Fixed Dec 14: written next to `addMode` in the plugin and in ADR-016 | Counted |
+| 17 | A code only component change (Tabs size) failed CI on parity until Figma had the same variant. | Working as designed: the gate held (pull request 16, first commit red, second green) | Counted |
+
+Guesses or unwritten rules needed: 2 (finding 13, finding 15). Both are now written down.
+
 ## Components the flow needed that the system lacked
 
 | Component | Status |
@@ -55,3 +69,21 @@ Result: the goal was no detaches, and it held, but the drawer detail could not b
 - The parity gate could not see a component that was in code but not mapped to Figma. It now fails on it.
 - The accessibility scan could not start on this machine because its browser version was missing. It was run with the older one that was installed. Worth a line in the onboarding guide.
 - The spec hash changes when a component is added, so every component or token change needs a snapshot export and a stamp. That is the plugin's job, and it was run through the Figma connection this time.
+
+## Scorecard (Dec 14)
+
+One person ran it. This is a pilot of the system, not team adoption. Labels follow the evidence rules.
+
+| Measure | Result | Label |
+| --- | --- | --- |
+| Steps of the journey that needed a guess or an unwritten rule | 7 across three runs (2, 3, 2). All 7 are now written down or fixed | Counted |
+| Detaches and plain frames in the project file | 0 detaches in 125 instances; 2 plain layout rows (Filters, Bulk actions) | Counted |
+| Components the flow needed that the system lacked | 7 components (Drawer, Alert, Toast, Tabs, Skeleton, Tooltip, FormField), 1 token (`color/bg/scrim`), 8 icons. All built | Counted |
+| Ecosystem defects the runs found | 8 process findings (3 in run 1 and 2, 5 in run 3); 7 fixed, 1 working as designed | Counted |
+| Requests filed and closed | Not measured. The Notion request database was not used in these runs | Untested |
+| Time to complete the triage task in a walkthrough | Not measured. Needs a second person with a stopwatch | Untested |
+| Axe violations on the pilot stories | 0 on Dec 9, in light and dark. High contrast is scanned in CI from pull request 15 | Counted |
+
+**What this says:** the gates catch real problems before merge (findings 16 and 17), and most friction was missing written rules, not missing components. **What it does not say:** anything about how a team adopts it. The next honest number is the timed walkthrough with one other person.
+
+**Still open from runs 1 and 2:** findings 2, 7, 8, 9, 10 and 12 (library connection in copies, link icons in the Asset Library, slots in Drawer and Dialog bodies, the TextField help line, the DataTable sample, text properties).
