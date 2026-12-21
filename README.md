@@ -7,10 +7,12 @@ A working prototype that shows a method: **give the AI your system's rules, then
 | If you want to... | Open |
 | --- | --- |
 | See it working in two minutes | The [live Storybook](https://design-system-ai-demo.vercel.app/) and the [consumer app](https://design-system-ai-demo.vercel.app/examples/consumer/) that uses the same tokens |
+| Go back to where you started | [Portfolio](https://www.jeremy-candelario.com/sandbox), or [Notion, Start Here](https://app.notion.com/p/436bf93f5d7181be9274ed11a08459a4) (private, opens if you were invited) |
 | Follow a route made for you (recruiter, hiring manager, designer, engineer, AI tool) | [`docs/navigation.md`](docs/navigation.md): every step is a link, with what it proves |
 | See how the pieces connect | [`docs/ai/ecosystem-map.md`](docs/ai/ecosystem-map.md) |
+| See every place in the ecosystem, and how to get back | The [map](https://design-system-ai-demo.vercel.app/map/), built from [`ecosystem/ecosystem.json`](ecosystem/ecosystem.json) |
 | Read why it is built this way | The decision records in [`docs/adr/`](docs/adr/) |
-| Use the designer's working kit | The [Second Brain Kit](https://design-system-ai-demo.vercel.app/kit/), built from [`kit/`](kit/README.md) |
+| Use the designer's working kit | The [Second Brain Kit](https://prompt-library-amber.vercel.app/kit) in the [prompt library](https://prompt-library-amber.vercel.app/), or the [offline copy](https://design-system-ai-demo.vercel.app/kit/). Both are built from [`kit/`](kit/README.md) |
 
 ## What is in the repo
 

@@ -5,6 +5,7 @@
 //   /examples/consumer/      a plain HTML page that uses only semantic tokens, with a theme switcher
 //   /kit/                    the Second Brain Kit: the offline hub (index.html), journey.svg, the ZIP and kit-data.json
 //                            (the data the prompt library renders), from kit/dist/v1
+//   /map/                    the ecosystem map page, its SVG, and ecosystem.json (the prompt library builds its footer from it)
 // Run: node scripts/publish-static.mjs [outDir]     Default outDir: storybook-static
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from 'node:fs';
 import { stripComments } from './lib/tokens.mjs';
@@ -30,4 +31,8 @@ copyFileSync('kit/dist/v1/second-brain-kit.html', `${out}/kit/second-brain-kit.h
 copyFileSync('kit/dist/v1/journey.svg', `${out}/kit/journey.svg`);
 copyFileSync('kit/dist/v1/second-brain-kit-v1.zip', `${out}/kit/second-brain-kit-v1.zip`);
 copyFileSync('kit/dist/v1/kit-data.json', `${out}/kit/kit-data.json`);
-console.log(`Published to ${out}: tokens.css (v${pkg.version}, ${spec.hash}), design-system.json, examples/consumer/, kit/.`);
+mkdirSync(`${out}/map`, { recursive: true });
+copyFileSync('ecosystem/dist/index.html', `${out}/map/index.html`);
+copyFileSync('ecosystem/dist/map.svg', `${out}/map/ecosystem-map.svg`);
+copyFileSync('ecosystem/ecosystem.json', `${out}/map/ecosystem.json`);
+console.log(`Published to ${out}: tokens.css (v${pkg.version}, ${spec.hash}), design-system.json, examples/consumer/, kit/, map/.`);

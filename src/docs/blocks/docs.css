@@ -125,3 +125,14 @@
 #storybook-docs a[target="_blank"], .dx-repo-link { text-decoration: underline; text-underline-offset: 0.15em; }
 /* Outside and repo links use the system link token, like page links, so they meet WCAG 1.4.3 in every theme. */
 #storybook-docs a[target="_blank"], #storybook-docs a.dx-repo-link { color: var(--color-text-link); }
+
+/* Ecosystem strip and map */
+.dx-eco { margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: var(--border-width-default) solid var(--color-border-subtle); }
+.sbdocs .dx-eco p.dx-eco__here { margin: 0 0 var(--space-sm); font: var(--type-body-sm); color: var(--color-text-secondary); }
+.sbdocs .dx-eco ul.dx-eco__list { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-lg); margin: 0; padding: 0; list-style: none; }
+.sbdocs .dx-eco ul.dx-eco__list > li { margin: 0; font: var(--type-body-sm); color: var(--color-text-primary); }
+.sbdocs .dx-eco [aria-current] { font: var(--type-label-md); }
+.sbdocs .dx-eco .dx-eco__access { font: var(--type-body-sm); color: var(--color-text-secondary); }
+.dx-ecomap { overflow-x: auto; border: var(--border-width-default) solid var(--color-border-subtle); border-radius: var(--radius-surface); }
+.dx-ecomap svg { display: block; width: 100%; min-width: 60rem; height: auto; }
+.dx-ecomap:focus-visible { outline: var(--focus-ring-width) solid var(--color-border-focus); outline-offset: var(--focus-ring-offset); }

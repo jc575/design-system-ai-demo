@@ -1,0 +1,26 @@
+import { Meta } from '@storybook/blocks';
+import { Go, Repo, EcosystemMap, EcosystemConnections } from './blocks';
+import { PageNav } from './blocks';
+
+<Meta title="Ecosystem/Map" />
+
+# Map
+
+Every place in this ecosystem, and how to get back from it. Click a card to open that place. Click a number to read that connection.
+
+<EcosystemMap />
+
+The [full map page](https://design-system-ai-demo.vercel.app/map/) adds what each place is for, five round trips by reader, and the information architecture behind it. The map and the lists come from one file, <Repo path="ecosystem/ecosystem.json" />.
+
+## The connections, both ways
+
+<EcosystemConnections />
+
+## What is private and what is a demo
+
+- **Notion, Start Here** is the real front door. It is private, so it only opens for people who were invited. The link is here so they always have a way back.
+- **Northwind hub** is the demo version of that private Notion, filled in for a made up company. It is kept apart on purpose and is not a starting point.
+
+For how a change moves between the repo, Figma and this site, see <Go to="Ecosystem/How it all connects">How it all connects</Go>.
+
+<PageNav title="Ecosystem/Map" />
