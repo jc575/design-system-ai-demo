@@ -3,7 +3,8 @@
 //   /design-system.json      the spec the Figma plugin audits and syncs against (its default address)
 //   /tokens.css              every token in one file, light and dark. Any app can link it.
 //   /examples/consumer/      a plain HTML page that uses only semantic tokens, with a theme switcher
-//   /kit/                    the Second Brain Kit: the offline hub (index.html), journey.svg and the ZIP, from kit/dist/v1
+//   /kit/                    the Second Brain Kit: the offline hub (index.html), journey.svg, the ZIP and kit-data.json
+//                            (the data the prompt library renders), from kit/dist/v1
 // Run: node scripts/publish-static.mjs [outDir]     Default outDir: storybook-static
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from 'node:fs';
 import { stripComments } from './lib/tokens.mjs';
@@ -28,4 +29,5 @@ copyFileSync('kit/dist/v1/second-brain-kit.html', `${out}/kit/index.html`);
 copyFileSync('kit/dist/v1/second-brain-kit.html', `${out}/kit/second-brain-kit.html`);
 copyFileSync('kit/dist/v1/journey.svg', `${out}/kit/journey.svg`);
 copyFileSync('kit/dist/v1/second-brain-kit-v1.zip', `${out}/kit/second-brain-kit-v1.zip`);
+copyFileSync('kit/dist/v1/kit-data.json', `${out}/kit/kit-data.json`);
 console.log(`Published to ${out}: tokens.css (v${pkg.version}, ${spec.hash}), design-system.json, examples/consumer/, kit/.`);
