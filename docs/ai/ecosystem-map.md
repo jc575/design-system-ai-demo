@@ -40,6 +40,50 @@ Two things flow, in two directions, and neither is circular. Variables and text 
 | Skills | Repeatable procedures | `.claude/skills/` | `docs/ai/catalog.md` |
 | Memory | How the user wants us to work | Memory files | Read before big builds |
 
+## Surfaces by job, and why they connect
+
+Decided in `docs/adr/0007-each-surface-has-one-job-and-the-kit-is-a-build-output.md`. The rule underneath: each surface does one job, and everything else links to it.
+
+| Job | Surface | Why this one | What it is not for |
+| --- | --- | --- | --- |
+| Learn the path | Onboarding guides in `docs/onboarding/`, later packaged as an offline kit | A path needs order, and offline use helps when someone has no workspace seat | Live status |
+| Do and track the work | Notion hub (ADR 0006): requests, journeys, decisions, roles, products | Relations, comments and status are what databases are good at | Rules an AI must read exactly |
+| Look it up | Storybook and axe | It renders the real code, so it cannot disagree with it | Playbooks and discussion |
+| Be read by machines | This repo, the MCP server, `.claude/skills/` | Files by location, versioned, reviewed by pull request | Collaboration |
+| Prove it | Parity, contrast, axe, the journey tests, the pilot scorecard | Claims without checks are opinions | Explaining why |
+
+```mermaid
+flowchart LR
+  R[Repo: source of truth] -->|generates| K[Offline kit: HTML and ZIP]
+  R -->|catalog and journeys| N[Notion: live work and the front door]
+  R -->|renders| S[Storybook: reference]
+  R -->|files by location| A[AI tools through the MCP server]
+  T[Tokens and components in code] -->|spec and hash| F[Figma libraries]
+  F -->|parity check| T
+  T --> S
+  N -->|requests and decisions| R
+  P[Pilot project] -->|findings| R
+  P -->|scorecard| N
+```
+
+Read it left to right. The repo feeds every other surface, and two things flow back: requests and decisions from Notion, and findings from real projects. That return path is what keeps the system honest.
+
+### Where the value is
+
+Evidence labels: Counted means a script produced it, Observed means a person watched it, Not measured means we do not know yet.
+
+| Piece | Who it helps | What it saves or protects | Evidence today |
+| --- | --- | --- | --- |
+| Three layer tokens with contrast pairs | Every designer and engineer | One change reaches every product and both themes, and unreadable color cannot ship | Counted: contrast checks pass in light and dark, axe clean on every story |
+| Figma Library with a parity gate | Designers and engineers | Figma and code cannot quietly drift apart | Counted: parity reports 0 errors. Covers the Library only, not the Asset Library or Template |
+| Asset Library and Project Template | Designers starting a project | A new file starts with the brief, status and checklist already in place | Observed once: the triage pilot assembled with 0 detaches. Not yet tried by a second person |
+| Storybook with axe | Engineers, reviewers, interviewers | Behavior is visible and accessibility is proven, not claimed | Counted |
+| MCP server and journey tests | AI tools and new hires | Answers come from the files, not from a guess | Counted: 22 journeys run against the real server |
+| Context files and skills | Anyone using an AI assistant | Same rules, same procedures, every session | Cold start evals exist. Not run on a fresh team |
+| Notion hub | Everyone outside the repo | One place to start, with requests that get an answer within 5 working days | Not measured |
+| Onboarding kit | New designers and a chapter of about 15 | A guided first project instead of a pile of links | Not measured. Not built from this source yet |
+| Pilot and scorecard | Leadership and reviewers | Turns the claims above into numbers | Started. One reviewer only |
+
 ## Publish flow (the part that is easy to get wrong)
 
 1. Change code, run `npm run spec`, run the parity plugin, run `npm run parity`.
@@ -67,6 +111,8 @@ Any change to a token or an asset needs a republish of that file, then the files
 - Dark mode and the full duplicate-the-template journey are not tested yet. The pilot does that.
 - Parity covers only the Library file, not the Asset Library or Template.
 - Storybook Playbook pages overlap Notion and could be slimmed. Not started.
+- The onboarding kit is hand built for one organization. Rebuilding it as a generated release needs a manifest, a generator and drift checks. Not started (ADR 0007).
+- No second person has used any of this. Every adoption claim must say so.
 
 ## Pilot
 
