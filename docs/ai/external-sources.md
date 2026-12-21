@@ -19,3 +19,4 @@ Rule: one truth lives in one place. If it lives elsewhere, this table says where
 | Hosted MCP endpoint | The same knowledge and token tools as the local server, over HTTP | `/api/mcp` on the Vercel deployment, bearer token in `MCP_TOKEN` | Code written and tested locally. Needs MCP_TOKEN set in Vercel before it answers |
 | Live Storybook | The published system as a reader sees it | Link, or the Storybook MCP server | Live |
 | Jira or another tracker | Work in flight, owners and dates | An organization connector in Claude | Not used in this prototype |
+| Notion skills library | A mirror of repo skills for Notion Agent. The repo copy is canonical | Notion Library, Skills. Upload a SKILL.md or ZIP. Business or Enterprise plan | Not set up. Plan not checked |

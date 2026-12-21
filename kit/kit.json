@@ -1,0 +1,370 @@
+{
+  "_about": "Single source for the Second Brain Kit. Steps, stages and the resource list live here. scripts/build-kit.mjs turns this file and the markdown next to it into dist/v1/: the offline hub, the journey diagram, the step guides and the ZIP. Edit here, run npm run build:kit, commit both. npm run check:kit fails when they drift.",
+  "kit": { "name": "Second Brain Kit", "version": "1", "folder": "second-brain-kit-v1" },
+  "stages": [
+    { "id": "onboard", "title": "Onboarding" },
+    { "id": "setup", "title": "Second-brain setup" },
+    { "id": "frame", "title": "Frame the problem" },
+    { "id": "shape", "title": "Shape the solution" },
+    { "id": "ship", "title": "Review and ship" },
+    { "id": "sustain", "title": "Learn and maintain" }
+  ],
+  "tags": ["setup", "meetings", "research", "decisions", "accessibility", "writing", "handoff", "reporting", "ai-assistant", "review"],
+  "steps": [
+    {
+      "id": "choose-route", "stage": "onboard", "title": "Choose your route in",
+      "why": "People arrive in two ways. Someone new to the organization needs access and contacts first. Someone already working there needs this to fit around work they already do. Both routes end at the same setup.",
+      "bring": ["About ten minutes.", "Whether you are new to the organization or already work there."],
+      "actions": [
+        "If you joined the organization recently, go to \"New to the organization\".",
+        "If you already work there, go to \"Already works at the organization\".",
+        "If you work alone or outside any organization, take \"Already works at the organization\" and skip the parts about colleagues."
+      ],
+      "use": ["readme", "sources"],
+      "save": "Nothing yet.",
+      "check": "You know which route you are on.",
+      "next": ["new-to-org", "already-here"]
+    },
+    {
+      "id": "new-to-org", "stage": "onboard", "title": "New to the organization",
+      "why": "Access, contacts and approved tools come before any personal system. This kit does not replace your organization's onboarding.",
+      "bring": ["[organization's onboarding and access guide]", "The name of your manager or onboarding buddy."],
+      "actions": [
+        "Follow your organization's verified onboarding and access instructions: [organization's onboarding and access guide].",
+        "Confirm and write down, in your own words: your role, your team, your first contribution, who to ask for help, which tools are approved and where you may store work files.",
+        "Where you cannot open a source, write it down as an access gap and who might own it. Missing access is not proof that something does not exist.",
+        "Continue to second-brain setup."
+      ],
+      "use": ["sources", "org-config"],
+      "save": "A short list: role, team, first contribution, support contacts, approved tools, approved storage, open access gaps.",
+      "check": "You can name who to ask for help and where you are allowed to store work files.",
+      "next": ["setup-folder"]
+    },
+    {
+      "id": "already-here", "stage": "onboard", "title": "Already works at the organization",
+      "why": "You already have tools and habits that work. The setup should add to them, around one real project, not replace them.",
+      "bring": ["A list of where your current projects live."],
+      "actions": [
+        "Skip company onboarding.",
+        "Keep the project homes, tools and practices that already work for you.",
+        "Choose one real project with a clear need. The rest of setup is built around it.",
+        "Continue to second-brain setup."
+      ],
+      "use": ["readme"],
+      "save": "The name of one real project and where its main record lives today.",
+      "check": "You picked one real project, not a practice one.",
+      "next": ["setup-folder"]
+    },
+    {
+      "id": "setup-folder", "stage": "setup", "title": "Set up your second-brain folder",
+      "why": "A second brain is a working folder of files that keeps project context, evidence, decisions, methods and commitments findable. It is not chat history, an AI memory guarantee, a new task tracker or permission to store restricted information.",
+      "bring": ["Your approved storage location: [storage, privacy and AI use rules].", "A text editor you are allowed to use.", "Optional: an approved AI assistant: [approved tools list]."],
+      "actions": [
+        "Check tools and access. Everything in this kit works by hand. An AI assistant is optional; if your organization limits AI tools, use the manual route.",
+        "Download and extract the kit (\"Download the whole kit\" on the home page). The browser page alone is not enough: you need the extracted folder of editable files.",
+        "Move the extracted folder to your approved storage location.",
+        "Open the folder that contains README.md in your editor. In most editors this is File, then Open Folder.",
+        "Personalize: write a short instructions note about your role, team and preferences, and a small map of the real files you keep, what each holds and when to read it. Do not copy someone else's personal details.",
+        "Look at skills/. If you use an assistant, ask it to list the skills it can see. If it cannot load skills, open a SKILL.md and follow it by hand."
+      ],
+      "use": ["readme", "org-config", "s-phase-coach", "s-ingest", "ref-para", "ref-skills"],
+      "save": "The extracted folder in approved storage, with your instructions note and file map.",
+      "check": "You can open the folder and point to where your instructions note and file map are.",
+      "next": ["first-record"]
+    },
+    {
+      "id": "first-record", "stage": "setup", "title": "Create or connect one real project record",
+      "why": "The system only proves itself on real work. One findable record beats an empty folder structure.",
+      "bring": ["The real project you picked.", "Any existing record of it: tracker item, wiki page, shared folder."],
+      "actions": [
+        "Search for an existing record of the project first. Lack of access is not proof that none exists.",
+        "If one exists, link to it from your file map. Do not copy it.",
+        "If none exists, copy templates/brief.md into a folder named after the project and fill in only what you know. Mark the rest unknown.",
+        "Create project folders only when they hold real work. Do not make empty folders to look complete.",
+        "Save, close and reopen the record.",
+        "Ask a colleague or an approved assistant to find it and explain the problem and the next question. If the assistant cannot find it, point it to the file directly and fix your file map. Do not assume automatic memory."
+      ],
+      "use": ["t-brief", "p-brief", "x-brief"],
+      "save": "One project brief, or a link to the existing record, listed in your file map.",
+      "check": "Another person or an approved assistant can find the record and explain the problem and the next question.",
+      "next": ["first-update"]
+    },
+    {
+      "id": "first-update", "stage": "setup", "title": "Make one approved update and keep it current",
+      "why": "A second brain decays unless updates land in one home and get reviewed. This step proves the loop works once.",
+      "bring": ["One new fact from the project: a meeting outcome, a decision or a finding."],
+      "actions": [
+        "Propose where the fact belongs: the main project record, a meeting record, a decision log or the task tracker.",
+        "If the record is shared, get approval before you change it.",
+        "Save it in that one place and link to it from anywhere else that needs it.",
+        "Reopen the record and confirm the update is there.",
+        "Pick a weekly review time. Use templates/weekly-review.md. Do not copy live status from your task tracker into this folder."
+      ],
+      "use": ["t-weekly-review", "s-ingest", "s-weekly-impact-review"],
+      "save": "One verified update in its main home, and a weekly review time.",
+      "check": "Onboarding is complete when you can find a real saved project record, explain what it is for and where its sources live, and you have verified one useful update. Downloading files or getting a confident AI answer does not count.",
+      "next": ["intake"]
+    },
+    {
+      "id": "intake", "stage": "frame", "title": "Intake: understand the request",
+      "why": "Requests often arrive as a solution (\"build a screen\"). Understanding the problem before accepting the solution saves rework.",
+      "bring": ["The request in its original words and where it came from.", "Who asked, and any deadline they gave."],
+      "actions": [
+        "Write the request in the requester's words and link the source.",
+        "Name the user, the task, the obstacle and the improvement they want.",
+        "Search for existing work before creating new records.",
+        "Name the decision maker, or write \"gap: not confirmed\".",
+        "Split what you know, what you assume and what you do not know, each with its source and limits.",
+        "Agree what is in scope and out of scope.",
+        "Choose one next action. Add an owner and a date only if they agreed."
+      ],
+      "use": ["t-brief", "p-brief", "x-brief", "t-meeting", "p-meeting", "s-meeting-follow-through", "s-phase-coach", "s-strategic-design-lens", "ref-govuk"],
+      "save": "templates/brief.md, filled in for this project.",
+      "check": "Another person can explain the problem, the scope and the next question from your brief.",
+      "next": ["discovery"]
+    },
+    {
+      "id": "discovery", "stage": "frame", "title": "Discovery: learn the current situation",
+      "why": "You cannot improve a task you have not mapped. Existing evidence often answers questions before new research is needed.",
+      "bring": ["Your brief.", "Any existing evidence: support themes, past research, analytics, partner notes."],
+      "actions": [
+        "Map the current task, handoffs, decisions and recovery, with a partner when useful.",
+        "Collect existing evidence and record each source and its limits.",
+        "Ask which decision the work must support.",
+        "List the unknowns and pick the next one by the consequence of being wrong, not by convenience.",
+        "Update the known, assumed and unknown table in your brief."
+      ],
+      "use": ["s-ux-architecture", "t-brief", "t-meeting"],
+      "save": "An updated brief with the current task map and the riskiest unknown.",
+      "check": "You can name the riskiest unknown and why it matters.",
+      "next": ["research", "define"],
+      "loop": [{ "to": "intake", "when": "the problem or scope changed" }]
+    },
+    {
+      "id": "research", "stage": "frame", "title": "Research: plan or synthesize",
+      "why": "Research is worth doing when its answer could change a decision. Proportionate methods keep it fast and honest.",
+      "bring": ["The decision research should inform.", "[research, consent, recruitment and privacy procedure]"],
+      "actions": [
+        "State the decision research could inform and the unknowns most likely to change it.",
+        "Choose a proportionate method and write what it can and cannot answer.",
+        "Use your organization's approved research, consent, recruitment and privacy process.",
+        "Never put participant identities or restricted data into an unapproved tool.",
+        "In synthesis, connect each observation to its source, interpretation, limit and design implication.",
+        "Keep user evidence apart from internal reports and current system behavior. A plan is not a completed study. Never invent quotes."
+      ],
+      "use": ["t-research", "p-research", "x-research", "t-meeting"],
+      "save": "templates/research.md: a plan, or findings with sources.",
+      "check": "Every finding has a source, an implication and a limitation.",
+      "next": ["define"],
+      "loop": [{ "to": "intake", "when": "findings change the problem" }]
+    },
+    {
+      "id": "define", "stage": "frame", "title": "Define: frame the problem and success evidence",
+      "why": "A shared problem statement keeps options and reviews honest. Success evidence decided now stops the goalposts moving later.",
+      "bring": ["Your brief and research."],
+      "actions": [
+        "Write the problem in one or two sentences a partner agrees with.",
+        "Describe the desired outcome and how it could be observed.",
+        "Label proposed measures as proposals. Do not invent baselines or targets.",
+        "Update the brief."
+      ],
+      "use": ["t-brief", "s-product-lens"],
+      "save": "The problem statement and proposed success evidence in your brief.",
+      "check": "A partner agrees with the problem statement, and measures are labeled as proposals.",
+      "next": ["ideate"],
+      "loop": [{ "to": "research", "when": "the evidence is too thin to frame the problem" }]
+    },
+    {
+      "id": "ideate", "stage": "shape", "title": "Ideate: compare real options",
+      "why": "Comparing genuinely different approaches, including doing nothing, is how you avoid defending the first idea.",
+      "bring": ["Problem statement and criteria from your brief."],
+      "actions": [
+        "Draft at least two meaningfully different approaches.",
+        "Include validating first or keeping the current approach, where plausible.",
+        "Compare them on shared criteria: task fit, risk and recovery, constraints, scope, uncertainty.",
+        "Do not invent numeric scores or engineering estimates.",
+        "Recommend a bounded next experiment, and say what evidence would change the recommendation."
+      ],
+      "use": ["t-options", "p-options", "x-options", "s-decision-storytelling"],
+      "save": "templates/options.md.",
+      "check": "The options differ in substance and the tradeoffs are explained.",
+      "next": ["decide"]
+    },
+    {
+      "id": "decide", "stage": "shape", "title": "Decide: record the choice",
+      "why": "Decisions that live only in meetings get relitigated. A short record says what was chosen, why and what would reopen it.",
+      "bring": ["Your options comparison and who can confirm."],
+      "actions": [
+        "Give the decision a short title and a stable identifier.",
+        "Set the status: proposed, confirmed or superseded.",
+        "Write the context, evidence and links to their main homes.",
+        "Write the choice and its tradeoffs.",
+        "Record who proposed and who confirmed it, with dates, only if known. \"Proposed; confirmation outstanding\" must never become \"approved\".",
+        "Write the consequences, limits and a reopen condition.",
+        "When a decision is replaced, link old and new. Never erase history."
+      ],
+      "use": ["t-decision", "p-decision", "x-decision", "t-meeting", "ref-adr"],
+      "save": "templates/decision.md.",
+      "check": "A future reader can explain the choice, its limits and what would change it.",
+      "next": ["design"],
+      "loop": [{ "to": "research", "when": "new evidence contradicts the choice" }]
+    },
+    {
+      "id": "design", "stage": "shape", "title": "Design: the whole task, with the real system",
+      "why": "Designing only the happy path pushes the hard states onto engineers and users. Using the real design system avoids rework.",
+      "bring": ["The decision.", "[current design system: library, tokens, documentation]"],
+      "actions": [
+        "Link the exact baseline you are designing from.",
+        "Cover the main task and its error, empty, loading, success, permission and recovery states.",
+        "Use the current design system for components and tokens. Do not invent lookalikes; list unsupported patterns instead.",
+        "Check the accessibility guidance that applies (WCAG 2.2) and list the testing still needed.",
+        "Write the content alongside the design, not after it."
+      ],
+      "use": ["t-design-review", "s-experience-review", "s-content-design", "ref-wcag"],
+      "save": "Design frames plus the coverage list in templates/design-review.md.",
+      "check": "Every state of the main task is designed or listed as open.",
+      "next": ["prototype", "review"]
+    },
+    {
+      "id": "prototype", "stage": "shape", "title": "Prototype: answer one question",
+      "why": "A prototype is a question in disguise. The lowest fidelity that answers it is the right one.",
+      "bring": ["The question the prototype must answer."],
+      "actions": [
+        "Write the question down.",
+        "Choose the lowest fidelity that can answer it.",
+        "Include the important error or alternative path.",
+        "Label what is simulated and its limits.",
+        "Do not treat the prototype as the final specification."
+      ],
+      "use": ["t-design-review", "p-design-review"],
+      "save": "The prototype section of templates/design-review.md.",
+      "check": "The question and what the prototype showed are both written down.",
+      "next": ["review"],
+      "loop": [{ "to": "design", "when": "the prototype answered the question differently than expected" }]
+    },
+    {
+      "id": "review", "stage": "ship", "title": "Review and validate",
+      "why": "Different kinds of feedback answer different questions. Mixing them up turns opinions into requirements.",
+      "bring": ["The baseline, brief and decision."],
+      "actions": [
+        "Review the same baseline everyone is looking at.",
+        "Keep peer critique, stakeholder input, user validation, accessibility testing and automated checks apart.",
+        "Track each material finding: source, effect, response (fix, investigate, or accept with a reason), owner or gap.",
+        "A review report is not approval. A screenshot or heuristic review is not an accessibility conformance claim.",
+        "Set the next baseline."
+      ],
+      "use": ["t-design-review", "p-design-review", "x-design-review", "x-meeting", "s-experience-review", "ref-nng", "ref-critique", "ref-wai-eval", "ref-apg", "t-meeting", "s-meeting-follow-through"],
+      "save": "The issues table in templates/design-review.md.",
+      "check": "Every material finding has a response and an owner or a gap.",
+      "next": ["handoff"],
+      "loop": [{ "to": "design", "when": "issues need a design change" }, { "to": "research", "when": "evidence contradicts an assumption" }]
+    },
+    {
+      "id": "handoff", "stage": "ship", "title": "Handoff: deliver and hand over",
+      "why": "\"Sent\" is not a handover. The next person needs the baseline, the decisions and the open work to continue without you.",
+      "bring": ["Reviewed baseline, decisions, open tasks."],
+      "actions": [
+        "Link the reviewed baseline, scope, acceptance criteria, states, content, accessibility checks and design system references.",
+        "List dependencies and existing task links.",
+        "Keep designed, built, released and measured apart, each with its evidence or \"not evidenced\".",
+        "Write the handover: brief, decisions, open tasks, support route, next action.",
+        "Ask the recipient to find the baseline and explain the next move."
+      ],
+      "use": ["t-delivery", "p-delivery", "x-delivery", "s-developer-collaboration", "t-meeting"],
+      "save": "templates/delivery.md.",
+      "check": "The recipient can find the baseline and explain the next move.",
+      "next": ["learn"]
+    },
+    {
+      "id": "learn", "stage": "sustain", "title": "Learn: compare expected and actual",
+      "why": "Without comparing what you expected with what happened, expected benefits quietly become claimed impact.",
+      "bring": ["The expected benefit from your brief.", "Any agreed measure and its source."],
+      "actions": [
+        "Restate the expected benefit from the brief.",
+        "Record the observed result, the evidence window and the uncertainty, or write \"not measured\".",
+        "Keep expected and achieved impact apart.",
+        "Write the next decision this learning feeds."
+      ],
+      "use": ["t-delivery", "s-product-lens", "s-decision-storytelling"],
+      "save": "The outcome section of templates/delivery.md.",
+      "check": "The outcome is labeled observed or not measured, with its source.",
+      "next": ["maintain"],
+      "loop": [{ "to": "intake", "when": "the learning starts a new cycle" }]
+    },
+    {
+      "id": "maintain", "stage": "sustain", "title": "Maintain, reuse and hand over",
+      "why": "Small, regular upkeep keeps the folder trustworthy. Repeated needs are where a shared guide, template or skill pays off.",
+      "bring": ["Your file map and weekly review time."],
+      "actions": [
+        "Run a proportional weekly review: what changed, which records need updating, one next move.",
+        "Look for stale, conflicting or duplicate records and propose fixes before editing.",
+        "For a repeated need, check for an existing aid first. If none exists, propose the smallest new guide, template or skill and where it should live.",
+        "Help the next designer continue: point them at the current records, not at chat history."
+      ],
+      "use": ["t-weekly-review", "p-weekly-review", "x-weekly-review", "x-readme", "s-weekly-impact-review", "s-ia-audit", "s-ingest", "ref-govuk-contrib", "ref-diataxis", "ref-backstage"],
+      "save": "A dated weekly review.",
+      "check": "The current answer and the next move are easy to find without another tracker.",
+      "next": ["intake"]
+    }
+  ],
+  "resources": [
+    { "id": "readme", "type": "guide", "title": "README: what this kit is", "description": "What is in the folder, how to start, the rules the kit follows and its privacy promise.", "path": "README.md", "stages": ["onboard"], "tags": ["setup"] },
+    { "id": "sources", "type": "reference", "title": "Sources and boundaries", "description": "Public sources with what each supports and its limits, plus the organization specific sources you must fill in.", "path": "SOURCES.md", "stages": ["onboard"], "tags": ["setup", "research"] },
+    { "id": "org-config", "type": "template", "title": "Organization placeholders", "description": "The organization specific links to fill in privately: onboarding, tools, storage, design system, research and accessibility procedures.", "path": "org.config.example.json", "stages": ["onboard", "setup"], "tags": ["setup"] },
+    { "id": "journey-svg", "type": "visual", "title": "Whole journey diagram", "description": "The onboarding branch, the rejoin, the project stages and the loop backs as one SVG.", "path": "journey.svg", "stages": ["onboard", "frame", "shape", "ship", "sustain"], "tags": ["setup"] },
+
+    { "id": "t-brief", "type": "template", "title": "Brief template", "description": "Clarify the work: user, problem, outcome, scope, known and unknown, decision maker, next action.", "path": "templates/brief.md", "stages": ["setup", "frame"], "tags": ["writing"] },
+    { "id": "t-meeting", "type": "template", "title": "Meeting template", "description": "Agenda, actual attendance, confirmed versus proposed outcomes, actions, recap and sending record.", "path": "templates/meeting.md", "stages": ["frame", "shape", "ship"], "tags": ["meetings", "decisions"] },
+    { "id": "t-research", "type": "template", "title": "Research template", "description": "Plan or synthesize research: decision, ranked unknowns, method, safeguards, sourced findings.", "path": "templates/research.md", "stages": ["frame"], "tags": ["research"] },
+    { "id": "t-options", "type": "template", "title": "Options template", "description": "Compare meaningfully different approaches against shared criteria and recommend a next experiment.", "path": "templates/options.md", "stages": ["shape"], "tags": ["decisions"] },
+    { "id": "t-decision", "type": "template", "title": "Decision record template", "description": "Record a proposed, confirmed or superseded choice with rationale, authority, limits and a reopen condition.", "path": "templates/decision.md", "stages": ["shape"], "tags": ["decisions"] },
+    { "id": "t-design-review", "type": "template", "title": "Design review template", "description": "Baseline, state coverage, design system use, prototype question, checks and issue responses.", "path": "templates/design-review.md", "stages": ["shape", "ship"], "tags": ["review", "accessibility"] },
+    { "id": "t-delivery", "type": "template", "title": "Delivery and handover template", "description": "Designed, built, released and measured kept apart, outcome evidence and a recipient check.", "path": "templates/delivery.md", "stages": ["ship", "sustain"], "tags": ["handoff", "reporting"] },
+    { "id": "t-weekly-review", "type": "template", "title": "Weekly review template", "description": "Changes, problems, one next move, reporting snapshot, learning and repeated needs.", "path": "templates/weekly-review.md", "stages": ["setup", "sustain"], "tags": ["reporting"] },
+
+    { "id": "s-content-design", "type": "skill", "title": "Skill: content design", "description": "Write or review guides and interface content so readers can find, understand and act.", "path": "skills/content-design/SKILL.md", "stages": ["shape"], "tags": ["writing", "ai-assistant"] },
+    { "id": "s-decision-storytelling", "type": "skill", "title": "Skill: decision storytelling", "description": "Shape readouts and recommendations into accurate narratives that support a decision.", "path": "skills/decision-storytelling/SKILL.md", "stages": ["shape", "sustain"], "tags": ["decisions", "writing", "ai-assistant"] },
+    { "id": "s-experience-review", "type": "skill", "title": "Skill: experience review", "description": "Review a screen or flow in context, separating observations, judgments and open questions.", "path": "skills/experience-review/SKILL.md", "stages": ["shape", "ship"], "tags": ["review", "accessibility", "ai-assistant"] },
+    { "id": "s-ia-audit", "type": "skill", "title": "Skill: information architecture audit", "description": "Find duplicates, stale files and content in the wrong home without changing anything.", "path": "skills/ia-audit/SKILL.md", "stages": ["sustain"], "tags": ["ai-assistant"] },
+    { "id": "s-ingest", "type": "skill", "title": "Skill: ingest supplied notes", "description": "Propose where each supplied note belongs and wait for approval before writing.", "path": "skills/ingest/SKILL.md", "stages": ["setup", "sustain"], "tags": ["ai-assistant"] },
+    { "id": "s-meeting-follow-through", "type": "skill", "title": "Skill: meeting follow-through", "description": "Prepare, capture and close meetings with traceable outcomes and honest sending status.", "path": "skills/meeting-follow-through/SKILL.md", "stages": ["frame", "shape", "ship"], "tags": ["meetings", "ai-assistant"] },
+    { "id": "s-phase-coach", "type": "skill", "title": "Skill: phase coach", "description": "Identify where a project is in the journey and recommend the next useful step.", "path": "skills/phase-coach/SKILL.md", "stages": ["setup", "frame"], "tags": ["ai-assistant"] },
+    { "id": "s-strategic-design-lens", "type": "skill", "title": "Skill: strategic design lens", "description": "Look for leverage beyond the immediate deliverable without inflating scope.", "path": "skills/strategic-design-lens/SKILL.md", "stages": ["frame", "sustain"], "tags": ["decisions", "ai-assistant"] },
+    { "id": "s-ux-architecture", "type": "skill", "title": "Skill: UX architecture", "description": "Map journeys, handoffs, permissions and shared patterns across products and teams.", "path": "skills/ux-architecture/SKILL.md", "stages": ["frame"], "tags": ["ai-assistant"] },
+    { "id": "s-developer-collaboration", "type": "skill", "title": "Skill: developer collaboration", "description": "Turn design intent into buildable behavior and testable acceptance criteria.", "path": "skills/developer-collaboration/SKILL.md", "stages": ["ship"], "tags": ["handoff", "ai-assistant"] },
+    { "id": "s-product-lens", "type": "skill", "title": "Skill: product lens", "description": "Connect a user problem to an outcome and pick the experiment that reduces the biggest uncertainty.", "path": "skills/product-lens/SKILL.md", "stages": ["frame", "sustain"], "tags": ["decisions", "ai-assistant"] },
+    { "id": "s-weekly-impact-review", "type": "skill", "title": "Skill: weekly impact review", "description": "Summarize supported changes and plan up to three next moves from supplied sources.", "path": "skills/weekly-impact-review/SKILL.md", "stages": ["setup", "sustain"], "tags": ["reporting", "ai-assistant"] },
+
+    { "id": "p-brief", "type": "prompt", "title": "Prompt: start a brief", "description": "Copy-ready prompt that fills the brief template from a request, marking gaps.", "path": "prompts/brief.md", "stages": ["setup", "frame"], "tags": ["ai-assistant", "writing"] },
+    { "id": "p-meeting", "type": "prompt", "title": "Prompt: prepare or close a meeting", "description": "Copy-ready prompt for meeting prep or a recap marked Not sent.", "path": "prompts/meeting.md", "stages": ["frame", "shape", "ship"], "tags": ["ai-assistant", "meetings"] },
+    { "id": "p-research", "type": "prompt", "title": "Prompt: plan or synthesize research", "description": "Copy-ready prompt that keeps every finding tied to a source and limit.", "path": "prompts/research.md", "stages": ["frame"], "tags": ["ai-assistant", "research"] },
+    { "id": "p-options", "type": "prompt", "title": "Prompt: compare options", "description": "Copy-ready prompt for a fair options comparison without invented scores.", "path": "prompts/options.md", "stages": ["shape"], "tags": ["ai-assistant", "decisions"] },
+    { "id": "p-decision", "type": "prompt", "title": "Prompt: record a decision", "description": "Copy-ready prompt that defaults to proposed unless confirmation is evidenced.", "path": "prompts/decision.md", "stages": ["shape"], "tags": ["ai-assistant", "decisions"] },
+    { "id": "p-design-review", "type": "prompt", "title": "Prompt: design review", "description": "Copy-ready prompt for a state by state review without conformance claims.", "path": "prompts/design-review.md", "stages": ["shape", "ship"], "tags": ["ai-assistant", "review", "accessibility"] },
+    { "id": "p-delivery", "type": "prompt", "title": "Prompt: hand over", "description": "Copy-ready prompt for a handover that keeps designed, built, released and measured apart.", "path": "prompts/delivery.md", "stages": ["ship"], "tags": ["ai-assistant", "handoff"] },
+    { "id": "p-weekly-review", "type": "prompt", "title": "Prompt: weekly review", "description": "Copy-ready prompt for a weekly review from listed sources only.", "path": "prompts/weekly-review.md", "stages": ["sustain"], "tags": ["ai-assistant", "reporting"] },
+
+    { "id": "x-readme", "type": "example", "title": "Fictional example: how the records connect", "description": "Overview of the fictional request lookup project and the order its records link.", "path": "example/README.md", "stages": ["frame", "shape", "ship", "sustain"], "tags": ["writing"] },
+    { "id": "x-brief", "type": "example", "title": "Fictional example: brief", "description": "\"Build a request screen\" turned into a better question with a clear boundary.", "path": "example/brief.md", "stages": ["setup", "frame"], "tags": ["writing"] },
+    { "id": "x-research", "type": "example", "title": "Fictional example: research plan", "description": "A plan for the riskiest assumption. Clearly not a completed study.", "path": "example/research.md", "stages": ["frame"], "tags": ["research"] },
+    { "id": "x-options", "type": "example", "title": "Fictional example: options", "description": "Three hypothetical lookup approaches and a bounded next experiment.", "path": "example/options.md", "stages": ["shape"], "tags": ["decisions"] },
+    { "id": "x-decision", "type": "example", "title": "Fictional example: proposed decision", "description": "A decision record that stays proposed because confirmation is outstanding.", "path": "example/decision.md", "stages": ["shape"], "tags": ["decisions"] },
+    { "id": "x-meeting", "type": "example", "title": "Fictional example: meeting recap", "description": "A recap draft marked Not sent, with confirmed and proposed kept apart.", "path": "example/meeting.md", "stages": ["shape"], "tags": ["meetings"] },
+    { "id": "x-design-review", "type": "example", "title": "Fictional example: design review", "description": "Open states found in review and a loop back to research.", "path": "example/design-review.md", "stages": ["ship"], "tags": ["review", "accessibility"] },
+    { "id": "x-delivery", "type": "example", "title": "Fictional example: handover", "description": "A concept handover with built, released and measured marked not evidenced.", "path": "example/delivery.md", "stages": ["ship"], "tags": ["handoff"] },
+    { "id": "x-weekly-review", "type": "example", "title": "Fictional example: weekly review", "description": "\"No verified change\" as a valid weekly answer.", "path": "example/weekly-review.md", "stages": ["sustain"], "tags": ["reporting"] },
+
+    { "id": "ref-diataxis", "type": "reference", "title": "Diátaxis documentation framework", "description": "Why the kit separates tutorials, how-to guides, reference and explanation.", "url": "https://diataxis.fr/", "stages": ["sustain"], "tags": ["writing"] },
+    { "id": "ref-adr", "type": "reference", "title": "Nygard: Documenting Architecture Decisions", "description": "The original short decision record format the decision template adapts.", "url": "https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions", "stages": ["shape"], "tags": ["decisions"] },
+    { "id": "ref-wcag", "type": "reference", "title": "W3C WCAG 2.2", "description": "Accessibility success criteria to design and review against.", "url": "https://www.w3.org/TR/WCAG22/", "stages": ["shape", "ship"], "tags": ["accessibility"] },
+    { "id": "ref-wai-eval", "type": "reference", "title": "W3C WAI: Evaluating accessibility", "description": "What testing an accessibility conformance claim actually needs.", "url": "https://www.w3.org/WAI/test-evaluate/", "stages": ["ship"], "tags": ["accessibility"] },
+    { "id": "ref-apg", "type": "reference", "title": "W3C WAI: ARIA Authoring Practices", "description": "Keyboard and screen reader patterns for common components.", "url": "https://www.w3.org/WAI/ARIA/apg/", "stages": ["shape"], "tags": ["accessibility", "handoff"] },
+    { "id": "ref-nng", "type": "reference", "title": "NN/g: 10 usability heuristics", "description": "Shared vocabulary for experience reviews.", "url": "https://www.nngroup.com/articles/ten-usability-heuristics/", "stages": ["ship"], "tags": ["review"] },
+    { "id": "ref-critique", "type": "reference", "title": "NN/g: Design critiques", "description": "Running critique that separates feedback from decisions.", "url": "https://www.nngroup.com/articles/design-critiques/", "stages": ["ship"], "tags": ["review", "meetings"] },
+    { "id": "ref-govuk", "type": "reference", "title": "GOV.UK Service Manual", "description": "Plain language, proportionate research and working in phases.", "url": "https://www.gov.uk/service-manual", "stages": ["frame"], "tags": ["research", "writing"] },
+    { "id": "ref-govuk-contrib", "type": "reference", "title": "GOV.UK Design System: contribution criteria", "description": "When a repeated need deserves a new shared pattern.", "url": "https://design-system.service.gov.uk/community/contribution-criteria/", "stages": ["sustain"], "tags": ["review"] },
+    { "id": "ref-para", "type": "reference", "title": "Forte Labs: the PARA method", "description": "Organizing personal knowledge by project. Practitioner method, not research.", "url": "https://fortelabs.com/blog/para/", "stages": ["setup"], "tags": ["setup"] },
+    { "id": "ref-backstage", "type": "reference", "title": "Backstage TechDocs", "description": "Docs next to the work with one front door; the pattern this kit borrows.", "url": "https://backstage.io/docs/features/techdocs/", "stages": ["sustain"], "tags": ["writing"] },
+    { "id": "ref-skills", "type": "reference", "title": "Anthropic: Agent Skills overview", "description": "The SKILL.md format the skills folder uses. Other assistants may differ.", "url": "https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview", "stages": ["setup"], "tags": ["ai-assistant", "setup"] }
+  ]
+}

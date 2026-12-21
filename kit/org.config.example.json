@@ -1,0 +1,14 @@
+{
+  "_about": "Copy to org.config.json and fill in from your organization's own verified sources. Keep the filled copy private. Never commit it to a shared or public repository.",
+  "organization": "[organization name]",
+  "onboardingGuide": "[link to the organization's onboarding and access guide]",
+  "approvedTools": "[link to the approved tools list, including AI tools]",
+  "storageAndPrivacy": "[link to storage, privacy and AI use rules]",
+  "designSystem": "[link to the current design system]",
+  "researchProcedure": "[link to the research, consent and recruitment procedure]",
+  "accessibilityProcedure": "[link to the accessibility procedure]",
+  "projectHome": "[where project records live]",
+  "decisionAuthority": "[who confirms design decisions, or how to find out]",
+  "taskTracker": "[task tracker and its conventions]",
+  "supportContacts": "[who to ask for help]"
+}

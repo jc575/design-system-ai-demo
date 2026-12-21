@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Brain Kit for designers (v1)</title>
+<style>
+:root{--ink:#1b1b1f;--muted:#4a4a55;--line:#c9c9d1;--bg:#fff;--soft:#f4f4f7;--accent:#1d4ed8;--accent-ink:#fff;--focus:#b45309;--ok:#166534;--warn:#92400e}
+*{box-sizing:border-box}
+html{font-size:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:var(--accent);overflow-wrap:anywhere}
+code{overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:.5rem 1rem;z-index:10}
+.skip:focus{left:0}
+header.top{border-bottom:1px solid var(--line);background:var(--soft)}
+.bar{max-width:72rem;margin:0 auto;padding:.75rem 1rem;display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;align-items:center}
+.brand{font-weight:700;text-decoration:none;color:var(--ink);margin-right:auto}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem .75rem}
+nav a{display:inline-block;padding:.35rem .5rem;text-decoration:none;border-radius:.25rem}
+nav a[aria-current=page]{background:var(--ink);color:#fff}
+main{max-width:72rem;margin:0 auto;padding:1.5rem 1rem 4rem}
+h1{font-size:1.9rem;line-height:1.2;margin:.25rem 0 1rem}
+h2{font-size:1.25rem;margin:2rem 0 .5rem}
+h3{font-size:1.05rem;margin:1.25rem 0 .25rem}
+.lede{font-size:1.1rem;max-width:46rem}
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin:1.5rem 0;padding:0;list-style:none}
+.routes a{display:block;height:100%;border:2px solid var(--ink);border-radius:.5rem;padding:1rem;text-decoration:none;color:var(--ink)}
+.routes a:hover{background:var(--soft)}
+.routes strong{display:block;font-size:1.1rem;margin-bottom:.25rem;color:var(--accent);text-decoration:underline}
+.btn{font:inherit;display:inline-flex;align-items:center;gap:.35rem;border:2px solid var(--ink);background:#fff;color:var(--ink);padding:.4rem .8rem;border-radius:.35rem;cursor:pointer;text-decoration:none;min-height:2.5rem}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.small{padding:.2rem .55rem;min-height:2rem;font-size:.9rem}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.crumb{color:var(--muted);font-size:.95rem}
+.card{border:1px solid var(--line);border-radius:.5rem;padding:1rem;margin:.75rem 0}
+.check{border-left:4px solid var(--ok);background:#f0fdf4;padding:.75rem 1rem;margin:1rem 0}
+.check strong{color:var(--ok)}
+ol.actions>li{margin:.35rem 0}
+.res{list-style:none;padding:0;margin:0}
+.res li{border:1px solid var(--line);border-radius:.4rem;padding:.6rem .75rem;margin:.4rem 0;display:flex;flex-wrap:wrap;gap:.25rem .75rem;align-items:center}
+.res li .t{flex:1 1 16rem}
+.tag{display:inline-block;font-size:.8rem;border:1px solid var(--muted);border-radius:1rem;padding:0 .5rem;color:var(--muted);margin-right:.25rem}
+.ext{font-size:.85rem;color:var(--warn);font-weight:600}
+.pager{display:flex;justify-content:space-between;gap:1rem;margin-top:2rem;flex-wrap:wrap}
+.flowwrap{border:1px solid var(--line);border-radius:.5rem;overflow:auto;max-height:80vh;background:#fff}
+.flowwrap svg{display:block;height:auto}
+.lib{display:grid;grid-template-columns:16rem 1fr;gap:1.5rem}
+.filters fieldset{border:1px solid var(--line);border-radius:.4rem;margin:0 0 .75rem;padding:.5rem .75rem}
+.filters legend{font-weight:600;padding:0 .25rem}
+.filters label{display:flex;gap:.4rem;align-items:center;padding:.1rem 0}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0}
+.chip{font:inherit;font-size:.85rem;border:1px solid var(--ink);background:var(--soft);border-radius:1rem;padding:.15rem .6rem;cursor:pointer}
+input[type=search],select{font:inherit;padding:.45rem .6rem;border:2px solid var(--ink);border-radius:.35rem;width:100%;max-width:36rem;min-height:2.5rem}
+.star[aria-pressed=true]{background:#fef3c7}
+.doc{max-width:50rem}
+.doc table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}
+.doc th,.doc td{border:1px solid var(--line);padding:.35rem .5rem;text-align:left;vertical-align:top}
+.doc pre{background:var(--soft);padding:.75rem;overflow-x:auto;white-space:pre-wrap}
+.doc blockquote{border-left:4px solid var(--line);margin:0;padding:.25rem 1rem;background:var(--soft)}
+.alert{border:2px solid #b91c1c;background:#fef2f2;padding:.5rem .75rem;border-radius:.35rem}
+.note{color:var(--muted);font-size:.95rem}
+.sr:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.done-mark{font-weight:600;color:var(--ok)}
+@media (max-width:48rem){.lib{grid-template-columns:1fr}h1{font-size:1.55rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#/">Second Brain Kit <span class="note">v1</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#/" data-nav="home">Home</a></li>
+        <li><a href="#/step/choose-route" data-nav="step">Onboarding and steps</a></li>
+        <li><a href="#/journey" data-nav="journey">Whole journey</a></li>
+        <li><a href="#/library" data-nav="library">Library</a></li>
+      </ul>
+    </nav>
+    <button class="btn small" type="button" id="dl-kit">Download the whole kit (ZIP)</button>
+  </div>
+</header>
+<main id="main" tabindex="-1"></main>
+<div id="live" class="sr" aria-live="polite"></div>
+<script type="application/json" id="kit-data">__KIT_DATA__</script>
+<script>
+/*__ZIP_SRC__*/
+(function () {
+  var DATA = JSON.parse(document.getElementById('kit-data').textContent);
+  var K = DATA.manifest, FILES = DATA.files;
+  var STEP = {}, RES = {}, STAGE = {};
+  K.steps.forEach(function (s, i) { s.index = i; STEP[s.id] = s; });
+  K.resources.forEach(function (r) { RES[r.id] = r; });
+  K.stages.forEach(function (s, i) { s.index = i; STAGE[s.id] = s; });
+  // In-memory only. Nothing is written to the browser or sent anywhere.
+  var state = { stars: {}, done: {} };
+  var lib = { q: '', stages: {}, types: {}, tags: {}, starred: false, sort: 'journey' };
+  var main = document.getElementById('main'), live = document.getElementById('live');
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function base(p) { return p.split('/').pop(); }
+  function say(msg) { live.textContent = ''; setTimeout(function () { live.textContent = msg; }, 30); }
+  function placeholders(t) { return esc(t).replace(/\[([^\]]+)\]/g, '<span class="tag" title="Fill this in from your organization\'s own source">[$1]</span>'); }
+
+  function inline(s) {
+    s = esc(s);
+    s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1 <span class="ext">(external)</span></a>');
+    s = s.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener noreferrer">$2</a>');
+    return s;
+  }
+  function md(text) {
+    var lines = text.replace(/\r/g, '').split('\n'), out = [], i = 0;
+    while (i < lines.length) {
+      var l = lines[i];
+      if (/^```/.test(l)) { var buf = []; i++; while (i < lines.length && !/^```/.test(lines[i])) buf.push(lines[i++]); i++; out.push('<pre><code>' + esc(buf.join('\n')) + '</code></pre>'); continue; }
+      if (/^---\s*$/.test(l) && i === 0) { var fm = []; i++; while (i < lines.length && !/^---\s*$/.test(lines[i])) fm.push(lines[i++]); i++; out.push('<pre>' + esc(fm.join('\n')) + '</pre>'); continue; }
+      var h = /^(#{1,4})\s+(.*)$/.exec(l);
+      if (h) { var lv = Math.min(h[1].length + 1, 4); out.push('<h' + lv + '>' + inline(h[2]) + '</h' + lv + '>'); i++; continue; }
+      if (/^\|/.test(l)) {
+        var rows = []; while (i < lines.length && /^\|/.test(lines[i])) rows.push(lines[i++]);
+        var cells = function (r) { return r.replace(/^\||\|$/g, '').split('|').map(function (c) { return c.trim(); }); };
+        var html = '<table><thead><tr>' + cells(rows[0]).map(function (c) { return '<th scope="col">' + inline(c) + '</th>'; }).join('') + '</tr></thead><tbody>';
+        rows.slice(2).forEach(function (r) { html += '<tr>' + cells(r).map(function (c) { return '<td>' + inline(c) + '</td>'; }).join('') + '</tr>'; });
+        out.push(html + '</tbody></table>'); continue;
+      }
+      if (/^\s*[-*]\s+/.test(l)) { var it = []; while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) it.push(lines[i++].replace(/^\s*[-*]\s+/, '')); out.push('<ul>' + it.map(function (x) { return '<li>' + inline(x) + '</li>'; }).join('') + '</ul>'); continue; }
+      if (/^\s*\d+\.\s+/.test(l)) { var ol = []; while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) ol.push(lines[i++].replace(/^\s*\d+\.\s+/, '')); out.push('<ol>' + ol.map(function (x) { return '<li>' + inline(x) + '</li>'; }).join('') + '</ol>'); continue; }
+      if (/^>\s?/.test(l)) { var q = []; while (i < lines.length && /^>\s?/.test(lines[i])) q.push(lines[i++].replace(/^>\s?/, '')); out.push('<blockquote><p>' + inline(q.join(' ')) + '</p></blockquote>'); continue; }
+      if (!l.trim()) { i++; continue; }
+      var p = []; while (i < lines.length && lines[i].trim() && !/^(#|\||```|>|\s*[-*]\s|\s*\d+\.\s)/.test(lines[i])) p.push(lines[i++]);
+      if (!p.length) { p.push(lines[i++]); }
+      out.push('<p>' + inline(p.join(' ')) + '</p>');
+    }
+    return out.join('\n');
+  }
+
+  function download(name, data, type) {
+    var blob = new Blob([data], { type: type || 'text/plain;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  function kitEntries() {
+    var folder = K.kit.folder + '/';
+    var paths = Object.keys(FILES).sort();
+    var entries = paths.map(function (p) { return { path: folder + p, data: FILES[p] }; });
+    entries.push({ path: folder + 'second-brain-kit.html', data: window.__KIT_SOURCE || '' });
+    entries.sort(function (a, b) { return a.path < b.path ? -1 : a.path > b.path ? 1 : 0; });
+    return entries;
+  }
+  window.__kitZipBytes = function () { return makeZip(kitEntries()); };
+  function downloadKit() { download(K.kit.folder + '.zip', makeZip(kitEntries()), 'application/zip'); say('Kit ZIP downloaded: ' + K.kit.folder + '.zip'); }
+
+  function starBtn(id) {
+    var on = !!state.stars[id];
+    return '<button type="button" class="btn small star" data-star="' + esc(id) + '" aria-pressed="' + on + '" aria-label="Star ' + esc(RES[id].title) + '">' + (on ? '★ Starred' : '☆ Star') + '</button>';
+  }
+  function resLine(id) {
+    var r = RES[id]; if (!r) return '';
+    var link = r.url
+      ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.title) + '</a> <span class="ext">External link. Opens another site and may need access.</span>'
+      : '<a href="#/r/' + esc(r.id) + '">' + esc(r.title) + '</a> <span class="tag">' + esc(r.type) + '</span>';
+    var dl = r.path ? '<button type="button" class="btn small" data-dl="' + esc(r.path) + '">Download ' + esc(base(r.path)) + '</button>' : '';
+    return '<li><span class="t">' + link + '<br><span class="note">' + esc(r.description) + '</span></span>' + dl + starBtn(r.id) + '</li>';
+  }
+
+  function setNav(which) {
+    document.querySelectorAll('[data-nav]').forEach(function (a) { if (a.getAttribute('data-nav') === which) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  }
+  function focusTitle(title) {
+    document.title = title + ' | Second Brain Kit';
+    var h = main.querySelector('h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); }
+    window.scrollTo(0, 0);
+  }
+
+  function home() {
+    setNav('home');
+    var done = Object.keys(state.done).length;
+    main.innerHTML =
+      '<h1>Build a second brain for your design work</h1>' +
+      '<p class="lede">A second brain is a working folder of files that keeps your project context, evidence, decisions, methods and commitments findable, by you, a colleague or an approved AI assistant. It is not chat history, an AI memory guarantee, a new task tracker or permission to store restricted information.</p>' +
+      '<p class="lede"><strong>At the end you will have</strong> one real project record that someone else can find and explain, and a weekly habit that keeps it current. <strong>Start here:</strong> pick the way in that fits you.</p>' +
+      '<ul class="routes">' +
+      '<li><a href="#/step/choose-route"><strong>Onboard to your second brain</strong>New to the organization, or already working there. Both routes rejoin at the same setup.</a></li>' +
+      '<li><a href="#/step/intake"><strong>Work through a project</strong>Twelve steps from intake to maintenance, each with actions, templates and a "ready to move on" check.</a></li>' +
+      '<li><a href="#/library"><strong>Find a guide, template, example or prompt</strong>Search and filter everything in the kit, star what you use.</a></li>' +
+      '</ul>' +
+      '<div class="row"><button class="btn primary" type="button" data-kit>Download the whole kit (ZIP)</button><a class="btn" href="#/journey">See the whole journey</a></div>' +
+      '<h2>Your progress</h2>' +
+      '<p>' + done + ' of ' + K.steps.length + ' steps marked done in this tab. Stars and progress stay in this tab only and disappear when you close it, unless you save a progress file.</p>' +
+      '<div class="row"><button class="btn" type="button" id="save-progress">Save progress file</button>' +
+      '<input id="load-progress" type="file" accept="application/json,.json" class="sr"><label class="btn" for="load-progress">Load progress file</label></div>' +
+      '<div id="progress-msg" role="status"></div>' +
+      '<h2>How this kit is organized</h2>' +
+      '<ul><li><strong>Onboarding</strong> is the tutorial: do it once.</li><li><strong>Step pages</strong> are how-to guides: open the one for where you are.</li><li><strong>The library</strong> is reference: templates, skills, prompts, examples and sources.</li><li><a href="#/r/readme">README</a> and <a href="#/r/sources">Sources and boundaries</a> explain why it works this way and what it cannot know about your organization.</li></ul>';
+    document.getElementById('save-progress').onclick = function () {
+      var data = { kit: 'second-brain-kit', version: K.kit.version, stars: Object.keys(state.stars).sort(), done: Object.keys(state.done).sort() };
+      download('second-brain-kit-progress.json', JSON.stringify(data, null, 2) + '\n', 'application/json');
+      msg('Saved second-brain-kit-progress.json.', false);
+    };
+    document.getElementById('load-progress').onchange = function (e) {
+      var f = e.target.files[0]; if (!f) return;
+      var rd = new FileReader();
+      rd.onload = function () { var r = importProgress(String(rd.result)); msg(r.ok ? 'Progress loaded: ' + r.stars + ' stars, ' + r.done + ' steps done.' : 'Not loaded. ' + r.error + ' Your current progress has not changed.', !r.ok); if (r.ok) { var keep = document.getElementById('progress-msg').innerHTML; home(); document.getElementById('progress-msg').innerHTML = keep; } };
+      rd.readAsText(f); e.target.value = '';
+    };
+    function msg(t, bad) { var m = document.getElementById('progress-msg'); m.className = bad ? 'alert' : 'note'; m.setAttribute('role', bad ? 'alert' : 'status'); m.textContent = t; }
+    focusTitle('Home');
+  }
+  function importProgress(text) {
+    var d;
+    try { d = JSON.parse(text); } catch (e) { return { ok: false, error: 'The file is not valid JSON.' }; }
+    if (!d || d.kit !== 'second-brain-kit') return { ok: false, error: 'This is not a Second Brain Kit progress file.' };
+    if (!Array.isArray(d.stars) || !Array.isArray(d.done)) return { ok: false, error: 'The file is missing its stars or done lists.' };
+    var badS = d.stars.filter(function (x) { return typeof x !== 'string' || !RES[x]; });
+    var badD = d.done.filter(function (x) { return typeof x !== 'string' || !STEP[x]; });
+    if (badS.length || badD.length) return { ok: false, error: 'It names items this kit does not have: ' + badS.concat(badD).slice(0, 5).join(', ') + '.' };
+    var s = {}, dn = {}; d.stars.forEach(function (x) { s[x] = true; }); d.done.forEach(function (x) { dn[x] = true; });
+    state.stars = s; state.done = dn;
+    return { ok: true, stars: d.stars.length, done: d.done.length };
+  }
+  window.__kitImport = importProgress;
+  window.__kitState = function () { return JSON.parse(JSON.stringify(state)); };
+
+  function stepPage(id) {
+    var s = STEP[id]; if (!s) return notFound();
+    setNav('step');
+    var prev = K.steps[s.index - 1], next = K.steps[s.index + 1];
+    var stepLink = function (sid) { return '<a href="#/step/' + sid + '">' + esc(STEP[sid].title) + '</a>'; };
+    var isDone = !!state.done[id];
+    var html = '<p class="crumb">' + esc(STAGE[s.stage].title) + ' · step ' + (s.index + 1) + ' of ' + K.steps.length + (isDone ? ' · <span class="done-mark">Done</span>' : '') + '</p>' +
+      '<h1>' + esc(s.title) + '</h1>' +
+      '<h2>Why this matters now</h2><p>' + placeholders(s.why) + '</p>' +
+      '<h2>Bring or check first</h2><ul>' + s.bring.map(function (b) { return '<li>' + placeholders(b) + '</li>'; }).join('') + '</ul>' +
+      '<h2>Do this</h2><ol class="actions">' + s.actions.map(function (a) { return '<li>' + placeholders(a) + '</li>'; }).join('') + '</ol>' +
+      '<h2>Use these</h2><ul class="res">' + s.use.map(resLine).join('') + resLine('guide-' + s.id) + '</ul>' +
+      '<h2>Save or produce</h2><p>' + placeholders(s.save) + '</p>' +
+      '<div class="check"><strong>Ready to move on when:</strong> ' + placeholders(s.check) + '</div>' +
+      '<p><label><input type="checkbox" id="mark-done"' + (isDone ? ' checked' : '') + '> I have done this step (kept in this tab only)</label></p>' +
+      '<h2>Next</h2><ul>' + s.next.map(function (n) { return '<li>' + stepLink(n) + '</li>'; }).join('') + '</ul>' +
+      (s.loop && s.loop.length ? '<h2>Loop back if</h2><ul>' + s.loop.map(function (l) { return '<li>' + esc(l.when) + ': go back to ' + stepLink(l.to) + '</li>'; }).join('') + '</ul>' : '') +
+      '<nav class="pager" aria-label="Step by step">' + (prev ? '<a class="btn" href="#/step/' + prev.id + '">Previous: ' + esc(prev.title) + '</a>' : '<span></span>') + (next ? '<a class="btn" href="#/step/' + next.id + '">Next in order: ' + esc(next.title) + '</a>' : '') + '</nav>';
+    main.innerHTML = html;
+    document.getElementById('mark-done').onchange = function (e) { if (e.target.checked) state.done[id] = true; else delete state.done[id]; say(e.target.checked ? 'Marked done.' : 'Marked not done.'); };
+    focusTitle(s.title);
+  }
+
+  function journey() {
+    setNav('journey');
+    var text = '<ol>' + K.steps.map(function (s) {
+      var extra = [];
+      if (s.next.length > 1) extra.push('then ' + s.next.map(function (n) { return '<a href="#/step/' + n + '">' + esc(STEP[n].title) + '</a>'; }).join(' or '));
+      (s.loop || []).forEach(function (l) { extra.push('loop back to <a href="#/step/' + l.to + '">' + esc(STEP[l.to].title) + '</a> if ' + esc(l.when)); });
+      return '<li><a href="#/step/' + s.id + '">' + esc(s.title) + '</a> <span class="note">(' + esc(STAGE[s.stage].title) + ')</span>' + (extra.length ? '<br><span class="note">' + extra.join('; ') + '</span>' : '') + '</li>';
+    }).join('') + '</ol>';
+    main.innerHTML = '<h1>The whole designer journey</h1>' +
+      '<p class="lede">Onboarding branches into two routes that rejoin at setup, then one real project runs from intake to maintenance. Dashed arrows show where work loops back when evidence or review changes it. Select any step or artifact to open it.</p>' +
+      '<div class="row" role="group" aria-label="Diagram size"><button class="btn small" type="button" data-zoom="-1">Smaller</button><button class="btn small" type="button" data-zoom="1">Larger</button><button class="btn small" type="button" data-zoom="0">Fit width</button><button class="btn small" type="button" data-dl="journey.svg">Download diagram (SVG)</button></div>' +
+      '<div class="flowwrap" id="flow" tabindex="0" role="region" aria-label="Journey diagram, scrollable">' + DATA.svgInline + '</div>' +
+      '<p class="note">Meetings happen at any project stage; use the <a href="#/r/t-meeting">meeting template</a> wherever one occurs.</p>' +
+      '<h2 id="text-version">Text version of the diagram</h2>' + text;
+    var svg = main.querySelector('svg'), scale = 1;
+    function apply() { svg.style.width = scale === 0 ? '100%' : (scale * 900) + 'px'; }
+    scale = 0; apply();
+    main.querySelectorAll('[data-zoom]').forEach(function (b) { b.onclick = function () { var z = +b.getAttribute('data-zoom'); scale = z === 0 ? 0 : Math.min(2.5, Math.max(0.6, (scale || 1) + z * 0.25)); apply(); say(z === 0 ? 'Diagram fits the width.' : 'Diagram at ' + Math.round(scale * 100) + ' percent.'); }; });
+    focusTitle('Whole journey');
+  }
+
+  function resPage(id) {
+    var r = RES[id]; if (!r) return notFound();
+    setNav('library');
+    var body;
+    if (r.url) body = '<p><a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.url) + '</a> <span class="ext">External link. Opens another site and may need access.</span></p>';
+    else if (/\.svg$/.test(r.path)) body = '<div class="flowwrap">' + DATA.svgInline + '</div>';
+    else if (/\.md$/.test(r.path)) body = md(FILES[r.path]);
+    else body = '<pre>' + esc(FILES[r.path]) + '</pre>';
+    var used = K.steps.filter(function (s) { return s.use.indexOf(id) >= 0 || ('guide-' + s.id) === id; });
+    main.innerHTML = '<p class="crumb"><a href="#/library">Library</a> · ' + esc(r.type) + (r.path ? ' · ' + esc(r.path) : '') + '</p>' +
+      '<h1>' + esc(r.title) + '</h1><p>' + esc(r.description) + '</p>' +
+      '<div class="row">' + (r.path ? '<button type="button" class="btn primary" data-dl="' + esc(r.path) + '">Download ' + esc(base(r.path)) + '</button>' : '') + starBtn(id) + '</div>' +
+      (used.length ? '<p class="note">Used at: ' + used.map(function (s) { return '<a href="#/step/' + s.id + '">' + esc(s.title) + '</a>'; }).join(', ') + '</p>' : '') +
+      '<div class="doc card">' + body + '</div>';
+    focusTitle(r.title);
+  }
+
+  function library() {
+    setNav('library');
+    var cb = function (group, id, label) { var on = !!lib[group][id]; return '<label><input type="checkbox" data-f="' + group + '" value="' + esc(id) + '"' + (on ? ' checked' : '') + '> ' + esc(label) + '</label>'; };
+    var types = []; K.resources.forEach(function (r) { if (types.indexOf(r.type) < 0) types.push(r.type); });
+    main.innerHTML = '<h1>Library</h1>' +
+      '<p>Everything in the kit. Included files download straight from this page. External links open another site and may need access.</p>' +
+      '<p><label for="q"><strong>Search</strong> titles, descriptions and file contents</label><br><input type="search" id="q" value="' + esc(lib.q) + '"></p>' +
+      '<div class="lib"><div class="filters">' +
+      '<fieldset><legend>Journey stage</legend>' + K.stages.map(function (s) { return cb('stages', s.id, s.title); }).join('') + '</fieldset>' +
+      '<fieldset><legend>Type</legend>' + types.map(function (t) { return cb('types', t, t); }).join('') + '</fieldset>' +
+      '<fieldset><legend>Task</legend>' + K.tags.map(function (t) { return cb('tags', t, t); }).join('') + '</fieldset>' +
+      '</div><div>' +
+      '<div class="row"><label for="sort"><strong>Sort</strong></label><select id="sort" style="width:auto"><option value="journey">Journey order</option><option value="title">Title A to Z</option><option value="starred">Starred first</option></select>' +
+      '<label><input type="checkbox" id="starred"' + (lib.starred ? ' checked' : '') + '> Starred only</label></div>' +
+      '<div id="chips"></div><p id="count" role="status"></p><ul class="res" id="results"></ul></div></div>';
+    document.getElementById('sort').value = lib.sort;
+    document.getElementById('q').oninput = function (e) { lib.q = e.target.value; results(); };
+    document.getElementById('sort').onchange = function (e) { lib.sort = e.target.value; results(); };
+    document.getElementById('starred').onchange = function (e) { lib.starred = e.target.checked; results(); };
+    main.querySelectorAll('[data-f]').forEach(function (c) { c.onchange = function () { var g = c.getAttribute('data-f'); if (c.checked) lib[g][c.value] = true; else delete lib[g][c.value]; results(); }; });
+    results();
+    focusTitle('Library');
+  }
+  function filtered() {
+    var q = lib.q.trim().toLowerCase();
+    var any = function (o) { return Object.keys(o); };
+    var list = K.resources.filter(function (r) {
+      if (q) { var hay = (r.title + ' ' + r.description + ' ' + (r.path ? FILES[r.path] : '')).toLowerCase(); if (q.split(/\s+/).some(function (w) { return hay.indexOf(w) < 0; })) return false; }
+      var st = any(lib.stages), ty = any(lib.types), tg = any(lib.tags);
+      if (st.length && !r.stages.some(function (s) { return lib.stages[s]; })) return false;
+      if (ty.length && !lib.types[r.type]) return false;
+      if (tg.length && !r.tags.some(function (t) { return lib.tags[t]; })) return false;
+      if (lib.starred && !state.stars[r.id]) return false;
+      return true;
+    });
+    var byTitle = function (a, b) { return a.title.localeCompare(b.title); };
+    if (lib.sort === 'title') list.sort(byTitle);
+    else if (lib.sort === 'starred') list.sort(function (a, b) { return (state.stars[b.id] ? 1 : 0) - (state.stars[a.id] ? 1 : 0) || a.order - b.order || byTitle(a, b); });
+    else list.sort(function (a, b) { return a.order - b.order || byTitle(a, b); });
+    return list;
+  }
+  window.__kitFilter = function (opts) { Object.assign(lib, opts || {}); return filtered().map(function (r) { return r.id; }); };
+  function results() {
+    var list = filtered();
+    var chips = [];
+    if (lib.q.trim()) chips.push(['q', '', 'Search: ' + lib.q.trim()]);
+    ['stages', 'types', 'tags'].forEach(function (g) { Object.keys(lib[g]).forEach(function (v) { chips.push([g, v, (g === 'stages' ? STAGE[v].title : v)]); }); });
+    if (lib.starred) chips.push(['starred', '', 'Starred only']);
+    document.getElementById('chips').innerHTML = chips.length ? '<div class="chips" aria-label="Selected filters">' + chips.map(function (c) { return '<button type="button" class="chip" data-chip="' + c[0] + '" data-v="' + esc(c[1]) + '" aria-label="Remove filter ' + esc(c[2]) + '">' + esc(c[2]) + ' ✕</button>'; }).join('') + '<button type="button" class="btn small" id="reset">Reset all filters</button></div>' : '';
+    document.getElementById('count').textContent = list.length + ' of ' + K.resources.length + ' resources shown';
+    document.getElementById('results').innerHTML = list.length ? list.map(function (r) { return resLine(r.id).replace('</span></span>', '</span><br>' + r.stages.map(function (s) { return '<span class="tag">' + esc(STAGE[s].title) + '</span>'; }).join('') + '</span>'); }).join('') : '<li>No resources match. Try removing a filter.</li>';
+    var reset = document.getElementById('reset');
+    if (reset) reset.onclick = function () { lib.q = ''; lib.stages = {}; lib.types = {}; lib.tags = {}; lib.starred = false; library(); say('All filters cleared.'); };
+    main.querySelectorAll('[data-chip]').forEach(function (b) { b.onclick = function () {
+      var g = b.getAttribute('data-chip'), v = b.getAttribute('data-v');
+      if (g === 'q') lib.q = ''; else if (g === 'starred') lib.starred = false; else delete lib[g][v];
+      library(); say('Filter removed.');
+    }; });
+  }
+
+  function notFound() { setNav(''); main.innerHTML = '<h1>Page not found</h1><p><a href="#/">Go to the home page</a></p>'; focusTitle('Not found'); }
+
+  function route() {
+    var h = location.hash.replace(/^#\/?/, '');
+    if (h === 'main' || h === 'text-version') return;
+    var parts = h.split('/');
+    if (!h) home();
+    else if (parts[0] === 'step') stepPage(parts[1]);
+    else if (parts[0] === 'journey') journey();
+    else if (parts[0] === 'library') library();
+    else if (parts[0] === 'r') resPage(parts[1]);
+    else notFound();
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-dl],[data-star],[data-kit]'); if (!t) return;
+    if (t.hasAttribute('data-kit')) return downloadKit();
+    if (t.hasAttribute('data-dl')) { var p = t.getAttribute('data-dl'); download(base(p), FILES[p], /\.svg$/.test(p) ? 'image/svg+xml' : /\.json$/.test(p) ? 'application/json' : 'text/markdown;charset=utf-8'); say('Downloaded ' + base(p)); return; }
+    var id = t.getAttribute('data-star');
+    if (state.stars[id]) delete state.stars[id]; else state.stars[id] = true;
+    var on = !!state.stars[id];
+    document.querySelectorAll('[data-star="' + id + '"]').forEach(function (b) { b.setAttribute('aria-pressed', on); b.textContent = on ? '★ Starred' : '☆ Star'; });
+    say(on ? 'Starred.' : 'Star removed.');
+    if (document.getElementById('results') && (lib.starred || lib.sort === 'starred')) results();
+  });
+  document.getElementById('dl-kit').onclick = downloadKit;
+  window.addEventListener('hashchange', route);
+  document.addEventListener('DOMContentLoaded', route);
+})();
+</script>
+<script>window.__KIT_SOURCE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;</script>
+</body>
+</html>
