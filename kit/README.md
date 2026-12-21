@@ -6,15 +6,15 @@ It is not chat history, an AI memory guarantee, a new task tracker, or permissio
 
 ## What is in this folder
 
-- `second-brain-kit.html`: the browser hub. Open it in any browser. No internet or server needed.
+- `second-brain-kit.html`: the browser hub. Open it in any browser. No internet or server needed. It is also hosted at https://design-system-ai-demo.vercel.app/kit/.
 - `journey.svg`: the whole designer journey as one diagram.
 - `guides/`: one how-to per step, in journey order.
-- `templates/`: eight editable records: brief, meeting, research, options, decision, design review, delivery, weekly review.
-- `skills/`: twelve optional assistant skills, one folder each, in the SKILL.md format.
-- `prompts/`: eight copy-ready prompts that point at the templates.
-- `example/`: one fictional worked project that shows how the records connect.
-- `SOURCES.md`: what each public source supports, its limits, and the organization specific sources you must fill in.
-- `org.config.example.json`: the placeholders for your organization. Copy it, fill it in, keep it private.
+- [`templates/`](templates/): eight editable records: brief, meeting, research, options, decision, design review, delivery, weekly review.
+- [`skills/`](skills/): twelve optional assistant skills, one folder each, in the SKILL.md format.
+- [`prompts/`](prompts/): eight copy-ready prompts that point at the templates.
+- [`example/`](example/): one fictional worked project that shows how the records connect.
+- [`SOURCES.md`](SOURCES.md): what each public source supports, its limits, and the organization specific sources you must fill in.
+- [`org.config.example.json`](org.config.example.json): the placeholders for your organization. Copy it, fill it in, keep it private.
 
 ## How to start
 

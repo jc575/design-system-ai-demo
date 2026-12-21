@@ -546,7 +546,36 @@ export const DoDont = ({ ok, title, why, children }: { ok: boolean; title: strin
 );
 
 /* ---------- STEPS ---------- */
-export const Steps = ({ items }: { items: [string, string][] }) => (
+/* ---------- LINKS (every named page or repo file is clickable; npm run check:links enforces it) ---------- */
+export const REPO_URL = 'https://github.com/jc575/design-system-ai-demo';
+/** Link to another docs page by its full title, like "Method/Decision log". The words shown default to the page name. */
+export const Go = ({ to, children }: { to: string; children?: React.ReactNode }) => (
+  <DocsLink href={`?path=/docs/${docsId(to)}`} target="_self">{children ?? to.split('/').pop()}</DocsLink>
+);
+/** Every link in docs Markdown goes through this (set in .storybook/preview.tsx). Outside sites open in a new tab, because
+ *  docs render inside a frame and GitHub, Figma and most sites refuse to load in one. Page links stay in Storybook. */
+export const DocsAnchor = ({ href = '', children, ...rest }: { href?: string; children?: React.ReactNode; [k: string]: unknown }) =>
+  /^https?:\/\//.test(href) ? (
+    <a href={href} target="_blank" rel="noopener noreferrer" {...rest}>{children}<span className="dx-sr"> (opens in a new tab)</span></a>
+  ) : (
+    <DocsLink href={href} {...rest}>{children}</DocsLink>
+  );
+/** A link to an outside site inside JSX, where Markdown links do not work. */
+export const Ext = ({ href, children }: { href: string; children: React.ReactNode }) => <DocsAnchor href={href}>{children}</DocsAnchor>;
+/** Link to a file or folder in the GitHub repo. Placeholder paths like docs/products/<name>.md open the folder. */
+export const Repo = ({ path, children }: { path: string; children?: React.ReactNode }) => {
+  const real = path.includes('<') ? path.slice(0, path.indexOf('<')) : path;
+  const isDir = real.endsWith('/') || !/\.[a-z]+$/i.test(real.split('/').pop() ?? '');
+  const href = `${REPO_URL}/${isDir ? 'tree' : 'blob'}/main/${real.replace(/\/$/, '')}`;
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="dx-repo-link">
+      {children ?? <code>{path}</code>}
+      <span className="dx-sr"> (GitHub, opens in a new tab)</span>
+    </a>
+  );
+};
+
+export const Steps = ({ items }: { items: [string, React.ReactNode][] }) => (
   <div className="dx dx-flow" role="list">
     {items.map(([t, d], i) => (
       <div key={i} className="dx-step" role="listitem"><span className="dx-step-n" aria-hidden="true">{i + 1}</span><div><strong>{t}</strong><p>{d}</p></div></div>

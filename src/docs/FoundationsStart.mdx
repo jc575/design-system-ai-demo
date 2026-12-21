@@ -1,4 +1,5 @@
 import { Meta } from '@storybook/blocks';
+import { Go, Repo } from './blocks';
 import { Doc, Callout, PageNav } from './blocks';
 
 <Meta title="Foundations/Start here" />
@@ -73,14 +74,14 @@ Every semantic token starts with a family. The family tells you which CSS proper
 
 | I want to... | Go to |
 | --- | --- |
-| Choose a color for text, a background or a border | Semantic, then Text, Background or Border and focus |
-| Know what `--ref-blue-700` actually is | Primitives, Color |
-| Space things out | Semantic, Space |
-| Style a heading or a paragraph | Semantic, Typography |
-| Round a corner | Semantic, Radius and border width |
-| Add a shadow or layer something above something else | Semantic, Elevation |
-| See which tokens a button uses | Components, Button, Tokens used |
-| Add a new token or component | Method, Scaling and contribution |
+| Choose a color for text, a background or a border | <Go to="Foundations/Semantic/Text">Semantic, then Text</Go>, Background or <Go to="Foundations/Semantic/Border and focus">Border and focus</Go> |
+| Know what `--ref-blue-700` actually is | <Go to="Foundations/Primitives/Color">Primitives, Color</Go> |
+| Space things out | <Go to="Foundations/Semantic/Space">Semantic, Space</Go> |
+| Style a heading or a paragraph | <Go to="Foundations/Semantic/Typography">Semantic, Typography</Go> |
+| Round a corner | <Go to="Foundations/Semantic/Radius and border width">Semantic, Radius and border width</Go> |
+| Add a shadow or layer something above something else | <Go to="Foundations/Semantic/Elevation">Semantic, Elevation</Go> |
+| See which tokens a button uses | <Go to="Components/Button">Components, Button</Go>, Tokens used |
+| Add a new token or component | <Go to="Method/Scaling and contribution">Method, Scaling and contribution</Go> |
 
 </Doc>
 
@@ -101,7 +102,7 @@ In the dark theme, step 2 points somewhere else (`--ref-blue-300`). Step 1 and t
 - **Components stay honest.** A component cannot contain a hex code or a primitive, because the lint fails the build.
 - **Teams can customize safely.** A product team can override one component token (`--button-radius`) without touching the system.
 
-The full reasoning, including what we considered and rejected, is in **Method, Decision log**.
+The full reasoning, including what we considered and rejected, is in **<Go to="Method/Decision log">Method, Decision log</Go>**.
 
 ## The same ladder as atomic design, without the jargon
 
@@ -109,7 +110,7 @@ Small raw values build meaningful tokens. Meaningful tokens build components. Co
 
 <Callout title="A note on the word ref">
 
-"ref" is short for **reference**: the layer everything else refers back to. Material Design uses the same word. If it feels cryptic, you are not wrong. New people trip on it. We kept it on purpose and wrote down why, and what would make us change it, in the Decision log (ADR-003).
+"ref" is short for **reference**: the layer everything else refers back to. Material Design uses the same word. If it feels cryptic, you are not wrong. New people trip on it. We kept it on purpose and wrote down why, and what would make us change it, in the <Go to="Method/Decision log">Decision log</Go> (ADR-003).
 
 </Callout>
 

@@ -1,4 +1,5 @@
 import { Meta } from '@storybook/blocks';
+import { Go, Repo } from './blocks';
 import { Doc, Callout, Steps, PageNav } from './blocks';
 
 <Meta title="Method/Onboarding by role" />
@@ -7,14 +8,14 @@ import { Doc, Callout, Steps, PageNav } from './blocks';
 
 This page answers one question: **I am new. What do I do first?**
 
-Everyone starts in the same place and then splits by role. Each path is short on purpose. The full version lives in `docs/ai/onboarding.md`, so an AI tool can walk you through it.
+Everyone starts in the same place and then splits by role. Each path is short on purpose. The full version lives in <Repo path="docs/ai/onboarding.md" />, so an AI tool can walk you through it.
 
 ## First 15 minutes, everyone
 
 <Steps items={[
-  ['Read two pages', 'Introduction and Method / Start here. That is the whole idea in about five minutes.'],
-  ['Open the map of outside sources', 'docs/ai/external-sources.md says where requirements, research, Figma files and tickets live. The repo does not copy them.'],
-  ['Find your product', 'Look in docs/products/. If your product is missing, adding it is your first contribution.'],
+  ['Read two pages', <><Go to="Introduction">Introduction</Go> and <Go to="Method/Start here">Method / Start here</Go>. That is the whole idea in about five minutes.</>],
+  ['Open the map of outside sources', <><Repo path="docs/ai/external-sources.md" /> says where requirements, research, Figma files and tickets live. The repo does not copy them.</>],
+  ['Find your product', <>Look in <Repo path="docs/products/" />. If your product is missing, adding it is your first contribution.</>],
   ['Prove your tools work', 'Ask your AI tool which token to use for a danger button hover state. A real token with light and dark values means it works. A guess means it is not connected.']
 ]} />
 

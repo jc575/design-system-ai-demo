@@ -1,4 +1,5 @@
 import { Meta, Canvas, Controls, Stories } from '@storybook/blocks';
+import { Go, Repo } from '../../docs/blocks';
 import { Doc, Callout, DoDont, ButtonPickerUI, ComponentTokens, PageNav } from '../../docs/blocks';
 import { Button } from './Button';
 import { Icon } from '../Icon/Icon';
@@ -44,7 +45,7 @@ A button says **"do this."** The question is never "which button looks nice?" It
 <Button label="Save policy" emphasis="primary" />
 </div></div></div>
 
-Right aligned, and read left to right from least to most important: tertiary, secondary, then the primary at the far right. With only two actions, Cancel is the secondary and sits next to the primary. With three, Cancel drops to tertiary on the far left. On a phone the group stacks full width in the same order, so the primary is last and closest to the thumb. See the Patterns page, Form footer.
+Right aligned, and read left to right from least to most important: tertiary, secondary, then the primary at the far right. With only two actions, Cancel is the secondary and sits next to the primary. With three, Cancel drops to tertiary on the far left. On a phone the group stacks full width in the same order, so the primary is last and closest to the thumb. See the Patterns page, <Go to="Patterns/Form footer">Form footer</Go>.
 
 ### A destructive confirmation dialog
 
@@ -128,7 +129,7 @@ An empty page has one job. One big primary, one quiet helper.
 6. **Do not mix sizes in a group.** Use medium by default, small in dense tables, large for touch-first or empty-state moments.
 7. **Loading keeps the label and the width.** The button announces "Loading" to screen readers. Do not swap the label for a spinner alone.
 8. **Disabled is a last resort.** A disabled button cannot be focused and cannot explain itself. Prefer leaving it enabled and showing a clear error on click. (This is our rule, not a standard. It trades a click for clarity.)
-9. **Action groups are right aligned and read from least to most important, left to right: tertiary, secondary, primary.** The primary is always the rightmost button. The same order applies in form footers and dialogs. The one exception is centered content such as an empty state, where the invitation (the primary) comes first. This is our rule, chosen on purpose and written down in the Decision log (ADR-013).
+9. **Action groups are right aligned and read from least to most important, left to right: tertiary, secondary, primary.** The primary is always the rightmost button. The same order applies in form footers and dialogs. The one exception is centered content such as an empty state, where the invitation (the primary) comes first. This is our rule, chosen on purpose and written down in the <Go to="Method/Decision log">Decision log</Go> (ADR-013).
 
 ## Tokens used
 

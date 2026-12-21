@@ -1,4 +1,5 @@
 import { Meta } from '@storybook/blocks';
+import { Go, Repo } from './blocks';
 import { Doc, Callout, Steps, PageNav } from './blocks';
 
 <Meta title="Playbook/Skills library" />
@@ -31,7 +32,7 @@ This is a synthesis from vendor documentation and practitioner write ups, so tre
 
 ## The skills here
 
-The five skills in this repo, in the Catalog, are one per repeatable job: onboard, new component, audit tokens, write knowledge, ship design. Ask Claude to call `list_skills`, or read `docs/ai/catalog.md`.
+The five skills in this repo, in the Catalog, are one per repeatable job: onboard, new component, audit tokens, write knowledge, ship design. Ask Claude to call `list_skills`, or read <Repo path="docs/ai/catalog.md" />.
 
 ## Rules for the library
 
@@ -54,7 +55,7 @@ Promote a prompt to a skill when three different people have pasted it, or when 
 ## How to add a skill
 
 1. Open an issue with the job and who needs it.
-2. Write `.claude/skills/<name>/SKILL.md` with a name and a description that says when to use it.
+2. Write <Repo path=".claude/skills/<name>/SKILL.md" /> with a name and a description that says when to use it.
 3. Run `npm run catalog` so it appears in the catalog.
 4. Open a pull request. A code owner reviews.
 

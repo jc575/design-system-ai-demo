@@ -1,4 +1,5 @@
 import React from 'react';
+import { DocsAnchor } from '../src/docs/blocks';
 import type { Preview } from '@storybook/react';
 import '@fontsource-variable/inter';
 import '../src/tokens/primitives.css';
@@ -39,7 +40,7 @@ const preview: Preview = {
     controls: { expanded: true },
     backgrounds: { disable: true },
     a11y: { element: '#storybook-root' },
-    docs: { toc: { title: 'On this page', headingSelector: 'h2, h3' } },
+    docs: { toc: { title: 'On this page', headingSelector: 'h2, h3' }, components: { a: DocsAnchor } },
     options: {
       storySort: {
         order: [

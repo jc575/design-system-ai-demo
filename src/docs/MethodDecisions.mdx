@@ -1,4 +1,5 @@
 import { Meta } from '@storybook/blocks';
+import { Go, Repo } from './blocks';
 import { Doc, Callout, PageNav } from './blocks';
 
 <Meta title="Method/Decision log" />
@@ -123,7 +124,7 @@ To change a decision, add a new entry that supersedes the old one. Do not edit h
 
 **Decision:** Each interactive state moves one whole step along the same ramp: 700, 800 (hover), 900 (pressed) in light mode and 400, 300, 200 in dark.
 
-**Why:** Carbon's color guidance moves states in fractional steps (hover is half a step). Our ramp has eleven steps instead of ten and no half steps, so a whole step is the simplest rule that stays on the scale. (Source: Carbon color overview. See Research and sources.)
+**Why:** Carbon's color guidance moves states in fractional steps (hover is half a step). Our ramp has eleven steps instead of ten and no half steps, so a whole step is the simplest rule that stays on the scale. (Source: Carbon color overview. See <Go to="Method/Research and sources">Research and sources</Go>.)
 
 **Revisit when:** Hover and pressed feel too similar in user testing.
 
@@ -214,9 +215,9 @@ To change a decision, add a new entry that supersedes the old one. Do not edit h
 
 **Options considered:** One page per topic with both layers on it, one page per layer, or one folder per layer with a page per kind.
 
-**Decision:** Foundations has a Start here page that maps everything, a Primitives folder (Color, Typography, Space, Radius and stroke, Shadow) and a Semantic folder (How semantic tokens work, Background, Text, Border and focus, Icon, Typography, Space, Radius and border width, Elevation, Motion). Component tokens live on each component page. Every page says which layer it is and links to the other layer.
+**Decision:** Foundations has a <Go to="Foundations/Start here">Start here</Go> page that maps everything, a Primitives folder (<Go to="Foundations/Primitives/Color">Color</Go>, <Go to="Foundations/Primitives/Typography">Typography</Go>, <Go to="Foundations/Primitives/Space">Space</Go>, <Go to="Foundations/Primitives/Radius and stroke">Radius and stroke</Go>, <Go to="Foundations/Primitives/Shadow">Shadow</Go>) and a Semantic folder (<Go to="Foundations/Semantic/How semantic tokens work">How semantic tokens work</Go>, <Go to="Foundations/Semantic/Background">Background</Go>, <Go to="Foundations/Semantic/Text">Text</Go>, <Go to="Foundations/Semantic/Border and focus">Border and focus</Go>, <Go to="Foundations/Semantic/Icon">Icon</Go>, <Go to="Foundations/Semantic/Typography">Typography</Go>, <Go to="Foundations/Semantic/Space">Space</Go>, <Go to="Foundations/Semantic/Radius and border width">Radius and border width</Go>, <Go to="Foundations/Semantic/Elevation">Elevation</Go>, <Go to="Foundations/Semantic/Motion">Motion</Go>). Component tokens live on each component page. Every page says which layer it is and links to the other layer.
 
-**Trade-offs:** More, smaller pages. Someone who wants "everything about space" visits two pages. Cross links and the Find it fast table on Start here make up for it.
+**Trade-offs:** More, smaller pages. Someone who wants "everything about space" visits two pages. Cross links and the Find it fast table on <Go to="Foundations/Start here">Start here</Go> make up for it.
 
 **Revisit when:** Pages are too thin to justify their own entry, or people still cannot find things.
 
@@ -248,7 +249,7 @@ To change a decision, add a new entry that supersedes the old one. Do not edit h
 
 **Options considered:** Copy nothing. Copy the utility class model. Copy only the documentation habits that help people start, find things and trust the names.
 
-**Decision:** Copy the habits. Added: an "On this page" contents panel, Previous and Next links on every page, click to copy on token names and swatches, a Use it in code page, a table of token families and the CSS property each is for, and a lint rule that docs and stories may only use tokens that exist and must write token names out in full. Not copied: utility classes, one spacing multiplier, names that describe the look.
+**Decision:** Copy the habits. Added: an "On this page" contents panel, Previous and Next links on every page, click to copy on token names and swatches, a <Go to="Use it in code">Use it in code</Go> page, a table of token families and the CSS property each is for, and a lint rule that docs and stories may only use tokens that exist and must write token names out in full. Not copied: utility classes, one spacing multiplier, names that describe the look.
 
 **Why:** The first group is cheap, low risk and makes the existing content easier to use. The second group would break the match between code props and Figma properties, and would weaken names that say what a value is for.
 
@@ -262,7 +263,7 @@ To change a decision, add a new entry that supersedes the old one. Do not edit h
 
 **Status:** Accepted. Direction from Jeremy (modal first, add the scrim token).
 
-**Context:** The triage flow opens one finding beside the list. The Drawer is the first component built through the pilot (`docs/ai/pilot-plan.md`).
+**Context:** The triage flow opens one finding beside the list. The Drawer is the first component built through the pilot (<Repo path="docs/ai/pilot-plan.md" />).
 
 **Options considered:** A modal drawer on the native dialog element, like Dialog. A non-modal side panel that leaves the list usable. A full page.
 
@@ -290,7 +291,7 @@ To change a decision, add a new entry that supersedes the old one. Do not edit h
 
 **Why:** WCAG 1.4.6 (Contrast Enhanced, AAA) asks for 7:1 for text. GitHub's Primer ships light and dark high contrast themes as separate modes of the same tokens, which is the same pattern. A light base covers the common case first; the contrast check holds the promise (text 7:1, controls and icons 4.5:1) on every change.
 
-**Found while building:** In Figma, a new mode copies its values from the last mode (Dark), not the default one, so the shadows arrived dark. The plugin's Sync from code sets every value, so that copy never survives. The fix is written next to `addMode` in `figma-plugin/src/figma.js`.
+**Found while building:** In Figma, a new mode copies its values from the last mode (Dark), not the default one, so the shadows arrived dark. The plugin's Sync from code sets every value, so that copy never survives. The fix is written next to `addMode` in <Repo path="figma-plugin/src/figma.js" />.
 
 **Trade-offs:** No dark high contrast yet. The MCP contrast tool still reports light and dark only.
 

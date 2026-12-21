@@ -1,4 +1,5 @@
 import { Meta } from '@storybook/blocks';
+import { Go, Repo } from './blocks';
 import { Doc, Callout, Steps, PageNav } from './blocks';
 
 <Meta title="Playbook/Designer" />
@@ -11,7 +12,7 @@ A designer on this system turns a user need into a design that already uses the 
 
 - The design of your product: flows, screens, content.
 - The Figma file for your work, kept to the system's library.
-- The product file in `docs/products/` for the part about who it is for and what good looks like.
+- The product file in <Repo path="docs/products/" /> for the part about who it is for and what good looks like.
 - The request when the system lacks something you need.
 
 ## What you do not own
@@ -25,7 +26,7 @@ A designer on this system turns a user need into a design that already uses the 
 
 | Tool | You use it to |
 | --- | --- |
-| Figma library | Build screens from components and variables |
+| <Go to="Playbook/Figma library">Figma library</Go> | Build screens from components and variables |
 | Storybook | See how a component behaves, with keyboard and dark mode, and copy its guidance |
 | Claude with the plugin | Ask which token to use, check contrast, find a decision, start a request |
 | System request form | Ask for something new or different |
@@ -35,8 +36,8 @@ A designer on this system turns a user need into a design that already uses the 
 ## First week
 
 <Steps items={[
-  ['Day 1', 'Read Introduction and Use it in code. Install the Claude plugin if your company has it (the Onboarding by role page shows how).'],
-  ['Day 2', 'Open the Figma library. Find a Button and a TextField. Check that the property names match the Storybook controls.'],
+  ['Day 1', <>Read <Go to="Introduction">Introduction</Go> and <Go to="Use it in code">Use it in code</Go>. Install the Claude plugin if your company has it (the <Go to="Method/Onboarding by role">Onboarding by role</Go> page shows how).</>],
+  ['Day 2', <>Open the <Go to="Playbook/Figma library">Figma library</Go>. Find a <Go to="Components/Button">Button</Go> and a TextField. Check that the property names match the Storybook controls.</>],
   ['Day 3', 'Read the product file for your product. Fix one thing that is wrong. That is your first contribution.'],
   ['Day 4', 'Pick a small real screen. Build it only from library parts. Note every time you wanted something that was missing.'],
   ['Day 5', 'File one System request for the most important missing thing. Include the job it must do, not the look.']
@@ -60,9 +61,9 @@ A designer on this system turns a user need into a design that already uses the 
 
 ## Moving to another project
 
-- Carry over: your Figma library link, your habit of reading the product file first, and the checks.
+- Carry over: your <Go to="Playbook/Figma library">Figma library</Go> link, your habit of reading the product file first, and the checks.
 - Leave behind: copied styles. If you hand copied a color into your file, the next system will not know it.
-- On day one of the new project, read its `AGENTS.md`, its catalog and its product file. If they do not exist, that is the first thing to write.
+- On day one of the new project, read its <Repo path="AGENTS.md" />, its catalog and its product file. If they do not exist, that is the first thing to write.
 
 ## Best practices
 

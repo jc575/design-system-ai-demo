@@ -111,7 +111,16 @@ input[type=search],select{font:inherit;padding:.45rem .6rem;border:2px solid var
     s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1 <span class="ext">(external)</span></a>');
     s = s.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener noreferrer">$2</a>');
+    // Links between kit files ([brief](templates/brief.md)) open that file's page here, so they work offline and when hosted.
+    s = s.replace(/\[([^\]]+)\]\(([^)\s:]+)\)/g, function (m, label, to) { return '<a href="' + relHref(to) + '">' + label + '</a>'; });
     return s;
+  }
+  function relHref(to) {
+    var p = to.replace(/^\.\//, '').replace(/^(\.\.\/)+/, '').replace(/#.*$/, '');
+    if (p === 'second-brain-kit.html' || p === '') return '#/';
+    if (p === 'journey.svg') return '#/journey';
+    for (var id in RES) if (RES[id].path === p || RES[id].path === 'kit/' + p) return '#/r/' + id;
+    return '#/library';
   }
   function md(text) {
     var lines = text.replace(/\r/g, '').split('\n'), out = [], i = 0;

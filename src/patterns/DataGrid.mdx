@@ -1,4 +1,5 @@
 import { Meta, Canvas, Controls, Stories } from '@storybook/blocks';
+import { Go, Repo } from '../docs/blocks';
 import { Doc, Callout, PageNav } from '../docs/blocks';
 import * as S from './DataGrid.stories';
 
@@ -26,7 +27,7 @@ Default to the DataTable. Reach for a grid only when someone can name the featur
 
 ## How the grid gets its look from the system
 
-One file, `src/patterns/agGridTheme.ts`, maps each AG Grid theme parameter to a semantic token. Light mode, dark mode and every future token change flow through, and nobody styles the grid by hand.
+One file, <Repo path="src/patterns/agGridTheme.ts" />, maps each AG Grid theme parameter to a semantic token. Light mode, dark mode and every future token change flow through, and nobody styles the grid by hand.
 
 <Doc>
 
