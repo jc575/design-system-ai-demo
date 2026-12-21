@@ -1,4 +1,5 @@
 import { Meta } from '@storybook/blocks';
+import { Go, Repo } from './blocks';
 import { Doc, Callout, PageNav } from './blocks';
 
 <Meta title="Method/Research and sources" />
@@ -20,7 +21,7 @@ The pages for Nathan Curtis, Atlassian, Carbon (themes, color, button) and Mater
 | Source | What it says | What we did with it |
 | --- | --- | --- |
 | [Nathan Curtis, Naming Tokens in Design Systems](https://nathanacurtis.substack.com/p/naming-tokens-in-design-systems-9e86c7444676) | Names are built from levels: base (category, concept, property), modifier (variant, state, scale, mode), object (component, element) and namespace. Start tokens inside a component and promote them to global once about three components need them. Themes and modes are different ideas. | The slots in our naming grammar. ADR-007 (start local, promote at three). The theme versus mode split in the glossary |
-| [Atlassian, Design tokens explained](https://atlassian.design/foundations/tokens/design-tokens/) | A name has a foundation (color, space), a property (the UI element it applies to, like border or background) and an optional modifier (role, emphasis, state). Choose tokens by meaning, not by value. | Property before role (ADR-004). The advice in Which token do I use |
+| [Atlassian, Design tokens explained](https://atlassian.design/foundations/tokens/design-tokens/) | A name has a foundation (color, space), a property (the UI element it applies to, like border or background) and an optional modifier (role, emphasis, state). Choose tokens by meaning, not by value. | Property before role (ADR-004). The advice in <Go to="Method/Which token do I use">Which token do I use</Go> |
 | [Carbon, Themes](https://carbondesignsystem.com/elements/themes/overview/) | Tokens are role-based and the role never changes between themes. Only the value changes. Tokens can point at palette tokens. | The principle that only the semantic layer changes per theme, and that component code never changes |
 | [Carbon, Color](https://carbondesignsystem.com/elements/color/overview/) | Each hue has numbered grades from light to dark. Interaction states move along the grades. Small text needs 4.5:1, large text and graphics 3:1, and a table says how many grades apart two colors need to be. | The idea that step distance predicts contrast, which we made exact (ADR-005), and the state ladder (ADR-006) |
 | [Carbon, Button usage](https://carbondesignsystem.com/components/button/usage) | One primary button per page (modals and side panels are exceptions). Secondary pairs with a primary. Tertiary and ghost are for lower emphasis. Danger is for destructive actions. Labels are verb plus noun in sentence case. Navigation uses links, not buttons. | The Button usage guidance. Each rule we borrowed is marked as such |

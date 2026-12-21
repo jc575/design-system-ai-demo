@@ -1,32 +1,40 @@
 # Design system AI demo
 
-A small prototype that shows a method: **give the AI your system's rules, then review what it makes.**
+A working prototype that shows a method: **give the AI your system's rules, then review what it makes.** Design changes start in Figma or in code, machines check them, and they ship to a live Storybook and a second app. The people side (onboarding, decisions, a designer's working kit) sits on top, and every surface has one job.
 
-- `AGENTS.md` is the context layer (component rules, token rules, accessibility floor, review checklist). `CLAUDE.md` and `.github/copilot-instructions.md` point to it. `docs/ai/` is the second brain, starting at `docs/ai/source-map.md`.
-- Three token layers: primitive, semantic, component, with a written naming grammar and decision log (Method section in Storybook).
-- Foundations: a 12-hue color wheel generated from contrast targets, semantic color, typography, iconography, space and radius, elevation, borders and motion.
-- Components: Button, TextField, StatusBadge, Icon.
-- Usage guidance with a decision matrix and an interactive button picker.
-- Light and dark themes.
-- Scripts: `npm run generate:ramps`, `npm run lint:tokens`, `npm run contrast`, `npm run axe`, `npm run check:ai-docs`, `npm run export:figma`, `npm run check:figma-export`.
-- Process log inside Storybook (Process, Process log).
+## Start here
 
-## The ecosystem, in one list
+| If you want to... | Open |
+| --- | --- |
+| See it working in two minutes | The [live Storybook](https://design-system-ai-demo.vercel.app/) and the [consumer app](https://design-system-ai-demo.vercel.app/examples/consumer/) that uses the same tokens |
+| Follow a route made for you (recruiter, hiring manager, designer, engineer, AI tool) | [`docs/navigation.md`](docs/navigation.md): every step is a link, with what it proves |
+| See how the pieces connect | [`docs/ai/ecosystem-map.md`](docs/ai/ecosystem-map.md) |
+| Read why it is built this way | The decision records in [`docs/adr/`](docs/adr/) |
+| Use the designer's working kit | The [Second Brain Kit](https://design-system-ai-demo.vercel.app/kit/), built from [`kit/`](kit/README.md) |
+
+## What is in the repo
+
+- [`AGENTS.md`](AGENTS.md) is the context layer (component rules, token rules, accessibility floor, review checklist). [`CLAUDE.md`](CLAUDE.md) and [`.github/copilot-instructions.md`](.github/copilot-instructions.md) point to it. [`docs/ai/`](docs/ai/) is the team's second brain, starting at [`docs/ai/source-map.md`](docs/ai/source-map.md).
+- Three token layers, primitive, semantic and component, with a written naming grammar and a decision log (the Method section in Storybook).
+- Foundations: a 12 hue color wheel generated from contrast targets, semantic color, typography, iconography, space and radius, elevation, borders and motion.
+- 18 components and 6 patterns, in light, dark and high contrast.
+- A Figma library kept in step with the code, checked by `npm run parity` on every pull request.
 
 | Piece | Where | What it does |
 | --- | --- | --- |
-| Rules for agents | `AGENTS.md`, `CLAUDE.md`, `.github/` | Loaded by Claude Code and Copilot on their own |
-| Skills | `.claude/skills/` | Steps for building components, auditing tokens, writing knowledge |
-| Knowledge | `docs/ai/`, `docs/adr/` | Product, design and architecture files in one standard shape |
-| MCP server | `mcp/server.mjs`, started by `.mcp.json` | Answers from the live repo: tokens, contrast, decisions, checks |
-| Plugin | `.claude-plugin/` | Packages skills and the server for a team |
-| Checks | `npm run check` | Proves the rules, the server, the plugin bundle and the Figma contract |
-| Demo | `docs/demo/interview-demo.md` | A verified four minute walkthrough |
+| Rules for agents | [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md), [`.github/`](.github/) | Loaded by Claude Code and Copilot on their own |
+| Skills | [`.claude/skills/`](.claude/skills/) | Steps for building components, auditing tokens, writing knowledge, shipping a design |
+| Knowledge | [`docs/ai/`](docs/ai/), [`docs/adr/`](docs/adr/) | Product, design and architecture files in one standard shape |
+| MCP server | [`mcp/server.mjs`](mcp/server.mjs), started by [`.mcp.json`](.mcp.json) | Answers from the live repo: tokens, contrast, decisions, checks |
+| Plugin | [`.claude-plugin/`](.claude-plugin/) | Packages skills and the server for a team |
+| Figma plugin | [`figma-plugin/`](figma-plugin/) | Proposes token changes from Figma and syncs the library from code |
+| Second Brain Kit | [`kit/`](kit/README.md) | A designer's onboarding and project kit, generated from one manifest |
+| Checks | `npm run check`, run by [the checks workflow](.github/workflows/checks.yml) | Proves the rules, the links, the server, the plugin bundle and the Figma contract. A pull request cannot merge while it fails |
+| Demo | [`docs/demo/interview-demo.md`](docs/demo/interview-demo.md) | A verified four minute walkthrough |
 
 Install as a plugin: `/plugin marketplace add jc575/design-system-ai-demo`, then `/plugin install ds-ecosystem@ds-ecosystem-marketplace`.
 
-
-This is a prototype, not production work. Four components, one brand, no Figma file attached.
+This is a prototype built and checked by one person, not production work. One brand, one product example.
 
 ## Run it
 
@@ -38,11 +46,8 @@ npm run storybook
 ## Build and check
 
 ```
-npm run lint:tokens
-npm run contrast
-npm run build-storybook
-npm run axe
-# or all four: npm run check
+npm run check:fast   # tokens, pages, links, knowledge files, Figma export, contrast
+npm run check        # everything, including the Storybook build and axe
 ```
 
 ## Deploy (free)

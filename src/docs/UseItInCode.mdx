@@ -1,4 +1,5 @@
 import { Meta } from '@storybook/blocks';
+import { Go, Repo } from './blocks';
 import { Doc, Callout, DoDont, PageNav, CodeBlock } from './blocks';
 import { Button } from '../components/Button/Button';
 
@@ -10,7 +11,7 @@ Five minutes from an empty page to a themed, accessible button. If you only want
 
 <Callout title="Honest note">
 
-This is a prototype. It is not published as a package. To try it, work in this repo, or copy the `src/tokens` folder and the components you need into your own project.
+This is a prototype. It is not published as a package. To try it, work in this repo, or copy the <Repo path="src/tokens" /> folder and the components you need into your own project.
 
 </Callout>
 
@@ -56,7 +57,7 @@ Pick the token by what the thing is for, not by how it looks.
   font: var(--type-body-md);
 }`} />
 
-Never write `--ref-` tokens or a hex value in a component. Not sure which token to use? Read Which token do I use.
+Never write `--ref-` tokens or a hex value in a component. Not sure which token to use? Read <Go to="Method/Which token do I use">Which token do I use</Go>.
 
 ## Step 5: Change the system
 
@@ -67,9 +68,9 @@ There are four moves. They match what Tailwind's theme docs call [extend, overri
 | Move | Use it when | How | What protects you |
 | --- | --- | --- | --- |
 | **Override at a scope** | One area of a product needs a different brand color | Redefine a semantic token on a wrapper element | Stay on the same step number of another hue. Every hue's step has the same contrast, so the registered pairs still hold |
-| **Add a token** | No existing meaning fits | Follow Scaling and contribution. Start at the component, promote at about three components | `npm run lint:tokens` needs a name in the grammar, a dark value and a contrast pair |
-| **Replace the palette** | The brand changes everywhere | Edit the hues or step contrast in `scripts/generate-ramps.mjs`, then `npm run generate:ramps` | `npm run contrast` re-checks every pair in both themes |
-| **Retire a token** | A name is wrong or unused | Deprecate first, then remove. See Scaling and contribution | The lint fails if anything still points at it |
+| **Add a token** | No existing meaning fits | Follow <Go to="Method/Scaling and contribution">Scaling and contribution</Go>. Start at the component, promote at about three components | `npm run lint:tokens` needs a name in the grammar, a dark value and a contrast pair |
+| **Replace the palette** | The brand changes everywhere | Edit the hues or step contrast in <Repo path="scripts/generate-ramps.mjs" />, then `npm run generate:ramps` | `npm run contrast` re-checks every pair in both themes |
+| **Retire a token** | A name is wrong or unused | Deprecate first, then remove. See <Go to="Method/Scaling and contribution">Scaling and contribution</Go> | The lint fails if anything still points at it |
 
 </Doc>
 
@@ -94,7 +95,7 @@ Same Button, same code. The wrapper only redefines three action tokens, using in
 ## What is not here yet
 
 - **No package.** You copy files today.
-- **The system does not pick a theme for you.** A theme turns on only when `data-theme` is set. The consumer example (`examples/consumer/`) shows how an app follows the operating system: more contrast first, then dark or light.
+- **The system does not pick a theme for you.** A theme turns on only when `data-theme` is set. The consumer example (<Repo path="examples/consumer/" />) shows how an app follows the operating system: more contrast first, then dark or light.
 - **No dark high contrast yet.** High contrast is light based. A dark high contrast mode is the next mode if a pilot asks for it.
 - **Reduced motion lives in `base.css`.** An app that skips that file also skips the reduced motion rule. Import it, or copy the rule.
 - **No Tailwind adapter.** The tokens work in plain CSS. A mapping file for Tailwind is proposed, not built.

@@ -1,4 +1,5 @@
 import { Meta } from '@storybook/blocks';
+import { Go, Repo } from './blocks';
 import { Doc, Callout, Steps, PageNav } from './blocks';
 
 <Meta title="Playbook/Engineer" />
@@ -24,7 +25,7 @@ An engineer on this system builds the parts, keeps them safe to change, and make
 
 | Tool | You use it to |
 | --- | --- |
-| The repo and `AGENTS.md` | Learn the rules before you change anything |
+| The repo and <Repo path="AGENTS.md" /> | Learn the rules before you change anything |
 | `npm run check:fast` | Run the quick checks before you push |
 | `npm run check` | Run everything, including the Storybook build and the accessibility scan |
 | Storybook play functions | Test keyboard behavior as part of the story |
@@ -62,11 +63,11 @@ An engineer on this system builds the parts, keeps them safe to change, and make
 ## Moving to another project
 
 - Use the kit export to start a new system with the same server, checks and templates. See the Kits page.
-- Rewrite the rules in `AGENTS.md` for the new product. Do not carry over rules that no longer apply.
+- Rewrite the rules in <Repo path="AGENTS.md" /> for the new product. Do not carry over rules that no longer apply.
 
 ## Best practices
 
-- Keep `AGENTS.md` short. Put long explanations in docs and link to them.
+- Keep <Repo path="AGENTS.md" /> short. Put long explanations in docs and link to them.
 - Prefer deleting a rule to adding a rule nobody follows.
 - A grid library is a product inside your product. Use the plain table until someone names a feature it cannot do.
 - When a check fails, fix the cause. Do not add an exemption without a written reason.

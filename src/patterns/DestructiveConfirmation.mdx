@@ -1,4 +1,5 @@
 import { Meta } from '@storybook/blocks';
+import { Go, Repo } from '../docs/blocks';
 import { Doc, Callout, DoDont, PageNav } from '../docs/blocks';
 import { Button } from '../components/Button/Button';
 import { Icon } from '../components/Icon/Icon';
@@ -30,7 +31,7 @@ How to ask "are you sure?" without training people to click through it.
 4. **The confirm button repeats the action.** "Delete rule," not "OK" or "Yes." It is the one place a destructive primary belongs.
 5. **Cancel is secondary, and it is the default focus.** On open, focus lands on the safe choice, so pressing Enter by reflex does not delete anything. (Check this in your implementation. Our Button does not manage dialog focus.)
 6. **Escape closes the dialog and does nothing.**
-7. **The buttons are right aligned with the primary last**, same as every other action group. See Form footer.
+7. **The buttons are right aligned with the primary last**, same as every other action group. See <Go to="Patterns/Form footer">Form footer</Go>.
 
 ## Do and don't
 

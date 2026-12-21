@@ -1,4 +1,5 @@
 import { Meta } from '@storybook/blocks';
+import { Go, Repo } from './blocks';
 import { Doc, Callout, BothThemes, PageNav } from './blocks';
 
 <Meta title="Foundations/Semantic/How semantic tokens work" />
@@ -9,7 +10,7 @@ import { Doc, Callout, BothThemes, PageNav } from './blocks';
 
 <Callout title="Read the name like a sentence">
 
-`--color-bg-action-hover` reads: color, background, action, hover. A hover background for an action. If a name sounds odd when you say it out loud, it is probably wrong. Full grammar in Method, How naming works.
+`--color-bg-action-hover` reads: color, background, action, hover. A hover background for an action. If a name sounds odd when you say it out loud, it is probably wrong. Full grammar in <Go to="Method/How naming works">Method, How naming works</Go>.
 
 </Callout>
 
@@ -26,7 +27,7 @@ The rest are not color: [Typography](?path=/docs/foundations-semantic-typography
 
 ## Pairings are promises
 
-Every text, icon and border token has a registered pairing in `scripts/contrast-pairs.mjs`, for example "text-link on bg-action-subtle-hover must be 4.5:1". `npm run contrast` checks all of them in both themes.
+Every text, icon and border token has a registered pairing in <Repo path="scripts/contrast-pairs.mjs" />, for example "text-link on bg-action-subtle-hover must be 4.5:1". `npm run contrast` checks all of them in both themes.
 
 If you add a color token with no pairing and no written exemption, `npm run lint:tokens` fails. We call it **no token without evidence**.
 

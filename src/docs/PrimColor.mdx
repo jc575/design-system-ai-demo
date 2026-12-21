@@ -1,4 +1,5 @@
 import { Meta } from '@storybook/blocks';
+import { Go, Repo } from './blocks';
 import { Doc, Callout, ColorWheel, RampTable, ContrastExplorer, PageNav } from './blocks';
 
 <Meta title="Foundations/Primitives/Color" />
@@ -44,7 +45,7 @@ Equal brightness across hues means yellow and amber look darker and more olive i
 
 Nobody edits these hex codes by hand. The file is **generated**:
 
-1. `scripts/generate-ramps.mjs` holds two small tables: the contrast target for each step, and the hue angle for each family.
+1. <Repo path="scripts/generate-ramps.mjs" /> holds two small tables: the contrast target for each step, and the hue angle for each family.
 2. For each hue and step it finds the most colorful color that hits that exact brightness and still fits in the screen's color range (sRGB).
 3. It writes `primitives.color.css`, then checks the 500 and 400 rules for every pair.
 

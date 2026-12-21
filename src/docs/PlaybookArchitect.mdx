@@ -1,4 +1,5 @@
 import { Meta } from '@storybook/blocks';
+import { Go, Repo } from './blocks';
 import { Doc, Callout, Steps, PageNav } from './blocks';
 
 <Meta title="Playbook/Architect" />
@@ -25,10 +26,10 @@ An architect on this system decides the boundaries: what is shared across produc
 
 | Tool | You use it to |
 | --- | --- |
-| `docs/adr/` | Write down a decision, what was rejected, and when to revisit |
+| <Repo path="docs/adr/" /> | Write down a decision, what was rejected, and when to revisit |
 | `get_decision` (server) | Check whether a question was already decided |
-| `docs/ai/external-sources.md` | Decide where a kind of truth lives |
-| Release rules in `docs/ai/maintainers.md` | Decide what is a major, minor or patch change |
+| <Repo path="docs/ai/external-sources.md" /> | Decide where a kind of truth lives |
+| Release rules in <Repo path="docs/ai/maintainers.md" /> | Decide what is a major, minor or patch change |
 
 </Doc>
 
@@ -36,8 +37,8 @@ An architect on this system decides the boundaries: what is shared across produc
 
 <Steps items={[
   ['Day 1', 'Read every ADR. Note which ones have a revisit trigger that may have fired.'],
-  ['Day 2', 'Read the Scaling and Running it as a team pages. List which parts you doubt.'],
-  ['Day 3', 'Map the real consumers: which products and which frameworks use the system. Write what you find into `docs/products/`.'],
+  ['Day 2', <>Read the <Go to="Method/Scaling and contribution">Scaling and contribution</Go> and <Go to="Method/Running it as a team">Running it as a team</Go> pages. List which parts you doubt.</>],
+  ['Day 3', <>Map the real consumers: which products and which frameworks use the system. Write what you find into <Repo path="docs/products/" />.</>],
   ['Day 4', 'Review the token layers and the version rules with the core owner. Say what breaks if a token is renamed.'],
   ['Day 5', 'Write your first ADR, even a small one, so the team sees the format.']
 ]} />

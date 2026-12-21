@@ -1,4 +1,5 @@
 import { Meta } from '@storybook/blocks';
+import { Go, Repo } from './blocks';
 import { PageNav } from './blocks';
 
 <Meta title="Process/Process log" />
@@ -9,7 +10,7 @@ This page is about how the work was run, not just what came out. The short versi
 
 ## How the work is steered
 
-1. **Rules first.** `AGENTS.md` holds the decisions the assistant must follow: token layers, naming grammar, accessibility floor, review checklist. Rules live in a file, not in anyone's head.
+1. **Rules first.** <Repo path="AGENTS.md" /> holds the decisions the assistant must follow: token layers, naming grammar, accessibility floor, review checklist. Rules live in a file, not in anyone's head.
 2. **A person sets direction in plain language.** Each round started with Jeremy saying what was missing or confusing, not with a spec.
 3. **The assistant drafts.** Tokens, components, stories and docs, against the rules.
 4. **Scripts check what scripts can check.** Contrast, token lint, axe, build.
@@ -90,11 +91,11 @@ This page is about how the work was run, not just what came out. The short versi
 
 ## Hands-on decisions by Jeremy (Nov 14)
 
-Three changes came straight from Jeremy reading the Storybook as a newcomer would. They are design decisions and requirements he wrote. The assistant made the code changes, and the same checks (lint, contrast, build, axe) confirmed them. Each one is recorded as an ADR in the Decision log.
+Three changes came straight from Jeremy reading the Storybook as a newcomer would. They are design decisions and requirements he wrote. The assistant made the code changes, and the same checks (lint, contrast, build, axe) confirmed them. Each one is recorded as an ADR in the <Go to="Method/Decision log">Decision log</Go>.
 
 1. **Rename `sunken`.** He did not know what the word meant and asked for plain language that follows an industry standard. The assistant compared Atlassian (sunken) and Primer (muted, inset), and the token is now `--color-bg-inset` (ADR-011). Signal: a reviewer who does not know a term is a real user of the system.
-2. **Reorganize Foundations by layer.** One "Semantic color" page held background, text, border and icon, and other pages mixed raw scales with semantic words. He asked for Primitives and Semantic folders, one page per kind, and a storyline for how people read and find things. It is now a Start here page, five Primitives pages and ten Semantic pages (ADR-012). Signal: information architecture, applied to the system's own docs.
-3. **Set the action order.** He chose right aligned groups, tertiary then secondary then primary, with the primary at the far right. The assistant applied it to the Button page, Form footer and the dialog pattern, and wrote down the phone and focus order trade-off (ADR-013). Signal: an interaction rule decided by a person, then enforced everywhere it appears.
+2. **Reorganize Foundations by layer.** One "Semantic color" page held background, text, border and icon, and other pages mixed raw scales with semantic words. He asked for Primitives and Semantic folders, one page per kind, and a storyline for how people read and find things. It is now a <Go to="Foundations/Start here">Start here</Go> page, five Primitives pages and ten Semantic pages (ADR-012). Signal: information architecture, applied to the system's own docs.
+3. **Set the action order.** He chose right aligned groups, tertiary then secondary then primary, with the primary at the far right. The assistant applied it to the Button page, <Go to="Patterns/Form footer">Form footer</Go> and the dialog pattern, and wrote down the phone and focus order trade-off (ADR-013). Signal: an interaction rule decided by a person, then enforced everywhere it appears.
 
 An earlier draft of the Button rules said Carbon puts the primary on the left in full page forms. That was not verified, so the claim was removed and replaced with Jeremy's rule, stated as ours.
 
@@ -156,7 +157,7 @@ Built the same way as the Drawer, with a Figma page for each.
 ## Honest limits
 
 - Eleven components, not forty. No navigation component, tabs, toasts or data visualization.
-- The Figma file is built by hand from the export. Figma to code parity is a written contract, not an automated check.
+- The Figma file is built by hand from the export. <Go to="Foundations/Figma to code parity">Figma to code parity</Go> is a written contract, not an automated check.
 - Automated tools find roughly a third to half of accessibility problems. Zero violations is a floor, not a finish line.
 - The scripts prove the rules are followed. They cannot prove the rules are right. That is the human job.
 

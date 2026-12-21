@@ -1,4 +1,5 @@
 import { Meta } from '@storybook/blocks';
+import { Go, Repo } from './blocks';
 import { Doc, Callout, TokenAnatomy, PageNav } from './blocks';
 
 <Meta title="Method/How naming works" />
@@ -19,7 +20,7 @@ Other primitives follow the same shape: `--ref-space-4` (4 × 4px), `--ref-radiu
 
 It stands for **reference**. These are the tokens everything else *refers* to. Material Design uses the same word for the same layer. We kept it because it is short, it is a known convention, and it makes the layer instantly recognizable in code.
 
-We also know it is the least friendly word in the system. The Decision log (ADR-003) lists the alternatives, why we did not pick them, and the exact trigger that would make us rename it. Renaming is mechanical, so we can afford to be wrong.
+We also know it is the least friendly word in the system. The <Go to="Method/Decision log">Decision log</Go> (ADR-003) lists the alternatives, why we did not pick them, and the exact trigger that would make us rename it. Renaming is mechanical, so we can afford to be wrong.
 
 ## Layer 2: semantic tokens, named by job
 

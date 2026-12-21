@@ -1,4 +1,5 @@
 import { Meta } from '@storybook/blocks';
+import { Go, Repo } from './blocks';
 import { PageNav } from './blocks';
 
 <Meta title="Introduction" />
@@ -9,37 +10,53 @@ This is a small prototype. It exists to show a **method**, not to claim scale.
 
 **The idea:** a system scales when people can understand the reasoning, not just copy the output. So this one shows its thinking: why the tokens are named the way they are, what we considered and rejected, how to choose the right one, and how a new person adds to it without asking permission.
 
-It also shows a second idea: **AI writes better components when it reads your system's rules first.** The rules live in the repo, in a file called `AGENTS.md`. Every component was generated against it and then reviewed by a person. Scripts check the parts a person should not have to.
+It also shows a second idea: **AI writes better components when it reads your system's rules first.** The rules live in the repo, in a file called <Repo path="AGENTS.md" />. Every component was generated against it and then reviewed by a person. Scripts check the parts a person should not have to.
+
+## Pick your route
+
+Each route is a few clicks, and every step is a link. The same routes, with what each step proves, are in <Repo path="docs/navigation.md" />.
+
+| You are... | First stop | Then | You will know |
+| --- | --- | --- | --- |
+| **Looking for the short version** | This page, then the [live consumer app](https://design-system-ai-demo.vercel.app/examples/consumer/) | Any component, for example <Go to="Components/Button">Button</Go>, with the Theme control set to dark and high contrast | It is real, live code, and a second app uses the same tokens |
+| **Judging how it is run** | <Go to="Ecosystem/How it all connects">Ecosystem, How it all connects</Go> | <Go to="Method/Decision log">Method, Decision log</Go>, then <Go to="Foundations/Figma to code parity">Figma to code parity</Go> | Who decides what, how a change travels, and what checks it |
+| **A designer joining the team** | <Go to="Playbook/Where everything lives">Playbook, Where everything lives</Go> | <Go to="Playbook/Designer">Playbook, Designer</Go>, then the [Second Brain Kit](https://design-system-ai-demo.vercel.app/kit/) | Where things are, what to do in week one, and how to set up project notes |
+| **An engineer** | <Go to="Use it in code">Use it in code</Go> | <Go to="Playbook/Engineer">Playbook, Engineer</Go>, then <Repo path="AGENTS.md" /> | How to install the tokens and what the checks enforce |
 
 ## What is in here
 
-- **Method.** How naming works, how to choose a token, the decision log, how to contribute, and the sources behind it.
-- **Foundations.** Color (a full twelve-hue wheel with a contrast promise), semantic color, typography, iconography, space and radius, elevation, borders and motion.
-- **Components.** Button, TextField, StatusBadge, Icon. Prop names match Figma property names one to one.
-- **Guidance.** When to use which button, with a decision matrix and a "which button?" picker. Plus field and badge guidance.
-- **Process.** What the assistant produced, what the checks found, and what a human changed.
+- **<Go to="Ecosystem/How it all connects">Ecosystem</Go>.** How Figma, this repo, Storybook, the checks and Notion hand work to each other.
+- **<Go to="Method/Start here">Method</Go>.** <Go to="Method/How naming works">How naming works</Go>, <Go to="Method/Which token do I use">how to choose a token</Go>, the <Go to="Method/Decision log">decision log</Go>, <Go to="Method/Scaling and contribution">how to contribute</Go>, and <Go to="Method/Research and sources">the sources behind it</Go>.
+- **<Go to="Playbook/Where everything lives">Playbook</Go>.** Week one by role, working agreements, intake, skills and the <Go to="Playbook/Figma library">Figma library</Go>.
+- **<Go to="Foundations/Start here">Foundations</Go>.** A twelve hue color wheel with a contrast promise, then semantic tokens for background, text, borders, icons, type, space, radius, elevation and motion.
+- **<Go to="Components/Button">Components</Go>.** 18 components, from Button to DataTable. Prop names match Figma property names one to one.
+- **<Go to="Patterns/Form footer">Patterns</Go>.** Six patterns, such as <Go to="Patterns/Form footer">Form footer</Go> and <Go to="Patterns/Destructive confirmation">Destructive confirmation</Go>.
+- **<Go to="Process/Process log">Process</Go>.** What the assistant produced, what the checks found, and what a person changed.
 - **Light, dark and high contrast.** Use the Theme control in the toolbar on any component.
 
-## Four checks run on every change
+## The checks behind every change
+
+One command, `npm run check`, runs all of them, and [the checks workflow](https://github.com/jc575/design-system-ai-demo/blob/main/.github/workflows/checks.yml) runs it on every pull request. A pull request cannot merge while it fails. A few of them:
 
 | Command | What it protects |
 | --- | --- |
 | `npm run lint:tokens` | Names follow the grammar. Components never use primitives or raw colors. Dark values exist. Every color has evidence. |
 | `npm run contrast` | Every registered text, icon and border pairing meets WCAG in every theme, and high contrast meets 7:1 for text |
+| `npm run parity` | The <Go to="Playbook/Figma library">Figma library</Go> matches the code: names, values, modes and component properties |
+| `npm run check:links` | Every page or repo file named in these docs is a working link |
 | `npm run axe` | Every story passes axe-core in every theme |
-| `npm run generate:ramps` | The color palette is rebuilt from its contrast targets and re-verified |
 
 ## What this is not
 
-It is not a production system. It has four components, one brand and two modes. It does not cover data visualization, tables or navigation yet. Scale, adoption and governance across teams are shown in the case study, not here. The Decision log has a list of what is intentionally undecided.
+It is a prototype, built and checked by one person. It has one brand and one product example. Adoption and governance across real teams are shown in the case study, not here. The <Go to="Method/Decision log">Decision log</Go> lists what is intentionally undecided.
 
 ## How to read it
 
-1. **Method, Start here** for the map and the glossary.
-2. **Method, How naming works** for the part people usually find confusing.
-3. **Foundations, Color** for the wheel and the contrast promise.
+1. **<Go to="Method/Start here">Method, Start here</Go>** for the map and the glossary.
+2. **<Go to="Method/How naming works">Method, How naming works</Go>** for the part people usually find confusing.
+3. **<Go to="Foundations/Primitives/Color">Foundations, Color</Go>** for the wheel and the contrast promise.
 4. Open any component, try the controls, switch the theme.
-5. **Guidance, Button usage** for how decisions get made.
-6. **Process, Process log** for what went wrong along the way.
+5. **<Go to="Components/Button">Components, Button</Go>**, "When to use which", for how decisions get made.
+6. **<Go to="Process/Process log">Process, Process log</Go>** for what went wrong along the way.
 
 <PageNav title="Introduction" />
