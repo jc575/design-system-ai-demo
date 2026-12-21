@@ -123,3 +123,5 @@
 .dx-repo-link code { color: inherit; }
 /* Every link in the docs is underlined, so it is not told apart by color alone (WCAG 1.4.1). */
 #storybook-docs a[target="_blank"], .dx-repo-link { text-decoration: underline; text-underline-offset: 0.15em; }
+/* Outside and repo links use the system link token, like page links, so they meet WCAG 1.4.3 in every theme. */
+#storybook-docs a[target="_blank"], #storybook-docs a.dx-repo-link { color: var(--color-text-link); }
