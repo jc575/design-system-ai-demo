@@ -22,7 +22,7 @@ Evidence checked on Dec 21, 2026 (all from the vendors' own help pages unless ma
 - Leading developer portals (Backstage) keep Markdown docs next to the code, build them into one searchable front door, and pair them with a catalog and starter templates. Diátaxis, used by Canonical and others, separates tutorials, how-to guides, reference and explanation because mixing them serves none of the readers. GOV.UK and Atlassian publish contribution criteria and keep the public reference apart from the team playbook.
 
 ## Decision
-1. The repo holds the source. Guides are Markdown. The journey and step data live in one manifest, starting from `docs/journeys/journeys.json`.
+1. The repo holds the source. Guides are Markdown. The kit's journey, steps and resource list live in one manifest, `kit/kit.json`. It is separate from `docs/journeys/journeys.json`, which tests the MCP tools, because the two answer different questions.
 2. The kit (one HTML file and one ZIP) is generated from that source, versioned, and never edited by hand. It exists for people who are offline, outside the workspace, or in an organization that does not share tools.
 3. Notion stays the place people start (ADR 0006). It gets a Resources view with fixed properties: stage, type (tutorial, how-to, reference, explanation), task tag, evidence label, owner, last reviewed, and where the main copy lives. It links to the current kit release. It does not copy guide text.
 4. Skills are canonical in the repo as SKILL.md folders. Notion skill pages are a mirror for Notion Agent, uploaded from the repo and not edited in Notion.
@@ -33,7 +33,7 @@ Evidence checked on Dec 21, 2026 (all from the vendors' own help pages unless ma
 Each job needs something different. Learning needs a path and works offline. Live work needs relations, status and comments. Reference needs the real code. AI tools need files by location. One surface cannot do all four well, and the leading portals split them the same way and connect them with one front door and one rule: link, never copy.
 
 ## What it costs
-Two outputs to keep in step (the kit and Notion). Generated files need a build and a check that fails on drift, and that is not built yet. A person still has to publish the kit and the Notion views.
+Two outputs to keep in step (the kit and Notion). Generated files need a build and a check that fails on drift: `npm run build:kit` and `npm run check:kit` (in `check:fast` and CI), added Dec 21, 2026. A person still has to publish the kit and the Notion views.
 
 ## What we rejected
 - Notion only: search favors titles, database search skips page content, and there is no verified offline or single download. Nobody outside the workspace can use it.
