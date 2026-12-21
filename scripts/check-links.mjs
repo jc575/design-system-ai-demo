@@ -110,6 +110,10 @@ for (const f of files) {
   // stories file. DataGrids.mdx next to DataGrid.stories.tsx became --datagrids, and every link to it broke.
   const of = raw.match(/import \* as \w+ from '\.\/([\w.-]+)\.stories'/);
   if (/<Meta of=/.test(raw) && of && f.split('/').pop() !== `${of[1]}.mdx`) add(f, 1, `is attached to ${of[1]}.stories but named ${f.split('/').pop()}. Rename it ${of[1]}.mdx so its address ends in --docs`);
+  // A link component used without its import breaks the whole page at render time.
+  for (const c of ['Go', 'Repo', 'Ext']) {
+    if (new RegExp(`<${c}\\b`).test(p) && !new RegExp(`import \\{[^}]*\\b${c}\\b[^}]*\\} from '[^']*blocks'`).test(raw)) add(f, 1, `uses <${c}> but does not import it from blocks, so the page fails to render`);
+  }
   // 3. Every link must land somewhere real.
   for (const m of p.matchAll(/\]\((\?path=\/(?:docs|story)\/([^)#\s]+))[^)]*\)|href=["'{`]+\?path=\/(?:docs|story)\/([^"'`}\s]+)/g)) {
     const id = (m[2] ?? m[3]).replace(/--docs$/, '') ;
