@@ -39,6 +39,8 @@
   a { color: var(--color-text-link); }
   :focus-visible { outline: var(--border-width-emphasis) solid var(--color-border-focus); outline-offset: 2px; }
   code { font-size: 0.9em; }
+  footer { max-width: 40rem; margin: 0 auto; padding: var(--space-lg); border-top: var(--border-width-default) solid var(--color-border-subtle); }
+  footer ul { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-lg); list-style: none; margin: 0; padding: 0; }
 </style>
 </head>
 <body>
@@ -61,6 +63,7 @@
     <button class="button" type="button">Primary action</button>
   </section>
 </main>
+<!--ecosystem:strip--><footer class="eco"><nav aria-label="Elsewhere in this ecosystem"><p><strong>You are in: Example app.</strong> Proof. A plain page that uses the published tokens and switches themes.</p><ul><li><a href="https://design-system-ai-demo.vercel.app/map/">Map and search</a></li><li><a href="https://app.notion.com/p/436bf93f5d7181be9274ed11a08459a4">Start Here (Notion)</a> private</li><li><a href="https://www.jeremy-candelario.com/sandbox">Portfolio</a></li><li><a href="https://prompt-library-amber.vercel.app/">Prompt library</a></li><li><a href="https://prompt-library-amber.vercel.app/kit">Second Brain</a></li><li><a href="https://design-system-ai-demo.vercel.app/">Storybook</a></li><li><a href="https://www.figma.com/design/4UcgqVFRIiiG0IpUym8T8Y">Figma library</a> needs Figma access</li><li><a href="https://github.com/jc575/design-system-ai-demo">GitHub</a></li></ul></nav></footer><!--/ecosystem:strip-->
 <script>
   var choice = document.documentElement.dataset.themeChoice;
   var apply = function (value) { document.documentElement.dataset.theme = window.resolveTheme(value); };

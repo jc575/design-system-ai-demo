@@ -1,0 +1,50 @@
+import { Meta } from '@storybook/blocks';
+import { Go, Repo, Ext } from './blocks';
+import { Doc, Steps, PageNav } from './blocks';
+
+<Meta title="Playbook/Build your second brain" />
+
+# Build your second brain
+
+Storybook tells you how the system works. Your second brain holds what this page cannot: your project's context, the evidence you found, the decisions you made and what you promised. Set it up in week one, before you need it.
+
+You are done when someone else can find one real project record and explain it, and you have a weekly habit that keeps it current.
+
+## Set it up
+
+<Steps items={[
+  ['Open the kit', <>Go to the <Ext href="https://prompt-library-amber.vercel.app/kit">Second Brain Kit</Ext> and pick your route: new to the organization, or already working there.</>],
+  ['Create one folder', <>Follow <Ext href="https://prompt-library-amber.vercel.app/kit/step/setup-folder">Set up your second-brain folder</Ext>. Keep it in a place your company allows.</>],
+  ['Add one real project', <>Start at <Ext href="https://prompt-library-amber.vercel.app/kit/step/intake">intake</Ext> and use the templates as you go. A practice project does not teach the habit.</>],
+  ['Save the prompts you reach for', <>They sit in the <Ext href="https://prompt-library-amber.vercel.app/">prompt library</Ext> under Second Brain. Saved prompts stay in your browser.</>],
+  ['Come back here', <>Return to the page for your role: <Go to="Playbook/Designer">Designer</Go>, <Go to="Playbook/Engineer">Engineer</Go>, <Go to="Playbook/Architect">Architect</Go> or <Go to="Playbook/Product owner">Product owner</Go>.</>]
+]} />
+
+## Three ways to open the same kit
+
+<Doc>
+
+| Use this | When |
+| --- | --- |
+| [Online, in the prompt library](https://prompt-library-amber.vercel.app/kit) | Most of the time. It has search, saving and a page per step |
+| [The offline file](https://design-system-ai-demo.vercel.app/kit/) | You have no internet, or the prompt library is blocked at work |
+| [The ZIP](https://design-system-ai-demo.vercel.app/kit/second-brain-kit-v1.zip) | You want the templates as files to edit |
+
+</Doc>
+
+All three are built from <Repo path="kit/" />, so a fix there reaches each of them.
+
+## What goes where
+
+<Doc>
+
+| You have | Put it in |
+| --- | --- |
+| A note, a finding or a decision about your project | Your second brain |
+| A token, component or pattern question | This Storybook. Start at <Go to="Playbook/Where everything lives">Where everything lives</Go> |
+| Something the system lacks | A System request. See <Go to="Playbook/Intake and requests">Intake and requests</Go> |
+| A decision that changes the system for everyone | A decision record in <Repo path="docs/adr/" /> |
+
+</Doc>
+
+<PageNav title="Playbook/Build your second brain" />

@@ -13,7 +13,8 @@ Rule: one truth lives in one place. If it lives elsewhere, this table says where
 | Source | Truth for | How to reach it | Status |
 | --- | --- | --- | --- |
 | Confluence or Notion (company) | Product requirements, research notes, meeting notes | An organization connector in Claude (Atlassian or Notion). Read only unless told otherwise | Not used in this prototype |
-| Notion hub (demo) | Ecosystem hub page and the System requests database | Notion connector. Page: Design System Ecosystem Hub (demo) | Live, private draft |
+| Notion, Start Here (private) | The front door for people with access. Links out, never copies | Notion connector. https://app.notion.com/p/436bf93f5d7181be9274ed11a08459a4 | Live, private |
+| Northwind hub (demo version of the private Notion) | Ecosystem hub page and the System requests database | Notion connector. Page: Design System Ecosystem Hub (demo) | Live, private draft |
 | Google Sheet (demo intake) | A free version of the request list | https://docs.google.com/spreadsheets/d/1DU76zDEZkyj_CqVha8xpPhOQ0BQ01Z3errAYWkTtovM | Live, private |
 | Figma library | Variables, text and effect styles, 11 components, patterns, website kit. Asset Library and Project Template are separate files (see `docs/ai/figma-file-framework.md`) | https://www.figma.com/design/4UcgqVFRIiiG0IpUym8T8Y and the Figma MCP server | Three files built. Not yet published as team libraries. Code Connect not built |
 | Hosted MCP endpoint | The same knowledge and token tools as the local server, over HTTP | `/api/mcp` on the Vercel deployment, bearer token in `MCP_TOKEN` | Code written and tested locally. Needs MCP_TOKEN set in Vercel before it answers |

@@ -1,3 +1,6 @@
+import ecosystem from '../../../ecosystem/ecosystem.json';
+import mapSvg from '../../../ecosystem/dist/map.svg?raw';
+import { LABEL, loadIndex, rank, summary, wordsOf, type SearchIndex, type SearchItem } from '../../../ecosystem/search.mjs';
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import './docs.css';
 import ramps from '../../tokens/ramps.json';
@@ -690,6 +693,102 @@ export const ComponentTokens = ({ name }: { name: 'Button' | 'TextField' | 'Stat
 };
 
 
+/* ---------- ECOSYSTEM (every place and connection comes from ecosystem/ecosystem.json) ---------- */
+type Surface = { id: string; name: string; strip?: string; url: string; job: string; access: string };
+const SURFACES = ecosystem.surfaces as Surface[];
+/** The same links, in the same order, at the end of every docs page, the website kit, the example app, the offline kit and the prompt library. */
+export const EcosystemStrip = ({ current }: { current: string }) => {
+  const here = SURFACES.find((s) => s.id === current);
+  return (
+    <nav className="dx dx-eco" aria-label="Elsewhere in this ecosystem">
+      <p className="dx-eco__here"><strong>You are in: {here?.name}.</strong> {here?.job}</p>
+      <ul className="dx-eco__list">
+        <li><Ext href={ecosystem.mapUrl}>Map and search</Ext></li>
+        {SURFACES.filter((s) => s.strip).map((s) => (
+          <li key={s.id}>
+            {s.id === current ? <span aria-current="true">{s.strip}</span> : <Ext href={s.url}>{s.strip}</Ext>}
+            {s.access !== 'Public' && <span className="dx-eco__access"> {s.access[0].toLowerCase() + s.access.slice(1)}</span>}
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+};
+/** One search across every public place. The same search as the map page (ecosystem/search.mjs), with the index
+ *  that scripts/publish-static.mjs writes on deploy. In `npm run storybook` there is no index, and the box says so. */
+let searchIndex: Promise<SearchIndex> | null = null;
+const loadSearch = () => (searchIndex ??= loadIndex('map/search.json').then((r) => { if (!r.ok) searchIndex = null; return r; }));
+const STORYBOOK_PAGE = /^https:\/\/design-system-ai-demo\.vercel\.app\/(\?path=.+)$/;
+export const EcosystemSearch = () => {
+  const id = useId();
+  const [text, setText] = useState('');
+  const [all, setAll] = useState(false);
+  const [result, setResult] = useState<{ status: string; hits: SearchItem[] }>({ status: '', hits: [] });
+  const list = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    const term = text.trim();
+    if (!wordsOf(term).length) { setResult({ status: '', hits: [] }); return; }
+    let current = true;
+    const timer = setTimeout(() => {
+      loadSearch().then(({ items, note }) => {
+        if (!current) return;
+        const hits = rank(items, term);
+        setResult({ hits, status: summary(hits.length, term, note) });
+      });
+    }, 150);
+    return () => { current = false; clearTimeout(timer); };
+  }, [text]);
+  // The button goes away when it is used, so focus moves to the first new result.
+  useEffect(() => { if (all) list.current?.children[8]?.querySelector('a')?.focus(); }, [all]);
+  return (
+    <form className="dx dx-find" role="search" onSubmit={(e) => e.preventDefault()}>
+      <label htmlFor={id}>{LABEL}</label>
+      <input id={id} type="search" autoComplete="off" value={text} aria-describedby={`${id}-status`} onFocus={loadSearch} onChange={(e) => { setText(e.target.value); setAll(false); }} />
+      <p id={`${id}-status`} role="status">{result.status}</p>
+      {result.hits.length > 0 && (
+        <ol ref={list}>
+          {result.hits.slice(0, all ? undefined : 8).map((h) => {
+            const page = h.u.match(STORYBOOK_PAGE)?.[1];
+            return (
+              <li key={h.u + h.t}>
+                {page ? <DocsLink href={page} target="_self">{h.t}</DocsLink> : <Ext href={h.u}>{h.t}</Ext>}
+                <span className="dx-find__place">{h.p}</span>
+                <p>{h.d}</p>
+              </li>
+            );
+          })}
+        </ol>
+      )}
+      {!all && result.hits.length > 8 && <Button label="Show all results" emphasis="secondary" type="button" onClick={() => setAll(true)} />}
+    </form>
+  );
+};
+/** The map drawing. The numbers match the list on the map page. */
+export const EcosystemMap = () => (
+  <div className="dx-ecomap" tabIndex={0} role="region" aria-label="Ecosystem map, scrolls sideways" dangerouslySetInnerHTML={{ __html: mapSvg.replace(/href="#connection-/g, `target="_blank" rel="noopener" href="${ecosystem.mapUrl}#connection-`) }} />
+);
+/** The connections as a table, both directions. */
+export const EcosystemConnections = () => {
+  const name = (id: string) => SURFACES.find((s) => s.id === id);
+  return (
+    <Doc>
+      <table>
+        <thead><tr><th>No.</th><th>Between</th><th>Going there</th><th>Coming back</th></tr></thead>
+        <tbody>
+          {ecosystem.connections.map((c, i) => (
+            <tr key={i}>
+              <td>{i + 1}</td>
+              <td><Ext href={name(c.a)!.url}>{name(c.a)!.name}</Ext> and <Ext href={name(c.b)!.url}>{name(c.b)!.name}</Ext></td>
+              <td>{c.there} {c.thereAt}.</td>
+              <td>{c.back} {c.backAt}.</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Doc>
+  );
+};
+
 /* ---------- PREVIOUS / NEXT (reading order comes from pageOrder.ts) ---------- */
 const pageName = (t: string) => t.split('/').slice(-1)[0];
 const pageWhere = (t: string) => t.split('/').slice(0, -1).join(', ');
@@ -709,10 +808,13 @@ export const PageNav = ({ title }: { title: string }) => {
       <span />
     );
   return (
-    <nav className="dx dx-pagenav" aria-label="Previous and next page">
-      {cell(prev, 'prev')}
-      {cell(next, 'next')}
-    </nav>
+    <>
+      <nav className="dx dx-pagenav" aria-label="Previous and next page">
+        {cell(prev, 'prev')}
+        {cell(next, 'next')}
+      </nav>
+      <EcosystemStrip current="storybook" />
+    </>
   );
 };
 

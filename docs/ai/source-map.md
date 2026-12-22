@@ -37,6 +37,7 @@ Open this only when a question spans more than one area, or you need to find whe
 | `.github/workflows/` | The checks that run on every pull request and the monthly knowledge review | Why a pull request is red, or how staleness is found |
 | `CHANGELOG.md` | What changed in each version | Releasing, or asking what changed |
 | `docs/demo/interview-demo.md` | The verified step by step demo | Presenting the ecosystem |
+| `ecosystem/ecosystem.json` | Every place in the ecosystem, its job, and the links both ways. Builds the map, the strips and the table in `docs/navigation.md` | Adding or moving a place, or answering "how do I get back" |
 | `docs/ai/ecosystem-map.md` | How every resource connects, the dependency direction, and the publish flow | Before building or changing anything |
 | `docs/ai/brief-and-qc-gate.md` and `docs/ai/diverge-converge.md` | The file brief, the pressure test and the diverge then converge loop | Before building, and before saying done |
 | `docs/ai/figma-file-framework.md` | The three Figma files, their page rules and the designer journey | Touching any Figma file |

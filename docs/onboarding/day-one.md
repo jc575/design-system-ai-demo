@@ -16,10 +16,12 @@ Everyone starts here, whatever your job. It takes about 30 minutes. Each step sa
 ## Your links
 | What | Link |
 | --- | --- |
-| The hub (home page in Notion) | https://app.notion.com/p/430bf93f5d7181cc981ac0d9284ef10d |
+| The Northwind hub (demo version of the team's Notion, by invite) | https://app.notion.com/p/430bf93f5d7181cc981ac0d9284ef10d |
 | Storybook (the real components) | https://design-system-ai-demo.vercel.app |
 | Figma library | https://www.figma.com/design/4UcgqVFRIiiG0IpUym8T8Y |
 | The project (repo) | https://github.com/jc575/design-system-ai-demo |
+| Second Brain Kit (your own project notes) | https://prompt-library-amber.vercel.app/kit |
+| Map of every place, and how to get back | https://design-system-ai-demo.vercel.app/map/ |
 | Ask the system for something | System requests, a list on the hub page |
 
 If a link says you do not have access, click "Request access" and message the owner, Jeremy. Nobody can open a private page without being invited.
@@ -63,6 +65,11 @@ If a link says you do not have access, click "Request access" and message the ow
 **Do this:** If your job means changing files (product owner, engineer, researcher, architect), type: `Help me sign in to GitHub so you can open pull requests for me.` Designers and business analysts can skip this.
 **You will know it worked when:** Claude says it is signed in as your GitHub username.
 **If not:** ask the owner to give your GitHub account write access to the project.
+
+## Step 9: Give your notes a home
+**Do this:** Open https://prompt-library-amber.vercel.app/kit and click "Onboard to your second brain". Follow it until you have one folder with one real project in it.
+**You will know it worked when:** you can open that folder and point to the project's goal, its owner and its next step.
+**If not:** use the step called "Set up your second-brain folder" on its own, and leave the project for tomorrow.
 
 ## You are done when
 You did the steps that apply, and step 7's answer named a real token. Now open the guide for your job: designer, product owner, engineer, architect, business analyst or researcher. If you were just moved to a new product, open "moved to a new product" instead.

@@ -16,13 +16,15 @@ The **repo is the source of truth.** Everything else is a view of it, or a check
 
 | Piece | What it is | Where it lives |
 | --- | --- | --- |
-| **The repo** | The code, the tokens, the rules and the second brain. Change something here and the rest follows. | github.com/jc575/design-system-ai-demo |
-| **This Storybook** | The published, readable version of the repo. It is built from the repo and shows the components and the thinking. | design-system-ai-demo.vercel.app |
+| **The repo** | The code, the tokens, the rules and the second brain. Change something here and the rest follows. | [github.com/jc575/design-system-ai-demo](https://github.com/jc575/design-system-ai-demo) |
+| **This Storybook** | The published, readable version of the repo. It is built from the repo and shows the components and the thinking. | [design-system-ai-demo.vercel.app](https://design-system-ai-demo.vercel.app/) |
 | **The agent layer** | Plain markdown files in the repo that AI tools read before they write anything. It is not a feature of Storybook. | <Repo path="AGENTS.md" />, <Repo path="docs/ai/" />, <Repo path=".github/" />, <Repo path=".claude/skills/" /> |
 | **The checks** | Scripts that prove the rules were followed, because a markdown file can ask but cannot enforce. | <Repo path="scripts/" />, run by `npm run check` |
 | **The Figma side** | A variables file generated from the same tokens, so design and code share names. | <Repo path="figma/variables.json" />, and the <Go to="Playbook/Figma library">Figma library</Go> file built from it |
 
 </Doc>
+
+The people side sits around it: <Go to="Playbook/Build your second brain">your second brain</Go>, the [prompt library](https://prompt-library-amber.vercel.app/), and [Notion, Start Here](https://app.notion.com/p/436bf93f5d7181be9274ed11a08459a4) (private). The <Go to="Ecosystem/Map">Map</Go> shows how to move between all of them and back.
 
 ## How a change flows
 
@@ -49,9 +51,9 @@ The files are written as a **second brain, not a summary.** Each one holds the d
 | Second brain docs (<Repo path="docs/ai/" />) | Done |
 | Checks: tokens, contrast, accessibility, page order, context files, Figma variables export | Done, and each has been tested by breaking it on purpose |
 | Figma variables contract (<Repo path="figma/variables.json" />) | Done. Generated from the tokens |
-| <Go to="Playbook/Figma library">Figma library</Go> in Figma itself | Built as one file: variables, styles, 18 components (with text and slot properties), patterns, kit and asset library. Not yet published to a team library |
-| Check that component props match Figma properties | Not built yet. The contract is written, nothing enforces it |
-| Components for the Triage security findings workflow | Not built yet |
+| <Go to="Playbook/Figma library">Figma library</Go> in Figma itself | Built as one file: variables, styles, 18 components (with text and slot properties), patterns, kit and asset library. Published |
+| Check that Figma matches the code | Done. `npm run parity` compares a snapshot exported from Figma with the spec generated from the code, and fails a pull request on any error |
+| Triage security findings workflow | Built as the <Go to="Patterns/Review findings workflow">Review findings workflow</Go> pattern. Not yet tested with users |
 
 </Doc>
 

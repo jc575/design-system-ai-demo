@@ -79,6 +79,10 @@ input[type=search]:focus,select:focus{outline:none;border-color:var(--focus);box
 .note{color:var(--faint);font-size:.85rem}
 .sr:focus-visible+label{outline:2px solid var(--focus);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+footer.eco{max-width:64rem;margin:0 auto;padding:1.25rem 1rem 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+footer.eco p{margin:0 0 .5rem;font-size:.85rem}
+footer.eco ul{list-style:none;display:flex;flex-wrap:wrap;gap:.35rem 1.25rem;margin:0;padding:0}
+footer.eco li{font-size:.85rem}
 .done-mark{font-weight:600;color:var(--ok);font-size:.85rem}
 @media (max-width:48rem){.lib{grid-template-columns:1fr}h1{font-size:1.5rem}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -101,6 +105,7 @@ input[type=search]:focus,select:focus{outline:none;border-color:var(--focus);box
   </div>
 </header>
 <main id="main" tabindex="-1"></main>
+<!--ecosystem:strip--><footer class="eco"><nav aria-label="Elsewhere in this ecosystem"><p><strong>You are in: Offline kit and ZIP.</strong> The same kit as one file you can open without internet, plus editable files in a ZIP.</p><ul><li><a href="https://design-system-ai-demo.vercel.app/map/">Map and search</a></li><li><a href="https://app.notion.com/p/436bf93f5d7181be9274ed11a08459a4">Start Here (Notion)</a> private</li><li><a href="https://www.jeremy-candelario.com/sandbox">Portfolio</a></li><li><a href="https://prompt-library-amber.vercel.app/">Prompt library</a></li><li><a href="https://prompt-library-amber.vercel.app/kit">Second Brain</a></li><li><a href="https://design-system-ai-demo.vercel.app/">Storybook</a></li><li><a href="https://www.figma.com/design/4UcgqVFRIiiG0IpUym8T8Y">Figma library</a> needs Figma access</li><li><a href="https://github.com/jc575/design-system-ai-demo">GitHub</a></li></ul></nav></footer><!--/ecosystem:strip-->
 <div id="live" class="sr" aria-live="polite"></div>
 <script type="application/json" id="kit-data">__KIT_DATA__</script>
 <script>

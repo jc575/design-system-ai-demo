@@ -11,11 +11,11 @@ export const STORY_ORDER: Order = [
   'Introduction',
   'Use it in code',
   'Ecosystem',
-  ['How it all connects'],
+  ['How it all connects', 'Map'],
   'Method',
   ['Start here', 'How naming works', 'Which token do I use', 'Decision log', 'Scaling and contribution', 'Where documentation lives', 'Running it as a team', 'Onboarding by role', 'Operating the ecosystem', 'From design to production', 'How knowledge is written for agents', 'Research and sources'],
   'Playbook',
-  ['Where everything lives', 'Designer', 'Engineer', 'Architect', 'Product owner', 'Working agreements', 'Intake and requests', 'Skills library', 'Kits', 'Figma library'],
+  ['Where everything lives', 'Build your second brain', 'Designer', 'Engineer', 'Architect', 'Product owner', 'Working agreements', 'Intake and requests', 'Skills library', 'Kits', 'Figma library'],
   'Foundations',
   [
     'Start here',
