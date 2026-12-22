@@ -3,6 +3,8 @@
 //   npm run check:ecosystem   fails if outputs drifted, a place has no way back, or a link's proof is missing in the repo
 //   npm run check:ecosystem -- --live   also opens the live pages and looks for each promised link
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { LABEL } from '../ecosystem/search.mjs';
+const SEARCH = readFileSync('ecosystem/search.mjs', 'utf8').replace(/^\/\/.*\n/gm, '').replace(/^export /gm, '');
 const E = JSON.parse(readFileSync('ecosystem/ecosystem.json', 'utf8'));
 const S = Object.fromEntries(E.surfaces.map((s) => [s.id, s]));
 const L = Object.fromEntries(E.layers.map((l) => [l.id, l]));
@@ -89,7 +91,7 @@ a{color:#1d4ed8;text-underline-offset:.15em}:focus-visible{outline:2px solid #25
 </style></head><body><main>
 <h1>Every place, and how to get back</h1>
 <p>${esc(E.rule)}</p>
-<form class="find" role="search" id="find"><label for="q">Search every public place at once</label><input id="q" name="q" type="search" autocomplete="off" aria-describedby="status"><p id="status" role="status"></p><ol id="results"></ol><button type="button" id="more" hidden>Show all results</button></form>
+<form class="find" role="search" id="find"><label for="q">${esc(LABEL)}</label><input id="q" name="q" type="search" autocomplete="off" aria-describedby="status"><p id="status" role="status"></p><ol id="results"></ol><button type="button" id="more" hidden>Show all results</button></form>
 <p class="key" style="margin-top:2rem">Click a card to open it. Click a number to read that connection. Every line has two arrows because every trip has a return. A dashed card is a demo.</p>
 <div class="map" tabindex="0" role="region" aria-label="Ecosystem map, scrolls sideways on small screens">${svg}</div>
 <h2>How each connection works</h2><p>The numbers match the map. Each row says why you would go, and what brings you back.</p>
@@ -109,55 +111,28 @@ ${E.method.map((m) => `<section><h3>${esc(m.name)}: ${esc(m.asks.toLowerCase())}
 <h2>How this stays true</h2><p>This page is generated from ${ext('https://github.com/jc575/design-system-ai-demo/blob/main/ecosystem/ecosystem.json', 'one file in the repo')}. The build fails if a place has no way back, or if a promised link in the repo is missing. Links inside Notion, Figma and the intake system are checked by hand, last on ${E.checkedByHand}. These routes are designed, not yet tested with other people.</p>
 </main>
 <script>
-/* Search: a match in the title counts most, then the summary, then how often the page uses the word.
-   One word may be missing, but only when another word is in the title. */
 (function () {
+${SEARCH}
   var q = document.getElementById('q'), status = document.getElementById('status'), list = document.getElementById('results'), more = document.getElementById('more');
-  var PROMPTS = 'https://prompt-library-amber.vercel.app/prompts.json';
-  var items = null, loading = null, missing = '', all = false, timer;
-  function get(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
-  function load() {
-    return loading || (loading = Promise.allSettled([get('./search.json'), get(PROMPTS)]).then(function (r) {
-      items = (r[0].value || []).concat(r[1].value || []);
-      missing = !r[0].value ? ' The main index did not load. Reload the page to try again.' : !r[1].value ? ' Prompts could not be loaded, so they are not in these results.' : '';
-      if (!r[0].value) loading = null;
-    }));
-  }
-  /* Small words in a typed question ("how do I request a") say nothing about the topic, and a plural should find the singular. */
-  var SMALL = ' a an and are at can do does for from how i in is it me my of on or our the there this to we what when where which who why with ';
-  function wordsOf(text) {
-    var w = text.toLowerCase().replace(/[^a-z0-9.\\-]+/g, ' ').split(' ').filter(Boolean), k = w.filter(function (x) { return SMALL.indexOf(' ' + x + ' ') < 0; });
-    return (k.length ? k : w).map(function (x) { return x.length > 4 && /[^s]s$/.test(x) ? x.slice(0, -1) : x; });
-  }
-  function score(it, words) {
-    var t = it.t.toLowerCase(), d = it.d.toLowerCase(), n = 0, miss = 0, title = 0;
-    for (var i = 0; i < words.length; i++) {
-      var w = words[i], at = (' ' + t.replace(/[^a-z0-9]+/g, ' ')).indexOf(' ' + w);
-      if (at === 0) { n += 12; title++; } else if (at > 0) { n += 9; title++; } else if (t.indexOf(w) >= 0) { n += 6; title++; } else { var c = (it.x || '').split(w).length - 1, s = (d.indexOf(w) >= 0 ? 3 : 0) + (it.p.toLowerCase().indexOf(w) >= 0 ? 1 : 0) + Math.min(c, 10) * 0.4; if (!s) miss++; n += s; }
-    }
-    if (miss && (miss > 1 || !title)) return 0;
-    if (miss) n *= 0.75;
-    if (it.p === 'GitHub') n *= 0.8;
-    if (t === words.join(' ')) n += 20;
-    return n;
-  }
+  var index = null, loading = null, all = false, timer;
+  function load() { return loading || (loading = loadIndex('./search.json').then(function (r) { index = r; if (!r.ok) loading = null; })); }
   function show() {
-    var text = q.value.trim(), words = wordsOf(text);
+    var text = q.value.trim();
     list.textContent = ''; more.hidden = true;
     history.replaceState(null, '', text ? '?q=' + encodeURIComponent(text) : location.pathname + location.hash);
-    if (!words.length) { status.textContent = ''; return; }
-    if (!items) status.textContent = 'Loading the index.';
+    if (!wordsOf(text).length) { status.textContent = ''; return; }
+    if (!index) status.textContent = 'Loading the index.';
     load().then(function () {
       if (q.value.trim() !== text) return;
-      var hits = items.map(function (it) { return [score(it, words), it]; }).filter(function (h) { return h[0]; }).sort(function (a, b) { return b[0] - a[0] || a[1].t.length - b[1].t.length; });
+      var hits = rank(index.items, text);
       list.textContent = '';
       hits.slice(0, all ? hits.length : 8).forEach(function (h) {
         var li = document.createElement('li'), a = document.createElement('a'), s = document.createElement('span'), p = document.createElement('p');
-        a.href = h[1].u; a.textContent = h[1].t; s.textContent = h[1].p; p.textContent = h[1].d;
+        a.href = h.u; a.textContent = h.t; s.textContent = h.p; p.textContent = h.d;
         li.append(a, s, p); list.append(li);
       });
       more.hidden = all || hits.length <= 8;
-      status.textContent = (hits.length ? hits.length + (hits.length === 1 ? ' result.' : ' results.') : 'Nothing matches "' + text + '". Try one shorter word, or use the map below.') + missing;
+      status.textContent = summary(hits.length, text, index.note);
     });
   }
   q.addEventListener('focus', load);

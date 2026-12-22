@@ -1,5 +1,5 @@
 import { Meta } from '@storybook/blocks';
-import { Go, Repo, EcosystemMap, EcosystemConnections } from './blocks';
+import { Go, Repo, EcosystemSearch, EcosystemMap, EcosystemConnections } from './blocks';
 import { PageNav } from './blocks';
 
 <Meta title="Ecosystem/Map" />
@@ -8,9 +8,11 @@ import { PageNav } from './blocks';
 
 Every place in this ecosystem, and how to get back from it. Click a card to open that place. Click a number to read that connection.
 
+<EcosystemSearch />
+
 <EcosystemMap />
 
-The [full map page](https://design-system-ai-demo.vercel.app/map/) has one search box across every public place. It also has what each place is for, five round trips by reader, and the information architecture behind it. The map and the lists come from one file, <Repo path="ecosystem/ecosystem.json" />.
+The [full map page](https://design-system-ai-demo.vercel.app/map/) is the one address to share outside Storybook. It has the same search, what each place is for, five round trips by reader, and the information architecture behind it. The map and the lists come from one file, <Repo path="ecosystem/ecosystem.json" />.
 
 ## The connections, both ways
 

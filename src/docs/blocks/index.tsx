@@ -1,5 +1,6 @@
 import ecosystem from '../../../ecosystem/ecosystem.json';
 import mapSvg from '../../../ecosystem/dist/map.svg?raw';
+import { LABEL, loadIndex, rank, summary, wordsOf, type SearchIndex, type SearchItem } from '../../../ecosystem/search.mjs';
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import './docs.css';
 import ramps from '../../tokens/ramps.json';
@@ -711,6 +712,55 @@ export const EcosystemStrip = ({ current }: { current: string }) => {
         ))}
       </ul>
     </nav>
+  );
+};
+/** One search across every public place. The same search as the map page (ecosystem/search.mjs), with the index
+ *  that scripts/publish-static.mjs writes on deploy. In `npm run storybook` there is no index, and the box says so. */
+let searchIndex: Promise<SearchIndex> | null = null;
+const loadSearch = () => (searchIndex ??= loadIndex('map/search.json').then((r) => { if (!r.ok) searchIndex = null; return r; }));
+const STORYBOOK_PAGE = /^https:\/\/design-system-ai-demo\.vercel\.app\/(\?path=.+)$/;
+export const EcosystemSearch = () => {
+  const id = useId();
+  const [text, setText] = useState('');
+  const [all, setAll] = useState(false);
+  const [result, setResult] = useState<{ status: string; hits: SearchItem[] }>({ status: '', hits: [] });
+  const list = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    const term = text.trim();
+    if (!wordsOf(term).length) { setResult({ status: '', hits: [] }); return; }
+    let current = true;
+    const timer = setTimeout(() => {
+      loadSearch().then(({ items, note }) => {
+        if (!current) return;
+        const hits = rank(items, term);
+        setResult({ hits, status: summary(hits.length, term, note) });
+      });
+    }, 150);
+    return () => { current = false; clearTimeout(timer); };
+  }, [text]);
+  // The button goes away when it is used, so focus moves to the first new result.
+  useEffect(() => { if (all) list.current?.children[8]?.querySelector('a')?.focus(); }, [all]);
+  return (
+    <form className="dx dx-find" role="search" onSubmit={(e) => e.preventDefault()}>
+      <label htmlFor={id}>{LABEL}</label>
+      <input id={id} type="search" autoComplete="off" value={text} aria-describedby={`${id}-status`} onFocus={loadSearch} onChange={(e) => { setText(e.target.value); setAll(false); }} />
+      <p id={`${id}-status`} role="status">{result.status}</p>
+      {result.hits.length > 0 && (
+        <ol ref={list}>
+          {result.hits.slice(0, all ? undefined : 8).map((h) => {
+            const page = h.u.match(STORYBOOK_PAGE)?.[1];
+            return (
+              <li key={h.u + h.t}>
+                {page ? <DocsLink href={page} target="_self">{h.t}</DocsLink> : <Ext href={h.u}>{h.t}</Ext>}
+                <span className="dx-find__place">{h.p}</span>
+                <p>{h.d}</p>
+              </li>
+            );
+          })}
+        </ol>
+      )}
+      {!all && result.hits.length > 8 && <Button label="Show all results" emphasis="secondary" type="button" onClick={() => setAll(true)} />}
+    </form>
   );
 };
 /** The map drawing. The numbers match the list on the map page. */

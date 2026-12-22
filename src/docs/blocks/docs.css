@@ -136,3 +136,13 @@
 .dx-ecomap { overflow-x: auto; border: var(--border-width-default) solid var(--color-border-subtle); border-radius: var(--radius-surface); }
 .dx-ecomap svg { display: block; width: 100%; min-width: 60rem; height: auto; }
 .dx-ecomap:focus-visible { outline: var(--focus-ring-width) solid var(--color-border-focus); outline-offset: var(--focus-ring-offset); }
+
+/* One search across every place (EcosystemSearch). */
+.dx-find { max-width: 44rem; margin: var(--space-lg) 0 var(--space-xl); }
+.dx-find label { display: block; font: var(--type-label-md); color: var(--color-text-primary); margin-bottom: var(--space-xs); }
+.dx-find input { box-sizing: border-box; width: 100%; min-height: 2.75rem; font: var(--type-body-md); color: var(--color-text-primary); background: var(--color-bg-page); border: var(--border-width-default) solid var(--color-border-strong); border-radius: var(--radius-control); padding: var(--space-sm) var(--space-md); }
+.dx-find input:focus-visible { outline: var(--focus-ring-width) solid var(--color-border-focus); outline-offset: var(--focus-ring-offset); }
+.sbdocs .dx-find p { margin: var(--space-xs) 0 0; font: var(--type-body-sm); color: var(--color-text-secondary); }
+.sbdocs .dx-find ol { margin: var(--space-sm) 0 var(--space-md); padding: 0; list-style: none; }
+.sbdocs .dx-find li { margin: 0; padding: var(--space-sm) 0; border-top: var(--border-width-default) solid var(--color-border-subtle); font: var(--type-body-md); }
+.dx-find .dx-find__place { margin-left: var(--space-sm); font: var(--type-body-sm); color: var(--color-text-secondary); }

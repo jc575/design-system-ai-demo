@@ -1,4 +1,4 @@
-// One search index for every public place in the ecosystem, used by the search box on /map/.
+// One search index for every public place in the ecosystem, used by the search box on the Storybook introduction and on the map.
 // Runs from publish-static.mjs after both Storybooks are built, so the index always matches the deploy. Nothing to commit.
 //   Storybook and Website kit pages, Second Brain Kit steps and files, repo knowledge files, Figma pages, and the places themselves.
 // The prompt library's own prompts are not here: the page reads them live from its /prompts.json, so they are never copied.
