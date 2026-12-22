@@ -702,7 +702,7 @@ export const EcosystemStrip = ({ current }: { current: string }) => {
     <nav className="dx dx-eco" aria-label="Elsewhere in this ecosystem">
       <p className="dx-eco__here"><strong>You are in: {here?.name}.</strong> {here?.job}</p>
       <ul className="dx-eco__list">
-        <li><Ext href={ecosystem.mapUrl}>Map of everything</Ext></li>
+        <li><Ext href={ecosystem.mapUrl}>Map and search</Ext></li>
         {SURFACES.filter((s) => s.strip).map((s) => (
           <li key={s.id}>
             {s.id === current ? <span aria-current="true">{s.strip}</span> : <Ext href={s.url}>{s.strip}</Ext>}

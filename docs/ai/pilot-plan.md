@@ -33,7 +33,7 @@ Pick 2, the findings triage console. Reasons:
 
 - **It is already the decided scope** (`docs/ai/scope.md`). A second domain splits the story and adds a scope decision nobody asked to reopen.
 - **It is the same shape as the operations admin work.** Search a list, open a record, assign an owner, change status, take a bulk action with a safe confirmation, handle empty and error states. The interview story is "same pattern, new domain", which shows the system is reusable and not a one-off.
-- **It fits the Palo Alto role** (network security design systems) without using any employer data.
+- **It fits security product work** (network security design systems) without using any employer data.
 - **It forces the gaps we already know about**: drawer, toast and inline alert, tabs, loading skeleton, tooltip, form field wrapper.
 - **It stays small.** One shippable surface, as pilots should.
 

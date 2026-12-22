@@ -5,10 +5,11 @@
 //   /examples/consumer/      a plain HTML page that uses only semantic tokens, with a theme switcher
 //   /kit/                    the Second Brain Kit: the offline hub (index.html), journey.svg, the ZIP and kit-data.json
 //                            (the data the prompt library renders), from kit/dist/v1
-//   /map/                    the ecosystem map page, its SVG, and ecosystem.json (the prompt library builds its footer from it)
+//   /map/                    the ecosystem map page, its SVG, search.json (one search index, scripts/build-search.mjs), and ecosystem.json (the prompt library builds its footer from it)
 // Run: node scripts/publish-static.mjs [outDir]     Default outDir: storybook-static
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from 'node:fs';
 import { stripComments } from './lib/tokens.mjs';
+import { buildSearch } from './build-search.mjs';
 
 const out = process.argv[2] ?? 'storybook-static';
 if (!existsSync(out)) { console.error(`${out} does not exist. Build Storybook first.`); process.exit(1); }
@@ -35,4 +36,7 @@ mkdirSync(`${out}/map`, { recursive: true });
 copyFileSync('ecosystem/dist/index.html', `${out}/map/index.html`);
 copyFileSync('ecosystem/dist/map.svg', `${out}/map/ecosystem-map.svg`);
 copyFileSync('ecosystem/ecosystem.json', `${out}/map/ecosystem.json`);
+const index = buildSearch(out);
+writeFileSync(`${out}/map/search.json`, JSON.stringify(index));
+console.log(`Search index: ${index.length} entries.`);
 console.log(`Published to ${out}: tokens.css (v${pkg.version}, ${spec.hash}), design-system.json, examples/consumer/, kit/, map/.`);
