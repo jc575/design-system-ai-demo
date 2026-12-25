@@ -8,6 +8,11 @@
       "name": "ds-ecosystem",
       "source": "./",
       "description": "Design system skills and an MCP server that answers from the live repo."
+    },
+    {
+      "name": "design-practice",
+      "source": "./kit/dist/v1/plugin",
+      "description": "One design practice skill: research, framing, workshops, reviews, decisions and handoff. Opens only the file a task needs."
     }
   ],
   "description": "Design system skills and MCP server for AI tools."

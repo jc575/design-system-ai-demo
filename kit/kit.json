@@ -1,6 +1,6 @@
 {
   "_about": "Single source for the Second Brain Kit. Steps, stages and the resource list live here. scripts/build-kit.mjs turns this file and the markdown next to it into dist/v1/: the offline hub, the journey diagram, the step guides and the ZIP. Edit here, run npm run build:kit, commit both. npm run check:kit fails when they drift.",
-  "kit": { "name": "Second Brain Kit", "version": "1", "folder": "second-brain-kit-v1" },
+  "kit": { "name": "Second Brain Kit", "version": "1", "release": "1.1.0", "folder": "second-brain-kit-v1" },
   "stages": [
     { "id": "onboard", "title": "Onboarding" },
     { "id": "setup", "title": "Second-brain setup" },
@@ -134,7 +134,7 @@
         "List the unknowns and pick the next one by the consequence of being wrong, not by convenience.",
         "Update the known, assumed and unknown table in your brief."
       ],
-      "use": ["s-ux-architecture", "t-brief", "t-meeting"],
+      "use": ["s-ux-architecture", "t-brief", "t-meeting", "m-design-process", "m-choose-research-method", "m-journey-map", "m-service-blueprint"],
       "save": "An updated brief with the current task map and the riskiest unknown.",
       "check": "You can name the riskiest unknown and why it matters.",
       "next": ["research", "define"],
@@ -152,7 +152,7 @@
         "In synthesis, connect each observation to its source, interpretation, limit and design implication.",
         "Keep user evidence apart from internal reports and current system behavior. A plan is not a completed study. Never invent quotes."
       ],
-      "use": ["t-research", "p-research", "x-research", "t-meeting"],
+      "use": ["t-research", "p-research", "x-research", "t-meeting", "m-choose-research-method", "m-interviews", "m-usability-test", "m-surveys", "m-card-sort-tree-test", "m-synthesis"],
       "save": "templates/research.md: a plan, or findings with sources.",
       "check": "Every finding has a source, an implication and a limitation.",
       "next": ["define"],
@@ -168,7 +168,7 @@
         "Label proposed measures as proposals. Do not invent baselines or targets.",
         "Update the brief."
       ],
-      "use": ["t-brief", "s-product-lens"],
+      "use": ["t-brief", "s-product-lens", "m-problem-framing", "m-jobs-to-be-done", "m-workshop"],
       "save": "The problem statement and proposed success evidence in your brief.",
       "check": "A partner agrees with the problem statement, and measures are labeled as proposals.",
       "next": ["ideate"],
@@ -185,7 +185,7 @@
         "Do not invent numeric scores or engineering estimates.",
         "Recommend a bounded next experiment, and say what evidence would change the recommendation."
       ],
-      "use": ["t-options", "p-options", "x-options", "s-decision-storytelling"],
+      "use": ["t-options", "p-options", "x-options", "s-decision-storytelling", "m-problem-framing", "m-workshop"],
       "save": "templates/options.md.",
       "check": "The options differ in substance and the tradeoffs are explained.",
       "next": ["decide"]
@@ -236,7 +236,7 @@
         "Label what is simulated and its limits.",
         "Do not treat the prototype as the final specification."
       ],
-      "use": ["t-design-review", "p-design-review"],
+      "use": ["t-design-review", "p-design-review", "m-usability-test"],
       "save": "The prototype section of templates/design-review.md.",
       "check": "The question and what the prototype showed are both written down.",
       "next": ["review"],
@@ -253,7 +253,7 @@
         "A review report is not approval. A screenshot or heuristic review is not an accessibility conformance claim.",
         "Set the next baseline."
       ],
-      "use": ["t-design-review", "p-design-review", "x-design-review", "x-meeting", "s-experience-review", "ref-nng", "ref-critique", "ref-wai-eval", "ref-apg", "t-meeting", "s-meeting-follow-through"],
+      "use": ["t-design-review", "p-design-review", "x-design-review", "x-meeting", "s-experience-review", "ref-nng", "ref-critique", "ref-wai-eval", "ref-apg", "t-meeting", "s-meeting-follow-through", "m-usability-test"],
       "save": "The issues table in templates/design-review.md.",
       "check": "Every material finding has a response and an owner or a gap.",
       "next": ["handoff"],
@@ -308,6 +308,18 @@
     }
   ],
   "resources": [
+    {"id": "m-design-process", "type": "guide", "title": "Method: Design thinking and the Double Diamond", "description": "Two maps for knowing whether to open up options or narrow them, and when to go back.", "path": "methods/design-process.md", "stages": ["frame", "shape"], "tags": ["decisions"]},
+    {"id": "m-choose-research-method", "type": "guide", "title": "Method: Choose a research method", "description": "Start from the decision and the question, then pick the smallest method that answers it.", "path": "methods/choose-research-method.md", "stages": ["frame"], "tags": ["research"]},
+    {"id": "m-interviews", "type": "guide", "title": "Method: User interviews", "description": "Learn about experience, needs and reasons, with a guide to fill in.", "path": "methods/interviews.md", "stages": ["frame"], "tags": ["research"]},
+    {"id": "m-usability-test", "type": "guide", "title": "Method: Usability test", "description": "Watch people try realistic tasks, with a session script to fill in.", "path": "methods/usability-test.md", "stages": ["frame", "shape", "ship"], "tags": ["research", "review"]},
+    {"id": "m-surveys", "type": "guide", "title": "Method: Surveys", "description": "Ask many people the same short, neutral questions, and know what a survey cannot tell you.", "path": "methods/surveys.md", "stages": ["frame"], "tags": ["research"]},
+    {"id": "m-card-sort-tree-test", "type": "guide", "title": "Method: Card sort and tree test", "description": "See how people group content, then check they can find it in your menu.", "path": "methods/card-sort-tree-test.md", "stages": ["frame", "shape"], "tags": ["research"]},
+    {"id": "m-synthesis", "type": "guide", "title": "Method: Synthesis, from notes to findings", "description": "Group observations into findings with evidence, limits and a design implication.", "path": "methods/synthesis.md", "stages": ["frame"], "tags": ["research"]},
+    {"id": "m-problem-framing", "type": "guide", "title": "Method: Problem statement and How Might We", "description": "Say what is wrong, for whom and why it matters, then turn it into an invitation for ideas.", "path": "methods/problem-framing.md", "stages": ["frame", "shape"], "tags": ["decisions", "writing"]},
+    {"id": "m-jobs-to-be-done", "type": "guide", "title": "Method: Jobs to be done", "description": "Describe what someone is trying to get done and what a good result looks like.", "path": "methods/jobs-to-be-done.md", "stages": ["frame"], "tags": ["research"]},
+    {"id": "m-journey-map", "type": "guide", "title": "Method: Journey map", "description": "One person, one goal, over time: what they do, think and feel, and where you can help.", "path": "methods/journey-map.md", "stages": ["frame"], "tags": ["research"]},
+    {"id": "m-service-blueprint", "type": "guide", "title": "Method: Service blueprint", "description": "A journey plus the teams and systems behind it, to find broken handoffs.", "path": "methods/service-blueprint.md", "stages": ["frame"], "tags": ["research"]},
+    {"id": "m-workshop", "type": "guide", "title": "Method: Run a workshop", "description": "Plan a session backward from the output, with a one hour agenda to fill in.", "path": "methods/workshop.md", "stages": ["frame", "shape"], "tags": ["meetings", "decisions"]},
     { "id": "readme", "type": "guide", "title": "README: what this kit is", "description": "What is in the folder, how to start, the rules the kit follows and its privacy promise.", "path": "README.md", "stages": ["onboard"], "tags": ["setup"] },
     { "id": "sources", "type": "reference", "title": "Sources and boundaries", "description": "Public sources with what each supports and its limits, plus the organization specific sources you must fill in.", "path": "SOURCES.md", "stages": ["onboard"], "tags": ["setup", "research"] },
     { "id": "org-config", "type": "template", "title": "Organization placeholders", "description": "The organization specific links to fill in privately: onboarding, tools, storage, design system, research and accessibility procedures.", "path": "org.config.example.json", "stages": ["onboard", "setup"], "tags": ["setup"] },

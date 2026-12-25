@@ -10,6 +10,7 @@ It is not chat history, an AI memory guarantee, a new task tracker, or permissio
 - `journey.svg`: the whole designer journey as one diagram.
 - `guides/`: one how-to per step, in journey order.
 - [`templates/`](templates/): eight editable records: brief, meeting, research, options, decision, design review, delivery, weekly review.
+- [`methods/`](methods/): twelve one page methods, from interviews and usability tests to journey maps and workshops. Each says when to use it, when to skip it, the steps, common mistakes and its sources.
 - [`skills/`](skills/): twelve optional assistant skills, one folder each, in the SKILL.md format.
 - [`prompts/`](prompts/): eight copy-ready prompts that point at the templates.
 - [`example/`](example/): one fictional worked project that shows how the records connect.
@@ -33,10 +34,22 @@ You are done with onboarding when you can find one real saved project record, ex
 - A person reviews before anything is saved to a shared place, sent, published, or changes a shared system.
 - Your organization's official policies and live product behavior stay authoritative. This kit does not replace them.
 
+## Use it as a Claude Code plugin
+
+The same files also build into one plugin with one skill, `design-practice`. It opens only the file a task needs.
+
+```
+claude plugin marketplace add jc575/design-system-ai-demo
+claude plugin install design-practice@ds-ecosystem-marketplace
+```
+
 ## Privacy
 
 The hub makes no network requests, runs no analytics and stores nothing in the browser. Stars and progress live in memory until you close the tab, unless you choose "Save progress file".
 
 ## Versions
 
-This is v1. Later versions go in a new folder (`dist/v2/`) with a changelog line. Earlier versions are never overwritten.
+This is v1. Additions that break nothing update v1 in place and get a line here. A change that renames or removes files goes in a new folder (`dist/v2/`), and v1 stays as it was.
+
+- 1.1.0 (Dec 25, 2026): twelve methods and the `design-practice` plugin.
+- 1.0.0 (Dec 21, 2026): first release.
