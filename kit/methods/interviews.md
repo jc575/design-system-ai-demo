@@ -6,7 +6,7 @@ A planned conversation to learn about someone's experience, needs and reasons. I
 You are early, you do not know the problem well, or you need the story behind a number.
 
 ## Skip it when
-You need to know whether a design works. Run a [usability test](usability-test.md).
+You need to know whether a design works. Run a [usability test](../methods/usability-test.md).
 
 ## Steps
 1. Write one to three research goals tied to a decision.
@@ -14,7 +14,7 @@ You need to know whether a design works. Run a [usability test](usability-test.m
 3. Try the guide on a colleague and fix what confused them.
 4. Recruit people who have lived the situation. Follow [research, consent, recruitment and privacy procedure].
 5. Start easy, talk slowly, listen more than you speak. Skip or reorder questions as the talk needs.
-6. Debrief soon after, then go to [synthesis](synthesis.md).
+6. Debrief soon after, then go to [synthesis](../methods/synthesis.md).
 
 GOV.UK suggests 30 minutes to 2 hours, depending on the subject.
 

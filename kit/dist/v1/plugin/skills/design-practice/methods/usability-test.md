@@ -6,7 +6,7 @@ Watch real users try realistic tasks. You learn where the design fails them and 
 You have anything people can try: a sketch, a prototype or the live product.
 
 ## Skip it when
-You do not yet know what people need. Start with [interviews](interviews.md).
+You do not yet know what people need. Start with [interviews](../methods/interviews.md).
 
 ## Steps
 1. Write the decision and the riskiest parts of the design.
@@ -14,7 +14,7 @@ You do not yet know what people need. Start with [interviews](interviews.md).
 3. Recruit realistic users, including people with disabilities. For a study to find problems, NN/g recommends about five people per user group, then fix and test again.
 4. Try the tasks with a colleague first.
 5. Run it: ask them to think out loud, stay quiet, and do not help.
-6. Write what you saw, then go to [synthesis](synthesis.md).
+6. Write what you saw, then go to [synthesis](../methods/synthesis.md).
 
 GOV.UK suggests 30 to 60 minute sessions and no more than six one hour sessions a day.
 

@@ -6,7 +6,7 @@ A journey map plus what the organization does to make it happen. It shows where 
 Several teams, tools or channels serve one user goal, or fixing the screen will not fix the problem.
 
 ## Skip it when
-You do not know the user's side yet. Do the [journey map](journey-map.md) first.
+You do not know the user's side yet. Do the [journey map](../methods/journey-map.md) first.
 
 ## Steps
 1. Pick one scenario and the business goal it serves.

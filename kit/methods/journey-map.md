@@ -6,7 +6,7 @@ One person, one goal, over time: what they do, think and feel, and where you cou
 The experience runs over several steps, days or channels, and no one sees all of it.
 
 ## Skip it when
-It is a single screen or a short task. Or the trouble is behind the scenes: use a [service blueprint](service-blueprint.md).
+It is a single screen or a short task. Or the trouble is behind the scenes: use a [service blueprint](../methods/service-blueprint.md).
 
 ## Steps
 1. Choose one actor, one scenario and what they expect.

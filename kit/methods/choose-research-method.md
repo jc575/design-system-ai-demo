@@ -11,11 +11,11 @@ No answer would change what you do, or good evidence already exists. Read that f
 ## Pick by the question
 | Your question | Method | It cannot tell you |
 |---|---|---|
-| What do people need, and why? | [Interviews](interviews.md) | What they really do. It is self reported |
-| Can people use this design? | [Usability test](usability-test.md) | How common a problem is, in a small study |
-| How would people group this content? | [Card sort](card-sort-tree-test.md) | Whether they can find it in your menu |
-| Can people find it in this menu? | [Tree test](card-sort-tree-test.md) | Whether the page itself works |
-| What do many people say or prefer? | [Survey](surveys.md) | Why, unless you follow up |
+| What do people need, and why? | [Interviews](../methods/interviews.md) | What they really do. It is self reported |
+| Can people use this design? | [Usability test](../methods/usability-test.md) | How common a problem is, in a small study |
+| How would people group this content? | [Card sort](../methods/card-sort-tree-test.md) | Whether they can find it in your menu |
+| Can people find it in this menu? | [Tree test](../methods/card-sort-tree-test.md) | Whether the page itself works |
+| What do many people say or prefer? | [Survey](../methods/surveys.md) | Why, unless you follow up |
 | What happens in the live product? | Analytics or an A/B test | Why it happens |
 
 ## Steps

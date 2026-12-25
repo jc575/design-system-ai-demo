@@ -6,7 +6,7 @@ A pair for navigation. A card sort shows how people group things. A tree test sh
 You are naming or arranging a menu, a site, a documentation set or a library.
 
 ## Skip it when
-The problem is on the page, not in the menu. Run a [usability test](usability-test.md).
+The problem is on the page, not in the menu. Run a [usability test](../methods/usability-test.md).
 
 ## Card sort steps
 1. Write 30 to 50 cards, one real item each. Avoid repeating a word across cards, because people will group by the word.

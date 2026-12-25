@@ -9,7 +9,7 @@ A roadmap is a list of features, or different kinds of people share the same goa
 You need to understand how people differ. Use personas, or use both.
 
 ## Steps
-1. Collect real stories. Ask about the last time they did it, using [interviews](interviews.md).
+1. Collect real stories. Ask about the last time they did it, using [interviews](../methods/interviews.md).
 2. Write the job without naming your product or any feature.
 3. Add the situation that starts it.
 4. Add what success means, both practical and emotional.
